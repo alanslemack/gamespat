@@ -10,6 +10,7 @@ import {
 import { useGameRealtime } from '@/lib/realtime';
 import { BuzzerJoinForm } from '@/components/buzzer/BuzzerJoinForm';
 import { BuzzerButton } from '@/components/buzzer/BuzzerButton';
+import { SpaceBackdrop } from '@/components/stage/PixelDecorations';
 import type { GameState } from '@/types/game';
 
 export default function BuzzerPage() {
@@ -142,7 +143,9 @@ export default function BuzzerPage() {
     gameState.teams.find((t) => t.id === joinedTeamId) ?? null;
 
   return (
-    <main className="min-h-screen bg-space-checkerboard flex flex-col items-center justify-center p-4">
+    <main className="relative min-h-screen overflow-hidden bg-space-checkerboard flex flex-col items-center justify-center p-4">
+      <SpaceBackdrop />
+      <div className="relative z-10 w-full flex flex-col items-center justify-center">
       {!activeTeam ? (
         <BuzzerJoinForm
           expectedPin={gameState.pin}
@@ -202,6 +205,7 @@ export default function BuzzerPage() {
           />
         </div>
       )}
+      </div>
     </main>
   );
 }
