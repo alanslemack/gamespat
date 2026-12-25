@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#DBEAFE"/>
+  <rect x="0" y="270" width="640" height="90" fill="#93C5FD"/>
+  <line x1="0" y1="270" x2="640" y2="270" stroke="#0B0D17" stroke-width="5"/>
+  <!-- Menara Masjid + Gelombang Suara Adzan -->
+  <rect x="495" y="95" width="60" height="175" fill="#FFFFFF" stroke="#0B0D17" stroke-width="5"/>
+  <path d="M490 95 L525 40 L560 95 Z" fill="#34D399" stroke="#0B0D17" stroke-width="5"/>
+  <path d="M475 75 Q455 95 475 115" stroke="#FACC15" stroke-width="6" fill="none"/>
+  <path d="M458 62 Q430 95 458 128" stroke="#FACC15" stroke-width="6" fill="none"/>
+  <!-- Meja dengan HP diletakkan -->
+  <rect x="65" y="205" width="120" height="65" fill="#B45309" stroke="#0B0D17" stroke-width="5"/>
+  <rect x="95" y="185" width="56" height="20" rx="4" fill="#1E293B" stroke="#0B0D17" stroke-width="4"/>
+  <!-- Remaja Bergegas ke Keran Wudhu -->
+  <rect x="245" y="100" width="44" height="12" fill="#0B0D17"/>
+  <rect x="245" y="112" width="44" height="36" rx="5" fill="#FDE68A" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="235" y="148" width="64" height="80" fill="#38BDF8" stroke="#0B0D17" stroke-width="5"/>
+  <rect x="240" y="228" width="22" height="42" fill="#1E293B" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="272" y="228" width="22" height="42" fill="#1E293B" stroke="#0B0D17" stroke-width="4"/>
+  <!-- Keran Wudhu -->
+  <rect x="375" y="155" width="14" height="115" fill="#64748B" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="348" y="155" width="41" height="14" fill="#64748B" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="348" y="172" width="10" height="38" fill="#38BDF8"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#FEF3C7"/>
+  <rect x="0" y="260" width="640" height="100" fill="#FDE68A"/>
+  <line x1="0" y1="260" x2="640" y2="260" stroke="#0B0D17" stroke-width="5"/>
+  <!-- Remaja Tersenyum Membuka Buku -->
+  <path d="M125 85 C125 65 185 65 185 85 V145 H125 Z" fill="#FF4D6D" stroke="#0B0D17" stroke-width="5"/>
+  <rect x="135" y="92" width="40" height="34" rx="5" fill="#FDE68A" stroke="#0B0D17" stroke-width="4"/>
+  <path d="M148 116 Q155 122 162 116" stroke="#0B0D17" stroke-width="3" fill="none"/>
+  <rect x="120" y="145" width="70" height="115" fill="#38BDF8" stroke="#0B0D17" stroke-width="5"/>
+  <!-- Kertas Ujian dengan Tanda Stabilo -->
+  <rect x="255" y="95" width="150" height="175" fill="#FFFFFF" stroke="#0B0D17" stroke-width="5"/>
+  <rect x="275" y="122" width="110" height="16" fill="#FEF08A"/>
+  <line x1="275" y1="130" x2="385" y2="130" stroke="#0B0D17" stroke-width="4"/>
+  <line x1="275" y1="165" x2="360" y2="165" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="275" y="195" width="95" height="16" fill="#FEF08A"/>
+  <line x1="275" y1="203" x2="370" y2="203" stroke="#0B0D17" stroke-width="4"/>
+  <!-- Stabilo Kuning -->
+  <rect x="385" y="150" width="24" height="70" rx="5" transform="rotate(-25 385 150)" fill="#FACC15" stroke="#0B0D17" stroke-width="4"/>
+  <!-- Buku Pelajaran Terbuka -->
+  <rect x="445" y="175" width="145" height="85" fill="#34D399" stroke="#0B0D17" stroke-width="5"/>
+  <rect x="458" y="185" width="119" height="65" fill="#FFFFFF" stroke="#0B0D17" stroke-width="3"/>
+  <line x1="517" y1="185" x2="517" y2="250" stroke="#0B0D17" stroke-width="4"/>
+</svg>

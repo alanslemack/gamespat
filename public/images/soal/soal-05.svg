@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#E0E7FF"/>
+  <rect x="0" y="265" width="640" height="95" fill="#A5B4FC"/>
+  <line x1="0" y1="265" x2="640" y2="265" stroke="#0B0D17" stroke-width="5"/>
+  <!-- Remaja memasukkan koin ke celengan -->
+  <rect x="115" y="75" width="44" height="12" fill="#0B0D17"/>
+  <rect x="115" y="87" width="44" height="36" rx="5" fill="#FDE68A" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="102" y="123" width="70" height="142" fill="#34D399" stroke="#0B0D17" stroke-width="5"/>
+  <rect x="172" y="145" width="64" height="16" fill="#FDE68A" stroke="#0B0D17" stroke-width="4"/>
+  <!-- Koin emas -->
+  <circle cx="248" cy="148" r="16" fill="#FACC15" stroke="#0B0D17" stroke-width="4"/>
+  <!-- Celengan di meja -->
+  <rect x="210" y="180" width="110" height="85" rx="14" fill="#A855F7" stroke="#0B0D17" stroke-width="5"/>
+  <rect x="242" y="192" width="46" height="10" fill="#0B0D17"/>
+  <!-- Minuman mahal dicoret merah di kanan -->
+  <rect x="440" y="105" width="130" height="150" rx="14" fill="#FFFFFF" stroke="#0B0D17" stroke-width="5"/>
+  <rect x="482" y="145" width="46" height="72" rx="6" fill="#FF4D6D" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="476" y="135" width="58" height="14" fill="#FDE68A" stroke="#0B0D17" stroke-width="4"/>
+  <line x1="505" y1="135" x2="520" y2="115" stroke="#0B0D17" stroke-width="5"/>
+  <!-- Tanda silang merah besar -->
+  <line x1="455" y1="120" x2="555" y2="240" stroke="#EF4444" stroke-width="10" stroke-linecap="round"/>
+  <line x1="555" y1="120" x2="455" y2="240" stroke="#EF4444" stroke-width="10" stroke-linecap="round"/>
+</svg>

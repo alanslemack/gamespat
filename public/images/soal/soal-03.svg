@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#BAE6FD"/>
+  <rect x="0" y="255" width="640" height="105" fill="#86EFAC"/>
+  <line x1="0" y1="255" x2="640" y2="255" stroke="#0B0D17" stroke-width="5"/>
+  <!-- Kubah Masjid Latar -->
+  <path d="M235 120 C235 55 405 55 405 120 Z" fill="#34D399" stroke="#0B0D17" stroke-width="5"/>
+  <rect x="316" y="34" width="8" height="22" fill="#FACC15" stroke="#0B0D17" stroke-width="3"/>
+  <rect x="200" y="120" width="240" height="135" fill="#FFFFFF" stroke="#0B0D17" stroke-width="5"/>
+  <path d="M290 255 V185 C290 160 350 160 350 185 V255 Z" fill="#FDE68A" stroke="#0B0D17" stroke-width="4"/>
+  <!-- 4 Remaja Gotong Royong -->
+  <!-- Remaja 1 (kiri, pegang sapu) -->
+  <rect x="70" y="155" width="38" height="32" fill="#FDE68A" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="70" y="143" width="38" height="12" fill="#0B0D17"/>
+  <rect x="64" y="187" width="50" height="68" fill="#FF4D6D" stroke="#0B0D17" stroke-width="4"/>
+  <line x1="115" y1="185" x2="142" y2="252" stroke="#92400E" stroke-width="6"/>
+  <rect x="130" y="242" width="26" height="14" fill="#FACC15" stroke="#0B0D17" stroke-width="3"/>
+  <!-- Remaja 2 (putri hijab) -->
+  <path d="M175 152 C175 138 223 138 223 152 V190 H175 Z" fill="#A855F7" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="183" y="158" width="32" height="28" fill="#FDE68A" stroke="#0B0D17" stroke-width="3"/>
+  <rect x="173" y="187" width="52" height="68" fill="#38BDF8" stroke="#0B0D17" stroke-width="4"/>
+  <!-- Remaja 3 (putra bawa ember) -->
+  <rect x="420" y="155" width="38" height="32" fill="#FDE68A" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="420" y="143" width="38" height="12" fill="#FFFFFF" stroke="#0B0D17" stroke-width="3"/>
+  <rect x="414" y="187" width="50" height="68" fill="#FFD166" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="382" y="218" width="30" height="34" fill="#38BDF8" stroke="#0B0D17" stroke-width="4"/>
+  <!-- Remaja 4 (putri hijab kanan, sapu) -->
+  <path d="M515 152 C515 138 563 138 563 152 V190 H515 Z" fill="#FB923C" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="523" y="158" width="32" height="28" fill="#FDE68A" stroke="#0B0D17" stroke-width="3"/>
+  <rect x="513" y="187" width="52" height="68" fill="#34D399" stroke="#0B0D17" stroke-width="4"/>
+  <line x1="513" y1="188" x2="488" y2="252" stroke="#92400E" stroke-width="6"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#DCFCE7"/>
+  <rect x="0" y="270" width="640" height="90" fill="#86EFAC"/>
+  <line x1="0" y1="270" x2="640" y2="270" stroke="#0B0D17" stroke-width="5"/>
+  <!-- Bangku Taman/Sekolah -->
+  <rect x="335" y="210" width="230" height="22" fill="#D97706" stroke="#0B0D17" stroke-width="5"/>
+  <rect x="355" y="232" width="20" height="38" fill="#78350F" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="525" y="232" width="20" height="38" fill="#78350F" stroke="#0B0D17" stroke-width="4"/>
+  <!-- Teman Murung Duduk Sendirian -->
+  <rect x="425" y="115" width="44" height="36" rx="5" fill="#FDE68A" stroke="#0B0D17" stroke-width="4"/>
+  <path d="M438 140 Q447 134 456 140" stroke="#0B0D17" stroke-width="3" fill="none"/>
+  <rect x="415" y="151" width="64" height="59" fill="#94A3B8" stroke="#0B0D17" stroke-width="5"/>
+  <!-- Dua Remaja Mendatangi & Menghibur -->
+  <rect x="115" y="95" width="42" height="12" fill="#0B0D17"/>
+  <rect x="115" y="107" width="42" height="34" rx="5" fill="#FDE68A" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="105" y="141" width="62" height="129" fill="#38BDF8" stroke="#0B0D17" stroke-width="5"/>
+  <path d="M210 95 C210 78 266 78 266 95 V142 H210 Z" fill="#A855F7" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="218" y="104" width="40" height="32" rx="5" fill="#FDE68A" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="208" y="142" width="60" height="128" fill="#FFD166" stroke="#0B0D17" stroke-width="5"/>
+  <!-- Tangan mengulur & ikon senyum -->
+  <rect x="268" y="160" width="64" height="16" rx="6" fill="#FDE68A" stroke="#0B0D17" stroke-width="4"/>
+</svg>

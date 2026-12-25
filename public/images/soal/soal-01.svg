@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#DBEAFE"/>
+  <rect x="0" y="270" width="640" height="90" fill="#93C5FD"/>
+  <line x1="0" y1="270" x2="640" y2="270" stroke="#0B0D17" stroke-width="5"/>
+  <!-- Pintu Rumah -->
+  <rect x="40" y="55" width="150" height="215" fill="#FDE68A" stroke="#0B0D17" stroke-width="5"/>
+  <rect x="60" y="75" width="110" height="195" fill="#D97706" stroke="#0B0D17" stroke-width="4"/>
+  <circle cx="152" cy="175" r="7" fill="#FACC15" stroke="#0B0D17" stroke-width="3"/>
+  <!-- Ibu (Hijab & Gamis) -->
+  <path d="M235 90 C235 65 305 65 305 90 V185 H235 Z" fill="#A855F7" stroke="#0B0D17" stroke-width="5"/>
+  <rect x="248" y="96" width="44" height="38" rx="6" fill="#FDE68A" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="257" y="110" width="6" height="7" fill="#0B0D17"/>
+  <rect x="277" y="110" width="6" height="7" fill="#0B0D17"/>
+  <path d="M262 123 Q270 129 278 123" stroke="#0B0D17" stroke-width="3" fill="none"/>
+  <rect x="228" y="155" width="84" height="115" fill="#EC4899" stroke="#0B0D17" stroke-width="5"/>
+  <!-- Tangan Ibu terulur -->
+  <rect x="298" y="176" width="46" height="18" rx="6" fill="#FDE68A" stroke="#0B0D17" stroke-width="4"/>
+  <!-- Remaja membungkuk salim -->
+  <rect x="400" y="112" width="48" height="14" fill="#0B0D17" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="400" y="126" width="48" height="38" rx="6" fill="#FDE68A" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="408" y="142" width="6" height="6" fill="#0B0D17"/>
+  <rect x="392" y="164" width="68" height="106" fill="#38BDF8" stroke="#0B0D17" stroke-width="5"/>
+  <!-- Tangan remaja mencium tangan ibu -->
+  <rect x="336" y="182" width="64" height="18" rx="6" fill="#FDE68A" stroke="#0B0D17" stroke-width="4"/>
+  <!-- Hati kecil -->
+  <path d="M342 110 C342 98 358 98 358 110 C358 98 374 98 374 110 C374 124 358 134 358 134 C358 134 342 124 342 110 Z" fill="#FF4D6D" stroke="#0B0D17" stroke-width="3"/>
+</svg>

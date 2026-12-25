@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#BAE6FD"/>
+  <!-- Zebra Cross -->
+  <rect x="0" y="255" width="640" height="105" fill="#475569"/>
+  <rect x="60" y="285" width="80" height="26" fill="#FFFFFF"/>
+  <rect x="190" y="285" width="80" height="26" fill="#FFFFFF"/>
+  <rect x="320" y="285" width="80" height="26" fill="#FFFFFF"/>
+  <rect x="450" y="285" width="80" height="26" fill="#FFFFFF"/>
+  <!-- Remaja 1 (kiri) menuntun Kakek -->
+  <rect x="145" y="102" width="42" height="12" fill="#0B0D17"/>
+  <rect x="145" y="114" width="42" height="34" rx="5" fill="#FDE68A" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="135" y="148" width="62" height="107" fill="#38BDF8" stroke="#0B0D17" stroke-width="5"/>
+  <!-- Kakek (tengah) dengan peci & tongkat -->
+  <rect x="295" y="96" width="42" height="12" fill="#FFFFFF" stroke="#0B0D17" stroke-width="3"/>
+  <rect x="295" y="108" width="42" height="36" rx="5" fill="#FDE68A" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="288" y="144" width="56" height="111" fill="#A855F7" stroke="#0B0D17" stroke-width="5"/>
+  <line x1="275" y1="185" x2="275" y2="255" stroke="#92400E" stroke-width="6"/>
+  <!-- Remaja 2 (kanan) membawa kantong belanja -->
+  <path d="M430 100 C430 82 486 82 486 100 V148 H430 Z" fill="#FFD166" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="438" y="108" width="40" height="32" rx="5" fill="#FDE68A" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="428" y="148" width="60" height="107" fill="#FF4D6D" stroke="#0B0D17" stroke-width="5"/>
+  <rect x="495" y="190" width="38" height="44" rx="4" fill="#34D399" stroke="#0B0D17" stroke-width="4"/>
+</svg>

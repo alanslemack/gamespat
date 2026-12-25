@@ -1,0 +1,1810 @@
+[
+  {
+    "id": "pgt-01",
+    "mode": "pg_text",
+    "pillar": "Tri Sukses Generus",
+    "character": "Akhlaqul Karimah",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "prompt": "Saat lagi asyik main HP di kamar, ibu memanggil minta tolong dibelikan garam ke warung. Sikap paling tepat yang mencerminkan Akhlaqul Karimah adalah...",
+    "options": {
+      "A": "Langsung mematikan layar HP, menjawab dengan lembut, dan segera berangkat",
+      "B": "Berteriak 'Iya bentar, tanggung!' lalu berangkat 15 menit kemudian",
+      "C": "Menyuruh adik yang lebih kecil agar tidak perlu keluar kamar"
+    },
+    "correctOption": "A",
+    "answer": "A — Langsung mematikan layar HP, menjawab dengan lembut, dan segera berangkat",
+    "note": "Akhlaqul Karimah diuji paling nyata bukan di depan orang lain, tapi dari cara kita menjawab panggilan orang tua di rumah.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-02",
+    "mode": "pg_text",
+    "pillar": "Tri Sukses Generus",
+    "character": "Alim / Faqih",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "prompt": "Ketika muncul tren pergaulan baru di media sosial yang meragukan boleh tidaknya dalam Islam, seorang remaja yang Alim/Faqih akan bersikap...",
+    "options": {
+      "A": "Ikut saja dulu karena semua teman sekolah melakukannya",
+      "B": "Mencari tahu dalil atau bertanya kepada guru/muballigh sebelum ikut-ikutan",
+      "C": "Langsung menghakimi teman-teman di kolom komentar tanpa ilmu"
+    },
+    "correctOption": "B",
+    "answer": "B — Mencari tahu dalil atau bertanya kepada guru/muballigh sebelum ikut-ikutan",
+    "note": "Alim/Faqih membuat kita punya rem pribadi—tidak gampang terseret tren FOMO karena paham batas halal dan haram.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-03",
+    "mode": "pg_text",
+    "pillar": "Tri Sukses Generus",
+    "character": "Mandiri",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "prompt": "Rafi ingin sekali beli sepatu baru yang sedang tren, tapi ia tahu bulan ini orang tuanya sedang banyak pengeluaran. Ia memutuskan menabung dari uang saku dan bantu jualan online kecil-kecilan. Ini mencerminkan karakter...",
+    "options": {
+      "A": "Alim / Faqih",
+      "B": "Kompak",
+      "C": "Mandiri"
+    },
+    "correctOption": "C",
+    "answer": "C — Mandiri",
+    "note": "Mandiri sejak SMP–SMA bukan berarti langsung kaya, tapi belajar tidak membebani orang tua untuk keinginan pribadi.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-04",
+    "mode": "pg_text",
+    "pillar": "Tri Sukses Generus",
+    "character": "Akhlaqul Karimah",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "prompt": "Seseorang punya hafalan bagus dan selalu datang pengajian paling awal, tapi di sekolah ia sering meremehkan teman yang nilainya rendah dan malas menyapa tetangga. Pilar Tri Sukses mana yang masih bolong pada dirinya?",
+    "options": {
+      "A": "Akhlaqul Karimah",
+      "B": "Alim / Faqih",
+      "C": "Mandiri"
+    },
+    "correctOption": "A",
+    "answer": "A — Akhlaqul Karimah",
+    "note": "Ilmu agama yang tinggi seharusnya bikin kita makin rendah hati dan ramah, bukan merasa paling hebat dari orang lain.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-05",
+    "mode": "pg_text",
+    "pillar": "Tri Sukses Generus",
+    "character": "Mandiri",
+    "difficulty": "hard",
+    "hideOnStage": false,
+    "prompt": "Dina tinggal di kos saat SMA. Tidak ada orang tua yang membangunkannya Subuh, tapi ia tetap disiplin pasang alarm, mencuci bajunya sendiri, dan menjaga shalat lima waktu. Ini bentuk kemandirian dari sisi...",
+    "options": {
+      "A": "Ekonomi saja karena ia mengatur uang kos sendiri",
+      "B": "Sosial dan spiritual karena mampu menjaga diri dan ibadah tanpa diawasi",
+      "C": "Kerja sama karena tidak merepotkan teman sekamar"
+    },
+    "correctOption": "B",
+    "answer": "B — Sosial dan spiritual karena mampu menjaga diri dan ibadah tanpa diawasi",
+    "note": "Mandiri secara spiritual artinya ibadah kita tidak bergantung pada disuruh atau dimarahi orang tua dulu.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgt-06",
+    "mode": "pg_text",
+    "pillar": "Tri Sukses Generus",
+    "character": "Alim / Faqih",
+    "difficulty": "hard",
+    "hideOnStage": false,
+    "prompt": "Di antara tiga kasus berikut, mana yang paling tepat menunjukkan perbedaan antara sekadar 'tahu informasi' dengan karakter 'Alim / Faqih'?",
+    "options": {
+      "A": "Bisa menghafal nama-nama surat Al-Qur'an dengan cepat untuk lomba",
+      "B": "Rajin mengunggah kutipan dakwah setiap hari di status WhatsApp",
+      "C": "Paham hukum menutup aurat dan menjaga pergaulan, lalu benar-benar menerapkannya di sekolah maupun medsos"
+    },
+    "correctOption": "C",
+    "answer": "C — Paham hukum menutup aurat dan menjaga pergaulan, lalu benar-benar menerapkannya",
+    "note": "Faqih artinya paham secara mendalam sampai menembus hati dan berubah menjadi amalan nyata, bukan sekadar hafalan.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgt-07",
+    "mode": "pg_text",
+    "pillar": "Enam Thabiat Luhur",
+    "character": "Jujur",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "prompt": "Saat ujian matematika, guru keluar kelas selama 10 menit dan banyak teman langsung membuka HP di bawah meja. Kamu memilih tetap mengerjakan semampumu meski nilaimu mungkin tidak sempurna. Sikap ini adalah wujud...",
+    "options": {
+      "A": "Jujur",
+      "B": "Kurup",
+      "C": "Kompak"
+    },
+    "correctOption": "A",
+    "answer": "A — Jujur",
+    "note": "Nilai 75 hasil jujur jauh lebih membanggakan daripada nilai 100 hasil menipu diri sendiri dan mengkhianati hati nurani.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-08",
+    "mode": "pg_text",
+    "pillar": "Enam Thabiat Luhur",
+    "character": "Amanah",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "prompt": "Kamu ditunjuk jadi bendahara acara malam tahun baru dan memegang uang iuran Rp500.000. Uang jajanmu habis, tapi kamu sama sekali tidak berani meminjam uang kas itu sepeser pun. Karakter yang kamu jaga adalah...",
+    "options": {
+      "A": "Rukun",
+      "B": "Amanah",
+      "C": "Mujhid-Muzhid"
+    },
+    "correctOption": "B",
+    "answer": "B — Amanah",
+    "note": "Amanah diuji saat ada kesempatan menyalahgunakan titipan tanpa ketahuan orang lain, tapi kita tetap menjaganya utuh.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-09",
+    "mode": "pg_text",
+    "pillar": "Enam Thabiat Luhur",
+    "character": "Rukun",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "prompt": "Di kelompok muda-mudi, biasanya anak SMP hanya kumpul dengan SMP dan anak SMA dengan SMA sehingga terasa ada jarak. Upaya meleburkan kelompok agar semua saling sapa dan akrab disebut menjaga...",
+    "options": {
+      "A": "Mujhid-Muzhid",
+      "B": "Mandiri",
+      "C": "Rukun"
+    },
+    "correctOption": "C",
+    "answer": "C — Rukun",
+    "note": "Rukun berarti menghilangkan sekat geng atau circle eksklusif agar semua merasa nyaman menjadi bagian dari satu keluarga.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-10",
+    "mode": "pg_text",
+    "pillar": "Enam Thabiat Luhur",
+    "character": "Kerja sama yang baik",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "prompt": "Saat kerja kelompok di sekolah, bukan satu orang yang mengerjakan semuanya sementara yang lain hanya titip nama, melainkan tiap anggota membagi tugas sesuai keahliannya hingga tuntas. Ini wujud...",
+    "options": {
+      "A": "Kerja sama yang baik",
+      "B": "Istirja'",
+      "C": "Jujur"
+    },
+    "correctOption": "A",
+    "answer": "A — Kerja sama yang baik",
+    "note": "Jangan jadi 'penumpang gelap' di tugas kelompok atau kepanitiaan; kerja sama yang baik lahir saat semua mau turun tangan.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-11",
+    "mode": "pg_text",
+    "pillar": "Enam Thabiat Luhur",
+    "character": "Mujhid-Muzhid",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "prompt": "Nadia rajin belajar dan membantu usaha orang tuanya sepulang sekolah, tapi ia tetap memilih membawa bekal air minum sendiri daripada jajan minuman kekinian tiap hari. Kombinasi kerja keras dan hidup hemat ini disebut...",
+    "options": {
+      "A": "Amanah",
+      "B": "Mujhid-Muzhid",
+      "C": "Kurup"
+    },
+    "correctOption": "B",
+    "answer": "B — Mujhid-Muzhid",
+    "note": "Mujhid (sungguh-sungguh berusaha) dan Muzhid (hemat/tidak boros) adalah pasangan karakter anti hidup konsumtif.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-12",
+    "mode": "pg_text",
+    "pillar": "Enam Thabiat Luhur",
+    "character": "Kompak",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "prompt": "Dalam rapat acara, usulmu tentang tema dekorasi kalah suara dari usulan teman lain. Meski awalnya kurang cocok, setelah keputusan disepakati bersama kamu tetap mendukung penuh pelaksanaannya. Ini wujud nyata...",
+    "options": {
+      "A": "Jujur",
+      "B": "Amanah",
+      "C": "Kompak"
+    },
+    "correctOption": "C",
+    "answer": "C — Kompak",
+    "note": "Kompak bukan berarti semua orang harus setuju sama ide kita, tapi mau jalan bareng begitu keputusan bersama sudah diketok.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-13",
+    "mode": "pg_text",
+    "pillar": "Enam Thabiat Luhur",
+    "character": "Jujur",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "prompt": "Saat beli perlengkapan panitia, harga asli di toko Rp45.000 tapi penjaga toko lupa memberi struk. Temanmu bercanda, 'Bilang aja Rp50.000, lumayan buat beli es.' Kamu menolak dan melapor sesuai harga asli. Ini adalah ujian...",
+    "options": {
+      "A": "Jujur",
+      "B": "Rukun",
+      "C": "Sabar"
+    },
+    "correctOption": "A",
+    "answer": "A — Jujur",
+    "note": "Korupsi besar berawal dari memaklumi 'cuma lima ribu kok' saat masih muda. Jujur itu mahal karena menjaga keberkahan hidup.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-14",
+    "mode": "pg_text",
+    "pillar": "Enam Thabiat Luhur",
+    "character": "Amanah",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "prompt": "Sahabatmu curhat tentang masalah keluarganya dan berpesan agar tidak diceritakan ke siapa pun. Meski teman-teman di grup WA sedang ramai bergosip tentang dia, kamu memilih tutup mulut rapat-rapat. Sikapmu menjaga...",
+    "options": {
+      "A": "Kompak",
+      "B": "Amanah",
+      "C": "Mujhid-Muzhid"
+    },
+    "correctOption": "B",
+    "answer": "B — Amanah",
+    "note": "Amanah bukan cuma soal uang dan barang—rahasia serta aib teman yang dipercayakan ke kita juga amanah berat.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-15",
+    "mode": "pg_text",
+    "pillar": "Enam Thabiat Luhur",
+    "character": "Kerja sama yang baik",
+    "difficulty": "hard",
+    "hideOnStage": false,
+    "prompt": "Dua divisi panitia (Acara dan Konsumsi) sudah akrab dan sama-sama semangat, tapi saat hari-H acara molor karena divisi Acara lupa memberi tahu divisi Konsumsi kapan jam makan dimulai. Di antara Enam Thabiat Luhur, mana yang belum maksimal?",
+    "options": {
+      "A": "Rukun",
+      "B": "Jujur",
+      "C": "Kerja sama yang baik"
+    },
+    "correctOption": "C",
+    "answer": "C — Kerja sama yang baik",
+    "note": "Rukun dan kompak butuh disempurnakan dengan komunikasi serta koordinasi nyata agar jadi kerja sama yang baik.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgt-16",
+    "mode": "pg_text",
+    "pillar": "Enam Thabiat Luhur",
+    "character": "Mujhid-Muzhid",
+    "difficulty": "hard",
+    "hideOnStage": false,
+    "prompt": "Raka sangat hemat sampai tidak pernah jajan, tapi ia malas belajar, malas bantu orang tua, dan seharian hanya rebahan main game. Mengapa Raka belum bisa disebut menerapkan Mujhid-Muzhid secara utuh?",
+    "options": {
+      "A": "Karena ia baru menerapkan sisi Muzhid (hemat), tapi kosong di sisi Mujhid (sungguh-sungguh bekerja/berusaha)",
+      "B": "Karena orang hemat seharusnya tidak boleh punya HP",
+      "C": "Karena Mujhid-Muzhid hanya berlaku untuk orang yang sudah bekerja"
+    },
+    "correctOption": "A",
+    "answer": "A — Baru sisi Muzhid (hemat), tapi kosong di sisi Mujhid (sungguh-sungguh berusaha)",
+    "note": "Hemat tanpa kerja keras itu bukan Muzhid, melainkan mager. Pelajar menerapkan Mujhid lewat belajar dan berkarya sungguh-sungguh.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgt-17",
+    "mode": "pg_text",
+    "pillar": "Enam Thabiat Luhur",
+    "character": "Kompak",
+    "difficulty": "hard",
+    "hideOnStage": false,
+    "prompt": "Apa perbedaan paling mendasar antara 'Rukun' dan 'Kompak' dalam Enam Thabiat Luhur?",
+    "options": {
+      "A": "Rukun hanya untuk keluarga, sedangkan Kompak hanya untuk teman sekolah",
+      "B": "Rukun fokus pada hati yang saling menyayangi tanpa permusuhan, sedangkan Kompak fokus pada kesatuan gerak menjalankan tujuan bersama",
+      "C": "Rukun artinya selalu setuju dalam segala hal, sedangkan Kompak artinya bebas berjalan sendiri"
+    },
+    "correctOption": "B",
+    "answer": "B — Rukun soal keharmonisan hati, Kompak soal kesatuan gerak menjalankan tujuan bersama",
+    "note": "Bisa saja kita rukun dan tidak bermusuhan, tapi kalau disuruh kumpul acara malah menghilang sendiri-sendiri, berarti belum kompak.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgt-18",
+    "mode": "pg_text",
+    "pillar": "Empat Tali Keimanan",
+    "character": "Bersyukur",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "prompt": "Melihat story teman liburan ke luar negeri sementara kamu hanya di rumah, kamu tetap tersenyum dan mengucapkan Alhamdulillah karena masih sehat, punya keluarga utuh, dan iman yang terjaga. Tali keimanan yang kamu pegang adalah...",
+    "options": {
+      "A": "Bersyukur",
+      "B": "Berdoa",
+      "C": "Mempersungguh"
+    },
+    "correctOption": "A",
+    "answer": "A — Bersyukur",
+    "note": "Media sosial sering bikin kita lupa nikmat sendiri. Bersyukur adalah obat paling ampuh biar hati nggak gampang iri.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-19",
+    "mode": "pg_text",
+    "pillar": "Empat Tali Keimanan",
+    "character": "Berdoa",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "prompt": "Sebelum masuk ruang ujian dan sebelum tampil presentasi di depan kelas, kamu tidak hanya mengandalkan hafalan tetapi juga menengadahkan tangan memohon kemudahan kepada Allah. Ini mengamalkan tali keimanan...",
+    "options": {
+      "A": "Mengagungkan",
+      "B": "Berdoa",
+      "C": "Bersyukur"
+    },
+    "correctOption": "B",
+    "answer": "B — Berdoa",
+    "note": "Usaha keras tanpa doa rawan bikin sombong, dan doa tanpa usaha itu angan-angan. Keduanya harus jalan bareng.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-20",
+    "mode": "pg_text",
+    "pillar": "Empat Tali Keimanan",
+    "character": "Mengagungkan",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "prompt": "Begitu suara adzan berkumandang saat kamu dan teman-teman sedang asyik mengobrol di teras masjid, kamu langsung mengecilkan suara, menjawab adzan, dan berhenti bercanda. Sikap ini cerminan...",
+    "options": {
+      "A": "Berdoa",
+      "B": "Bersyukur",
+      "C": "Mengagungkan"
+    },
+    "correctOption": "C",
+    "answer": "C — Mengagungkan",
+    "note": "Mengagungkan Allah tampak dari hal kecil: menghormati adzan, mushaf Al-Qur'an, masjid, dan tidak menjadikan ibadah bahan bercanda.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-21",
+    "mode": "pg_text",
+    "pillar": "Empat Tali Keimanan",
+    "character": "Mempersungguh",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "prompt": "Hujan deras turun menjelang jadwal pengajian malam dan kasur terasa sangat nyaman. Tapi kamu tetap mengambil jas hujan dan berangkat demi menuntut ilmu agama. Tali keimanan yang sedang kamu buktikan adalah...",
+    "options": {
+      "A": "Mempersungguh",
+      "B": "Berdoa",
+      "C": "Bersyukur"
+    },
+    "correctOption": "A",
+    "answer": "A — Mempersungguh",
+    "note": "Musuh terbesar remaja zaman sekarang sering kali bukan hal besar, tapi 'mager'. Mempersungguh berarti menang melawan rasa malas.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-22",
+    "mode": "pg_text",
+    "pillar": "Empat Tali Keimanan",
+    "character": "Mengagungkan",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "prompt": "Saat sedang *push rank* game online, waktu shalat Ashar hampir habis. Kamu rela keluar dari pertandingan meski berisiko kena pengurangan poin di game demi mendahulukan panggilan Allah. Ini contoh nyata...",
+    "options": {
+      "A": "Bersyukur",
+      "B": "Mengagungkan",
+      "C": "Berdoa"
+    },
+    "correctOption": "B",
+    "answer": "B — Mengagungkan",
+    "note": "Mengagungkan Allah artinya meletakkan perintah-Nya di posisi nomor satu—di atas game, obrolan, maupun hiburan apa pun.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-23",
+    "mode": "pg_text",
+    "pillar": "Empat Tali Keimanan",
+    "character": "Mempersungguh",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "prompt": "Ketika shalat, bukan sekadar cepat-cepatan selesai agar bisa kembali membuka HP, melainkan kamu memperbaiki bacaan, tuma'ninah, dan berusaha khusyuk. Ini adalah penerapan...",
+    "options": {
+      "A": "Berdoa",
+      "B": "Bersyukur",
+      "C": "Mempersungguh"
+    },
+    "correctOption": "C",
+    "answer": "C — Mempersungguh",
+    "note": "Mempersungguh ibadah berarti meningkatkan kualitasnya, bukan sekadar menggugurkan kewajiban asal selesai.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-24",
+    "mode": "pg_text",
+    "pillar": "Empat Tali Keimanan",
+    "character": "Bersyukur",
+    "difficulty": "hard",
+    "hideOnStage": false,
+    "prompt": "Tiga petunjuk: (1) Mengakui dengan hati bahwa hidayah datang dari Allah, (2) Mengucapkan pujian lewat lisan, (3) Membuktikannya dengan menggunakan anggota tubuh untuk taat, bukan maksiat. Ini adalah tiga rukun dari...",
+    "options": {
+      "A": "Bersyukur",
+      "B": "Istirja'",
+      "C": "Mengagungkan"
+    },
+    "correctOption": "A",
+    "answer": "A — Bersyukur",
+    "note": "Syukur sejati bukan cuma di mulut bilang 'Alhamdulillah', tapi mata, jari di HP, dan waktu kita dipakai untuk hal yang diridhai Allah.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgt-25",
+    "mode": "pg_text",
+    "pillar": "Empat Tali Keimanan",
+    "character": "Berdoa",
+    "difficulty": "hard",
+    "hideOnStage": false,
+    "prompt": "Mengapa dalam Empat Tali Keimanan, 'Berdoa' tetap wajib dipegang erat bahkan oleh orang yang merasa ibadahnya sudah rajin dan ilmunya sudah banyak?",
+    "options": {
+      "A": "Agar terlihat alim di hadapan teman-teman",
+      "B": "Karena hati manusia mudah berbolak-balik sehingga hanya Allah yang mampu menjaga kita tetap istiqomah",
+      "C": "Karena berdoa bisa menggantikan kewajiban belajar dan bekerja"
+    },
+    "correctOption": "B",
+    "answer": "B — Karena hati mudah berbolak-balik, hanya Allah yang mampu menjaga kita tetap istiqomah",
+    "note": "Tidak ada jaminan kita yang semangat hari ini akan tetap baik esok hari tanpa terus meminta ketetapan iman kepada Allah.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgt-26",
+    "mode": "pg_text",
+    "pillar": "Tiga Prinsip Kerja",
+    "character": "Janji",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "prompt": "Kamu sudah bilang ke ketua panitia, 'Siap, besok jam 8 pagi aku datang bantu angkat kursi.' Keesokan harinya walau semalam baru tidur larut, kamu tetap datang tepat pukul 08.00. Prinsip kerja yang kamu tegakkan adalah...",
+    "options": {
+      "A": "Janji",
+      "B": "Kurup",
+      "C": "Benar"
+    },
+    "correctOption": "A",
+    "answer": "A — Janji",
+    "note": "Kehormatan seseorang terlihat dari omongannya. Jangan mudah bilang 'OTW' kalau baru bangun tidur.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-27",
+    "mode": "pg_text",
+    "pillar": "Tiga Prinsip Kerja",
+    "character": "Benar",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "prompt": "Panitia membutuhkan dana cepat untuk acara, lalu ada ide mengadakan taruhan berhadiah uang agar peserta tertarik. Kamu menolak ide itu karena melanggar syariat meski hasilnya menjanjikan. Prinsip kerja yang kamu pegang adalah...",
+    "options": {
+      "A": "Kurup",
+      "B": "Benar",
+      "C": "Janji"
+    },
+    "correctOption": "B",
+    "answer": "B — Benar",
+    "note": "Tujuan yang baik harus ditempuh dengan cara yang Benar (halal dan sesuai aturan), tidak boleh menghalalkan segala cara.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-28",
+    "mode": "pg_text",
+    "pillar": "Tiga Prinsip Kerja",
+    "character": "Kurup",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "prompt": "Panitia malam tahun baru menyepakati dekorasi selesai jam 16.00. Tapi karena terlalu sibuk mengobrol dan ganti konsep tanpa rencana, dekorasi baru beres jam 19.00 dan banyak bahan terbuang. Prinsip kerja apa yang paling dilanggar?",
+    "options": {
+      "A": "Benar",
+      "B": "Amanah",
+      "C": "Kurup"
+    },
+    "correctOption": "C",
+    "answer": "C — Kurup",
+    "note": "Kurup artinya kerja efektif, efisien, tepat waktu, dan tepat sasaran tanpa membuang waktu, tenaga, maupun biaya.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-29",
+    "mode": "pg_text",
+    "pillar": "Tiga Prinsip Kerja",
+    "character": "Janji",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "prompt": "Jika kamu sudah berjanji datang ke kegiatan tapi tiba-tiba motormu bocor parah di jalan sehingga pasti terlambat, sikap paling bertanggung jawab terhadap prinsip 'Janji' adalah...",
+    "options": {
+      "A": "Segera menghubungi penanggung jawab secara jujur dan memberi estimasi waktu datang, bukan menghilang tanpa kabar",
+      "B": "Mematikan data internet agar tidak ditanya-tanya di grup WA",
+      "C": "Langsung pulang saja karena merasa sudah terlanjur malu"
+    },
+    "correctOption": "A",
+    "answer": "A — Segera mengabari secara jujur dengan estimasi waktu, bukan menghilang tanpa kabar",
+    "note": "Menghilang tanpa kabar (ghosting) merusak kepercayaan. Saat ada uzur nyata, komunikasi cepat adalah bentuk menjaga komitmen.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-30",
+    "mode": "pg_text",
+    "pillar": "Tiga Prinsip Kerja",
+    "character": "Kurup",
+    "difficulty": "hard",
+    "hideOnStage": false,
+    "prompt": "Farhan belajar 5 jam menjelang ulangan, tapi setiap 5 menit ia membuka notifikasi chat dan video pendek sehingga materi tidak masuk ke otak. Jika dievaluasi dengan Tiga Prinsip Kerja, masalah utama Farhan ada pada...",
+    "options": {
+      "A": "Prinsip Benar, karena belajar di malam hari dilarang",
+      "B": "Prinsip Kurup, karena waktunya banyak terbuang tanpa hasil yang efektif dan tepat sasaran",
+      "C": "Prinsip Janji, karena tidak mengajak temannya belajar"
+    },
+    "correctOption": "B",
+    "answer": "B — Prinsip Kurup, karena waktu habis tanpa hasil yang efektif dan tepat sasaran",
+    "note": "Sibuk lama belum tentu produktif. Belajar 1 jam fokus tanpa distraksi HP jauh lebih Kurup daripada 5 jam sambil scroll.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgt-31",
+    "mode": "pg_text",
+    "pillar": "Tiga Prinsip Kerja",
+    "character": "Benar",
+    "difficulty": "hard",
+    "hideOnStage": false,
+    "prompt": "Seorang siswa menyelesaikan proyek desain poster sangat cepat, hemat biaya, dan selesai sebelum tenggat waktu, tapi ternyata ia mengambil karya desainer lain tanpa izin lalu menghapus watermark-nya. Prinsip kerja mana yang ia langgar?",
+    "options": {
+      "A": "Janji",
+      "B": "Kurup",
+      "C": "Benar"
+    },
+    "correctOption": "C",
+    "answer": "C — Benar",
+    "note": "Cepat dan tepat waktu (Kurup & Janji) menjadi tidak berkah kalau melanggar aturan dan hak orang lain (tidak Benar).",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgt-32",
+    "mode": "pg_text",
+    "pillar": "Empat Maqodirulloh",
+    "character": "Istirja' saat musibah",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "prompt": "HP kesayanganmu tidak sengaja jatuh ke lantai hingga layarnya retak parah. Respons spontan pertama yang paling sesuai dengan Empat Maqodirulloh adalah...",
+    "options": {
+      "A": "Mengucapkan 'Inna lillahi wa inna ilaihi raji'un' (Istirja') dan menenangkan hati",
+      "B": "Berteriak mengeluarkan kata-kata kasar karena kesal",
+      "C": "Menyalahkan orang di sekitar padahal jatuh dari tangan sendiri"
+    },
+    "correctOption": "A",
+    "answer": "A — Mengucapkan 'Inna lillahi wa inna ilaihi raji'un' (Istirja') dan menenangkan hati",
+    "note": "Istirja' melatih refleks lisan dan hati kita agar sadar semua titipan bisa diambil Allah kapan saja, jadi nggak asal mengumpat.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-33",
+    "mode": "pg_text",
+    "pillar": "Empat Maqodirulloh",
+    "character": "Bertaubat atas kesalahan",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "prompt": "Kamu sadar semalam terlalu asyik begadang sampai melewatkan shalat Subuh. Sikap Maqodirulloh yang tepat menghadapi kesalahan diri sendiri adalah...",
+    "options": {
+      "A": "Menganggapnya takdir sehingga tidak perlu merasa bersalah",
+      "B": "Segera beristighfar, bertaubat, dan memperbaiki jam tidur agar tidak terulang",
+      "C": "Membiarkannya karena banyak teman lain yang juga sering kesiangan"
+    },
+    "correctOption": "B",
+    "answer": "B — Segera beristighfar, bertaubat, dan memperbaiki jam tidur agar tidak terulang",
+    "note": "Jangan berlindung di balik kata 'sudah takdir' untuk maksiat atau lalai. Saat salah, solusinya segera bertaubat dan berubah.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-34",
+    "mode": "pg_text",
+    "pillar": "Empat Maqodirulloh",
+    "character": "Syukur atas nikmat",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "prompt": "Setelah latihan keras, timmu akhirnya memenangkan lomba atau kamu lulus ujian dengan nilai memuaskan. Sikap menghadapi takdir baik ini adalah...",
+    "options": {
+      "A": "Pamer berlebihan di medsos sambil merendahkan peserta yang kalah",
+      "B": "Merasa semua murni karena kehebatan diri sendiri",
+      "C": "Syukur atas nikmat dengan mengucap Alhamdulillah dan tetap rendah hati"
+    },
+    "correctOption": "C",
+    "answer": "C — Syukur atas nikmat dengan mengucap Alhamdulillah dan tetap rendah hati",
+    "note": "Takdir baik juga ujian—apakah membuat kita makin dekat dan bersyukur kepada Allah, atau malah lupa diri dan sombong.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-35",
+    "mode": "pg_text",
+    "pillar": "Empat Maqodirulloh",
+    "character": "Sabar dalam cobaan",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "prompt": "Kamu sudah belajar sungguh-sungguh untuk seleksi beasiswa atau tim inti sekolah, tapi ternyata belum lolos. Daripada putus asa atau membenci takdir, kamu menerima dengan lapang dada dan siap mencoba lagi. Ini adalah...",
+    "options": {
+      "A": "Sabar dalam cobaan",
+      "B": "Bertaubat atas kesalahan",
+      "C": "Syukur atas nikmat"
+    },
+    "correctOption": "A",
+    "answer": "A — Sabar dalam cobaan",
+    "note": "Sabar bukan berarti pasrah berhenti berjuang, tapi menahan hati dari putus asa sambil terus melangkah memperbaiki ikhtiar.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-36",
+    "mode": "pg_text",
+    "pillar": "Empat Maqodirulloh",
+    "character": "Bertaubat atas kesalahan",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "prompt": "Terkadang kita terpeleset melakukan dosa kecil saat sendirian membuka internet, lalu muncul rasa malas ibadah karena merasa 'sudah terlanjur kotor'. Menurut Empat Maqodirulloh, apa yang harus dilakukan?",
+    "options": {
+      "A": "Menjauh dari pengajian sampai merasa sudah suci kembali",
+      "B": "Bertaubat sungguh-sungguh, hapus pemicunya, dan segera kembali mendekat ke lingkungan baik",
+      "C": "Melanjutkannya sekalian karena merasa tidak mungkin berubah"
+    },
+    "correctOption": "B",
+    "answer": "B — Bertaubat sungguh-sungguh, hapus pemicunya, dan kembali ke lingkungan baik",
+    "note": "Setan paling senang kalau kita putus asa setelah berbuat salah. Pintu taubat selalu terbuka selama kita mau berhenti dan bangkit.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-37",
+    "mode": "pg_text",
+    "pillar": "Empat Maqodirulloh",
+    "character": "Istirja' saat musibah",
+    "difficulty": "hard",
+    "hideOnStage": false,
+    "prompt": "Acara outdoor yang sudah disiapkan panitia selama dua minggu tiba-tiba diguyur hujan badai sejam sebelum mulai. Mengapa sikap 'Istirja' saat musibah' menjadi kunci pertama sebelum mencari solusi darurat?",
+    "options": {
+      "A": "Supaya panitia langsung membubarkan acara tanpa repot",
+      "B": "Agar bisa mencari siapa panitia yang salah memilih tanggal",
+      "C": "Agar hati tenang menerima ketetapan Allah sehingga pikiran jernih mencari rencana cadangan tanpa saling menyalahkan"
+    },
+    "correctOption": "C",
+    "answer": "C — Agar hati tenang menerima ketetapan Allah sehingga pikiran jernih mencari solusi",
+    "note": "Panik dan saling menyalahkan tidak mengubah keadaan. Mengembalikan urusan ke Allah bikin kepala dingin cari Plan B.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgt-38",
+    "mode": "pg_text",
+    "pillar": "Empat Maqodirulloh",
+    "character": "Sabar dalam cobaan",
+    "difficulty": "hard",
+    "hideOnStage": false,
+    "prompt": "Mana pasangan sikap Maqodirulloh yang paling tepat antara kondisi hidup dengan respons hatinya?",
+    "options": {
+      "A": "Mendapat cobaan → Sabar; Terjatuh dalam dosa → Bertaubat; Mendapat nikmat → Syukur",
+      "B": "Mendapat cobaan → Bertaubat saja; Terjatuh dalam dosa → Sabar saja; Mendapat nikmat → Istirja'",
+      "C": "Mendapat musibah → Diam memendam amarah; Mendapat nikmat → Disembunyikan agar tidak tahu"
+    },
+    "correctOption": "A",
+    "answer": "A — Cobaan → Sabar; Dosa → Bertaubat; Nikmat → Syukur",
+    "note": "Empat Maqodirulloh adalah kompas mental: apa pun yang terjadi hari ini—senang, susah, atau salah—semua ada kunci sikapnya.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgt-39",
+    "mode": "pg_text",
+    "pillar": "Empat Roda Kehidupan",
+    "character": "Yang kuat membantu yang lemah",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "prompt": "Saat bersih-bersih lokasi acara, kamu melihat teman yang badannya lebih kecil kesulitan mengangkat galon air sendirian. Kamu langsung turun tangan mengambil alih tanpa diminta. Ini penerapan roda kehidupan...",
+    "options": {
+      "A": "Yang ingat mengingatkan yang lupa",
+      "B": "Yang kuat membantu yang lemah",
+      "C": "Yang bisa membantu yang belum bisa"
+    },
+    "correctOption": "B",
+    "answer": "B — Yang kuat membantu yang lemah",
+    "note": "Kelebihan tenaga, fasilitas, atau rezeki yang Allah titipkan ke kita bukan buat gagah-gagahan, tapi buat menolong yang butuh.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-40",
+    "mode": "pg_text",
+    "pillar": "Empat Roda Kehidupan",
+    "character": "Yang bisa membantu yang belum bisa",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "prompt": "Kamu mahir mengedit video dan desain di Canva, sementara adik kelasmu kebingungan membuat poster kegiatan. Kamu meluangkan 30 menit mengajarinya sampai paham. Ini cerminan...",
+    "options": {
+      "A": "Yang kuat membantu yang lemah",
+      "B": "Yang salah dinasihati untuk bertaubat",
+      "C": "Yang bisa membantu yang belum bisa"
+    },
+    "correctOption": "C",
+    "answer": "C — Yang bisa membantu yang belum bisa",
+    "note": "Ilmu dan skill nggak akan berkurang saat dibagikan—justru makin tajam sekaligus jadi amal jariyah.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-41",
+    "mode": "pg_text",
+    "pillar": "Empat Roda Kehidupan",
+    "character": "Yang ingat mengingatkan yang lupa",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "prompt": "Temanmu asyik ngobrol sampai lupa kalau sudah masuk waktu Maghrib dan lupa membawa buku catatan pengajian. Kamu menepuk pundaknya pelan dan mengajaknya bersiap. Ini wujud...",
+    "options": {
+      "A": "Yang ingat mengingatkan yang lupa",
+      "B": "Yang kuat membantu yang lemah",
+      "C": "Yang bisa membantu yang belum bisa"
+    },
+    "correctOption": "A",
+    "answer": "A — Yang ingat mengingatkan yang lupa",
+    "note": "Sahabat sejati bukan yang membiarkan kita lalai, tapi yang mau mengingatkan shalat dan kebaikan sebelum terlambat.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-42",
+    "mode": "pg_text",
+    "pillar": "Empat Roda Kehidupan",
+    "character": "Yang salah dinasihati untuk bertaubat",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "prompt": "Kamu tahu sahabat dekatmu diam-diam mulai merokok atau bolos pengajian karena salah pergaulan. Sikap terbaik sesuai Empat Roda Kehidupan adalah...",
+    "options": {
+      "A": "Menyebarkan aibnya di grup agar dia malu dan kapok",
+      "B": "Mengajaknya bicara empat mata dengan lembut, menasihati, dan merangkulnya kembali ke kebaikan",
+      "C": "Membiarkannya saja dengan alasan 'urusan masing-masing'"
+    },
+    "correctOption": "B",
+    "answer": "B — Mengajaknya bicara empat mata dengan lembut dan merangkulnya kembali ke kebaikan",
+    "note": "Menasihati orang yang salah tujuannya menyelamatkan dia, bukan mempermalukannya di depan umum.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-43",
+    "mode": "pg_text",
+    "pillar": "Empat Roda Kehidupan",
+    "character": "Yang kuat membantu yang lemah",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "prompt": "Ada teman satu kelompok pengajian yang segan ikut acara kebersamaan karena sedang kesulitan uang iuran. Teman-teman lain diam-diam patungan menutup kekurangannya agar ia tetap bisa ikut tanpa malu. Ini wujud...",
+    "options": {
+      "A": "Yang ingat mengingatkan yang lupa",
+      "B": "Yang salah dinasihati untuk bertaubat",
+      "C": "Yang kuat membantu yang lemah"
+    },
+    "correctOption": "C",
+    "answer": "C — Yang kuat membantu yang lemah",
+    "note": "Bentuk 'kuat membantu yang lemah' termasuk saling menopang secara ekonomi secara halus tanpa merendahkan harga diri teman.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-44",
+    "mode": "pg_text",
+    "pillar": "Empat Roda Kehidupan",
+    "character": "Yang bisa membantu yang belum bisa",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "prompt": "Saat latihan baca Al-Qur'an, ada teman baru yang masih terbata-bata. Alih-alih menertawakannya, kamu duduk di sebelahnya dan membimbing makhrajnya pelan-pelan. Roda kehidupan yang berputar di sini adalah...",
+    "options": {
+      "A": "Yang bisa membantu yang belum bisa",
+      "B": "Yang salah dinasihati untuk bertaubat",
+      "C": "Yang ingat mengingatkan yang lupa"
+    },
+    "correctOption": "A",
+    "answer": "A — Yang bisa membantu yang belum bisa",
+    "note": "Menertawakan orang yang sedang belajar bisa mematahkan semangatnya. Bimbinglah dengan sabar seperti kita dulu juga pernah belajar.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-45",
+    "mode": "pg_text",
+    "pillar": "Empat Roda Kehidupan",
+    "character": "Yang ingat mengingatkan yang lupa",
+    "difficulty": "hard",
+    "hideOnStage": false,
+    "prompt": "Saat temanmu mengingatkan dengan baik bahwa kamu lupa membalas pesan penting panitia atau lupa piket, bagaimana seharusnya kamu merespons agar Empat Roda Kehidupan tetap berputar lancar?",
+    "options": {
+      "A": "Tersinggung dan balik mencari kesalahan dia minggu lalu",
+      "B": "Berterima kasih tanpa baper, mengakui kelupaan, lalu segera menindaklanjutinya",
+      "C": "Menganggapnya sok rajin dan sok mengatur"
+    },
+    "correctOption": "B",
+    "answer": "B — Berterima kasih tanpa baper, mengakui kelupaan, lalu segera menindaklanjutinya",
+    "note": "Roda kehidupan bisa macet kalau kita anti kritik. Orang yang mau mengingatkan kita sebenarnya sedang peduli.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgt-46",
+    "mode": "pg_text",
+    "pillar": "Empat Roda Kehidupan",
+    "character": "Yang salah dinasihati untuk bertaubat",
+    "difficulty": "hard",
+    "hideOnStage": false,
+    "prompt": "Mengapa menasihati teman yang berbuat salah di depan banyak orang justru sering gagal membuatnya bertaubat?",
+    "options": {
+      "A": "Karena orang yang salah tidak perlu dinasihati sama sekali",
+      "B": "Karena nasihat hanya boleh diberikan lewat pesan teks panjang",
+      "C": "Karena menegur di depan umum terasa seperti menghina, sehingga memicu ego dan defensif, bukan kesadaran"
+    },
+    "correctOption": "C",
+    "answer": "C — Menegur di depan umum memicu rasa malu dan ego, bukan kesadaran berubah",
+    "note": "Nasihat di tempat sepi adalah bentuk kasih sayang; nasihat di tempat ramai sering terasa seperti penghakiman.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgt-47",
+    "mode": "pg_text",
+    "pillar": "Lima Syarat Rukun dan Kompak",
+    "character": "Berbicara yang baik dan benar",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "prompt": "Di tongkrongan atau grup WA kelas, lagi ramai teman-teman memanggil satu sama lain dengan julukan fisik yang menyakitkan sambil bilang 'cuma bercanda'. Kamu memilih tidak ikut dan tetap memanggil nama baiknya. Ini menjaga syarat...",
+    "options": {
+      "A": "Berbicara yang baik dan benar",
+      "B": "Sabar dan mengalah demi kebaikan bersama",
+      "C": "Jujur, dapat dipercaya, dan saling mempercayai"
+    },
+    "correctOption": "A",
+    "answer": "A — Berbicara yang baik dan benar",
+    "note": "Bercanda yang bikin orang lain sakit hati bukan humor, tapi lisan yang melukai. Jaga ucapan di dunia nyata maupun kolom chat.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-48",
+    "mode": "pg_text",
+    "pillar": "Lima Syarat Rukun dan Kompak",
+    "character": "Tidak menyakiti/merusak diri sendiri maupun sesama",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "prompt": "Menolak ajakan teman untuk mencoba vape/rokok, balap liar, atau merusak fasilitas sekolah adalah bentuk nyata menjalankan syarat rukun dan kompak, yaitu...",
+    "options": {
+      "A": "Saling memperhatikan dan menjaga perasaan",
+      "B": "Tidak menyakiti/merusak diri sendiri maupun sesama",
+      "C": "Berbicara yang baik dan benar"
+    },
+    "correctOption": "B",
+    "answer": "B — Tidak menyakiti/merusak diri sendiri maupun sesama",
+    "note": "Tubuh dan masa depan kita adalah amanah Allah. Menjaga diri dari hal yang merusak berarti menyayangi diri sendiri dan orang tua.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-49",
+    "mode": "pg_text",
+    "pillar": "Lima Syarat Rukun dan Kompak",
+    "character": "Saling memperhatikan dan menjaga perasaan",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "prompt": "Saat melihat ada anggota baru yang duduk sendirian di pojok ruangan sambil menatap HP karena canggung, kamu langsung menghampiri, kenalan, dan mengajaknya gabung mengobrol. Ini wujud...",
+    "options": {
+      "A": "Jujur, dapat dipercaya, dan saling mempercayai",
+      "B": "Sabar dan mengalah demi kebaikan bersama",
+      "C": "Saling memperhatikan dan menjaga perasaan"
+    },
+    "correctOption": "C",
+    "answer": "C — Saling memperhatikan dan menjaga perasaan",
+    "note": "Satu sapaan hangat bisa bikin orang baru merasa diterima dan betah di lingkungan yang baik.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-50",
+    "mode": "pg_text",
+    "pillar": "Lima Syarat Rukun dan Kompak",
+    "character": "Sabar dan mengalah demi kebaikan bersama",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "prompt": "Dua anggota tim berdebat panas soal pilihan warna baju acara sampai suasana rapat menegang. Kamu yang sebenarnya lebih suka warna lain memilih mengalah agar rapat cepat selesai dan semua tetap akrab. Ini adalah sikap...",
+    "options": {
+      "A": "Sabar dan mengalah demi kebaikan bersama",
+      "B": "Tidak menyakiti/merusak diri sendiri maupun sesama",
+      "C": "Berbicara yang baik dan benar"
+    },
+    "correctOption": "A",
+    "answer": "A — Sabar dan mengalah demi kebaikan bersama",
+    "note": "Mengalah dalam urusan selera bukan berarti lemah—justru tanda hati yang dewasa karena lebih memilih persatuan daripada ego.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-51",
+    "mode": "pg_text",
+    "pillar": "Lima Syarat Rukun dan Kompak",
+    "character": "Jujur, dapat dipercaya, dan saling mempercayai",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "prompt": "Saat temanmu sedang bertugas membeli konsumsi dan belum sempat membalas chat, kamu tidak langsung menuduh dia membawa kabur uang atau malas-malasan, melainkan berbaik sangka menunggu kabarnya. Ini menjaga syarat...",
+    "options": {
+      "A": "Berbicara yang baik dan benar",
+      "B": "Jujur, dapat dipercaya, dan saling mempercayai",
+      "C": "Sabar dan mengalah demi kebaikan bersama"
+    },
+    "correctOption": "B",
+    "answer": "B — Jujur, dapat dipercaya, dan saling mempercayai",
+    "note": "Persaudaraan gampang retak kalau isinya saling curiga. Jadilah orang yang bisa dipercaya, sekaligus mau berbaik sangka pada teman.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-52",
+    "mode": "pg_text",
+    "pillar": "Lima Syarat Rukun dan Kompak",
+    "character": "Saling memperhatikan dan menjaga perasaan",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "prompt": "Di depan teman yang baru saja gagal masuk sekolah favorit yang ia impikan, kamu menahan diri untuk tidak terus-menerus membanggakan keberhasilanmu dan justru memberi semangat. Ini bentuk kepekaan...",
+    "options": {
+      "A": "Tidak menyakiti/merusak diri sendiri maupun sesama",
+      "B": "Jujur, dapat dipercaya, dan saling mempercayai",
+      "C": "Saling memperhatikan dan menjaga perasaan"
+    },
+    "correctOption": "C",
+    "answer": "C — Saling memperhatikan dan menjaga perasaan",
+    "note": "Empati berarti tahu kapan harus bercerita tentang kemenangan kita dan kapan harus menjadi pendengar bagi teman yang sedang sedih.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-53",
+    "mode": "pg_text",
+    "pillar": "Lima Syarat Rukun dan Kompak",
+    "character": "Berbicara yang baik dan benar",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "prompt": "Sebelum meneruskan berita heboh atau gosip tentang seseorang di grup chat, kamu berhenti sejenak mengecek kebenarannya dan menanyakan: 'Apakah ini bermanfaat kalau disebar?' Ini mengamalkan...",
+    "options": {
+      "A": "Berbicara yang baik dan benar",
+      "B": "Sabar dan mengalah demi kebaikan bersama",
+      "C": "Tidak menyakiti/merusak diri sendiri maupun sesama"
+    },
+    "correctOption": "A",
+    "answer": "A — Berbicara yang baik dan benar",
+    "note": "Di era HP, jari kita adalah lisan kedua. Jangan asal forward gosip atau hoaks yang belum tentu benar.",
+    "timerSeconds": 20
+  },
+  {
+    "id": "pgt-54",
+    "mode": "pg_text",
+    "pillar": "Lima Syarat Rukun dan Kompak",
+    "character": "Tidak menyakiti/merusak diri sendiri maupun sesama",
+    "difficulty": "hard",
+    "hideOnStage": false,
+    "prompt": "Seseorang membuat stiker WhatsApp dari foto aib temannya yang sedang tertidur lalu mengirimnya ke grup besar hingga teman tersebut malu dan menarik diri dari pergaulan. Pelanggaran paling tajam pada kasus ini adalah...",
+    "options": {
+      "A": "Kurang kompak dalam membuat konten hiburan",
+      "B": "Menyakiti sesama secara psikis dan gagal menjaga perasaan teman",
+      "C": "Hanya masalah selera humor yang berbeda"
+    },
+    "correctOption": "B",
+    "answer": "B — Menyakiti sesama secara psikis dan gagal menjaga perasaan teman",
+    "note": "Menyakiti sesama tidak selalu lewat pukulan fisik—mempermalukan teman secara digital bisa meninggalkan luka batin yang lama.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgt-55",
+    "mode": "pg_text",
+    "pillar": "Lima Syarat Rukun dan Kompak",
+    "character": "Sabar dan mengalah demi kebaikan bersama",
+    "difficulty": "hard",
+    "hideOnStage": false,
+    "prompt": "Kapan prinsip 'Sabar dan mengalah demi kebaikan bersama' BOLEH diterapkan, dan kapan TIDAK BOLEH diterapkan?",
+    "options": {
+      "A": "Boleh mengalah dalam segala hal, termasuk jika diajak melanggar syariat agar tetap akur",
+      "B": "Tidak boleh mengalah sama sekali agar tidak diremehkan teman",
+      "C": "Boleh mengalah dalam urusan ego, selera, dan kepentingan pribadi; tetapi tidak boleh mengalah dalam urusan kebenaran syariat"
+    },
+    "correctOption": "C",
+    "answer": "C — Mengalah dalam urusan ego/pribadi demi persatuan, tapi tetap tegas dalam prinsip syariat",
+    "note": "Kunci kedewasaan: lembut dan mudah mengalah untuk urusan pribadi, namun kokoh untuk urusan hukum Allah.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgi-01",
+    "mode": "pg_image",
+    "pillar": "Tri Sukses Generus",
+    "character": "Akhlaqul Karimah",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "imageUrl": "/images/soal/soal-01.webp",
+    "prompt": "Perhatikan adegan pada gambar! Sikap remaja terhadap orang tuanya ini paling mencerminkan pilar Tri Sukses...",
+    "options": {
+      "A": "Akhlaqul Karimah",
+      "B": "Mandiri",
+      "C": "Alim / Faqih"
+    },
+    "correctOption": "A",
+    "answer": "A — Akhlaqul Karimah",
+    "note": "Berpamitan dengan sopan, mencium tangan, dan tersenyum tulus ke orang tua adalah akhlak mulia yang bikin hidup berkah.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgi-02",
+    "mode": "pg_image",
+    "pillar": "Tri Sukses Generus",
+    "character": "Mandiri",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "imageUrl": "/images/soal/soal-02.webp",
+    "prompt": "Lihat aktivitas remaja di kamarnya pada gambar! Kebiasaan membereskan kamar dan menyiapkan perlengkapan sendiri tanpa disuruh adalah latihan...",
+    "options": {
+      "A": "Rukun",
+      "B": "Mandiri",
+      "C": "Istirja'"
+    },
+    "correctOption": "B",
+    "answer": "B — Mandiri",
+    "note": "Kemandirian dimulai dari hal paling dekat: merapikan kasur, mencuci piring sendiri, dan bertanggung jawab atas barang pribadi.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgi-03",
+    "mode": "pg_image",
+    "pillar": "Enam Thabiat Luhur",
+    "character": "Kerja sama yang baik",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "imageUrl": "/images/soal/soal-03.webp",
+    "prompt": "Amati kekompakan para remaja membersihkan halaman masjid dengan pembagian tugas yang jelas! Ini paling kuat menggambarkan...",
+    "options": {
+      "A": "Mujhid-Muzhid",
+      "B": "Jujur",
+      "C": "Kerja sama yang baik"
+    },
+    "correctOption": "C",
+    "answer": "C — Kerja sama yang baik",
+    "note": "Pekerjaan berat terasa ringan dan cepat selesai saat semua mengambil peran tanpa saling menunggu.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgi-04",
+    "mode": "pg_image",
+    "pillar": "Enam Thabiat Luhur",
+    "character": "Jujur",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "imageUrl": "/images/soal/soal-04.webp",
+    "prompt": "Perhatikan situasi di meja kantin/toko pada gambar! Mengembalikan dompet atau uang kembalian berlebih kepada pemiliknya adalah wujud nyata...",
+    "options": {
+      "A": "Jujur",
+      "B": "Kurup",
+      "C": "Kompak"
+    },
+    "correctOption": "A",
+    "answer": "A — Jujur",
+    "note": "Tidak mengambil hak yang bukan milik kita meski tidak ada CCTV yang melihat adalah bukti iman yang hidup.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgi-05",
+    "mode": "pg_image",
+    "pillar": "Enam Thabiat Luhur",
+    "character": "Mujhid-Muzhid",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "imageUrl": "/images/soal/soal-05.webp",
+    "prompt": "Remaja pada gambar memasukkan sisa uang jajan ke celengan dan menolak godaan belanja barang impulsif. Karakter Enam Thabiat Luhur yang tampak adalah...",
+    "options": {
+      "A": "Amanah",
+      "B": "Mujhid-Muzhid",
+      "C": "Rukun"
+    },
+    "correctOption": "B",
+    "answer": "B — Mujhid-Muzhid",
+    "note": "Bisa membedakan mana 'kebutuhan' dan mana 'keinginan' bikin kita terlatih hidup hemat sejak muda.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgi-06",
+    "mode": "pg_image",
+    "pillar": "Enam Thabiat Luhur",
+    "character": "Amanah",
+    "difficulty": "hard",
+    "hideOnStage": false,
+    "imageUrl": "/images/soal/soal-06.webp",
+    "prompt": "Lihat perbandingan dua tangan pada gambar: satu mencatat rapi pemasukan & pengeluaran uang kas dengan nota lengkap. Ini paling tepat menunjukkan karakter...",
+    "options": {
+      "A": "Rukun",
+      "B": "Kompak",
+      "C": "Amanah"
+    },
+    "correctOption": "C",
+    "answer": "C — Amanah",
+    "note": "Transparan dan rapi dalam mencatat titipan orang lain adalah cara terbaik menjaga amanah sekaligus mencegah fitnah.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgi-07",
+    "mode": "pg_image",
+    "pillar": "Empat Tali Keimanan",
+    "character": "Mengagungkan",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "imageUrl": "/images/soal/soal-07.webp",
+    "prompt": "Lihat respons remaja pada gambar saat mendengar panggilan adzan: ia langsung meletakkan stik game/HP dan bergegas mengambil wudhu. Ini mencerminkan...",
+    "options": {
+      "A": "Mengagungkan",
+      "B": "Berdoa",
+      "C": "Bersyukur"
+    },
+    "correctOption": "A",
+    "answer": "A — Mengagungkan",
+    "note": "Berani meninggalkan layar HP saat waktu shalat tiba adalah bukti nyata kita mengagungkan Allah di atas hiburan.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgi-08",
+    "mode": "pg_image",
+    "pillar": "Empat Tali Keimanan",
+    "character": "Mempersungguh",
+    "difficulty": "hard",
+    "hideOnStage": false,
+    "imageUrl": "/images/soal/soal-08.webp",
+    "prompt": "Meski hujan turun di luar dan teman lain memilih rebahan, remaja pada gambar tetap memakai jas hujan berangkat mengaji membawa Al-Qur'an. Ini simbol kuat dari...",
+    "options": {
+      "A": "Syukur atas nikmat",
+      "B": "Mempersungguh",
+      "C": "Istirja'"
+    },
+    "correctOption": "B",
+    "answer": "B — Mempersungguh",
+    "note": "Kualitas iman terlihat saat ada rintangan kecil—apakah kita cari alasan untuk absen, atau tetap memperjuangkannya.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgi-09",
+    "mode": "pg_image",
+    "pillar": "Tiga Prinsip Kerja",
+    "character": "Kurup",
+    "difficulty": "hard",
+    "hideOnStage": false,
+    "imageUrl": "/images/soal/soal-09.webp",
+    "prompt": "Amati meja belajar pada gambar: ada jadwal rapi, HP ditaruh jauh dalam mode senyap, dan tugas selesai tepat waktu sebelum malam. Prinsip kerja yang diterapkan adalah...",
+    "options": {
+      "A": "Janji",
+      "B": "Benar",
+      "C": "Kurup"
+    },
+    "correctOption": "C",
+    "answer": "C — Kurup",
+    "note": "Mengelola waktu dan menjauhkan distraksi bikin kerja kita tuntas lebih cepat dan hasilnya jauh lebih rapi.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgi-10",
+    "mode": "pg_image",
+    "pillar": "Empat Maqodirulloh",
+    "character": "Istirja' saat musibah",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "imageUrl": "/images/soal/soal-10.webp",
+    "prompt": "Sepeda/motor remaja pada gambar mengalami ban bocor di tengah jalan, tapi ekspresinya tetap tenang sambil mengelus dada. Sikap Maqodirulloh yang tepat di momen ini adalah...",
+    "options": {
+      "A": "Istirja' saat musibah",
+      "B": "Bertaubat atas kesalahan",
+      "C": "Syukur atas nikmat"
+    },
+    "correctOption": "A",
+    "answer": "A — Istirja' saat musibah",
+    "note": "Musibah kecil di jalan sering jadi ujian emosi pertama. Tenangkan hati dengan Istirja', bukan marah-marah.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgi-11",
+    "mode": "pg_image",
+    "pillar": "Empat Maqodirulloh",
+    "character": "Sabar dalam cobaan",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "imageUrl": "/images/soal/soal-11.webp",
+    "prompt": "Lihat kertas nilai ujian yang belum memuaskan di meja, namun remaja tersebut tidak merobeknya melainkan menandai bagian salah untuk dipelajari ulang. Ini mencerminkan...",
+    "options": {
+      "A": "Syukur atas nikmat",
+      "B": "Sabar dalam cobaan",
+      "C": "Mengagungkan"
+    },
+    "correctOption": "B",
+    "answer": "B — Sabar dalam cobaan",
+    "note": "Gagal sekali bukan akhir dunia. Orang sabar mengubah kekecewaan menjadi bahan bakar untuk bangkit lebih pintar.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgi-12",
+    "mode": "pg_image",
+    "pillar": "Empat Roda Kehidupan",
+    "character": "Yang bisa membantu yang belum bisa",
+    "difficulty": "easy",
+    "hideOnStage": false,
+    "imageUrl": "/images/soal/soal-12.webp",
+    "prompt": "Kakak SMA di gambar sedang duduk sabar membimbing adik SMP membaca Al-Qur'an di teras masjid. Ini penerapan Empat Roda Kehidupan...",
+    "options": {
+      "A": "Yang kuat membantu yang lemah",
+      "B": "Yang ingat mengingatkan yang lupa",
+      "C": "Yang bisa membantu yang belum bisa"
+    },
+    "correctOption": "C",
+    "answer": "C — Yang bisa membantu yang belum bisa",
+    "note": "Lingkungan yang sehat adalah tempat yang lebih dulu bisa dengan senang hati menarik yang baru belajar.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgi-13",
+    "mode": "pg_image",
+    "pillar": "Empat Roda Kehidupan",
+    "character": "Yang kuat membantu yang lemah",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "imageUrl": "/images/soal/soal-13.webp",
+    "prompt": "Perhatikan adegan dua remaja yang sigap membantu seorang kakek/nenek menyeberang sambil membawakan belanjaannya. Ini paling mencerminkan...",
+    "options": {
+      "A": "Yang kuat membantu yang lemah",
+      "B": "Yang salah dinasihati untuk bertaubat",
+      "C": "Yang ingat mengingatkan yang lupa"
+    },
+    "correctOption": "A",
+    "answer": "A — Yang kuat membantu yang lemah",
+    "note": "Masa muda adalah masa paling kuat secara fisik—gunakan kepekaan mata kita untuk melihat siapa yang butuh bantuan.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgi-14",
+    "mode": "pg_image",
+    "pillar": "Lima Syarat Rukun dan Kompak",
+    "character": "Saling memperhatikan dan menjaga perasaan",
+    "difficulty": "medium",
+    "hideOnStage": false,
+    "imageUrl": "/images/soal/soal-14.webp",
+    "prompt": "Lihat adegan di halaman sekolah/masjid: dua teman mendatangi satu teman yang duduk menyendiri dengan wajah murung lalu mengajaknya tersenyum bersama. Ini wujud...",
+    "options": {
+      "A": "Jujur dan saling mempercayai",
+      "B": "Saling memperhatikan dan menjaga perasaan",
+      "C": "Tidak merusak diri sendiri"
+    },
+    "correctOption": "B",
+    "answer": "B — Saling memperhatikan dan menjaga perasaan",
+    "note": "Terkadang teman kita tidak butuh ceramah panjang—cukup merasa diperhatikan dan tidak dibiarkan sendirian.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "pgi-15",
+    "mode": "pg_image",
+    "pillar": "Lima Syarat Rukun dan Kompak",
+    "character": "Berbicara yang baik dan benar",
+    "difficulty": "hard",
+    "hideOnStage": false,
+    "imageUrl": "/images/soal/soal-15.webp",
+    "prompt": "Perhatikan balon pikiran pada gambar: sebelum menekan tombol 'Kirim' komentar pedas di HP, remaja itu memilih menghapusnya dan menggantinya dengan kata-kata santun. Ini mencerminkan...",
+    "options": {
+      "A": "Sabar dan mengalah",
+      "B": "Kurup",
+      "C": "Berbicara yang baik dan benar"
+    },
+    "correctOption": "C",
+    "answer": "C — Berbicara yang baik dan benar",
+    "note": "Satu detik berpikir sebelum klik 'Kirim' bisa menyelamatkan kita dari dosa menyakiti orang lain di dunia maya.",
+    "timerSeconds": 25
+  },
+  {
+    "id": "tbg-01",
+    "mode": "tebak_gaya",
+    "pillar": "Tri Sukses Generus",
+    "character": "Mandiri",
+    "difficulty": "easy",
+    "hideOnStage": true,
+    "prompt": "Peragakan tanpa suara sampai timmu bisa menebak karakter luhur ini!",
+    "secretWord": "Mandiri (Menyiapkan Keperluan & Mencuci Baju Sendiri)",
+    "clue": "Pura-pura bangun tidur, merapikan selimut, mengucek baju, lalu memakai tas sekolah sendiri dengan bangga.",
+    "answer": "Mandiri",
+    "note": "Anak SMP–SMA yang mandiri tidak lagi bergantung pada ibu untuk hal-hal dasar yang bisa dikerjakan sendiri.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "tbg-02",
+    "mode": "tebak_gaya",
+    "pillar": "Enam Thabiat Luhur",
+    "character": "Rukun",
+    "difficulty": "easy",
+    "hideOnStage": true,
+    "prompt": "Peragakan tanpa suara sampai timmu bisa menebak karakter luhur ini!",
+    "secretWord": "Rukun (Berdamai & Saling Merangkul)",
+    "clue": "Pura-pura dua orang awalnya cemberut saling membelakangi, lalu tersenyum, bersalaman, dan merangkul akrab.",
+    "answer": "Rukun",
+    "note": "Rukun artinya tidak memelihara dendam—kalau sempat beda pendapat, cepat cair lagi.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "tbg-03",
+    "mode": "tebak_gaya",
+    "pillar": "Enam Thabiat Luhur",
+    "character": "Kerja sama yang baik",
+    "difficulty": "easy",
+    "hideOnStage": true,
+    "prompt": "Peragakan tanpa suara sampai timmu bisa menebak karakter luhur ini!",
+    "secretWord": "Kerja Sama yang Baik (Estafet Mengangkat Barang Berat)",
+    "clue": "Pura-pura mengangkat benda super berat sendirian tidak kuat, lalu memanggil teman imajiner dan mengangkatnya bareng sampai ringan.",
+    "answer": "Kerja sama yang baik",
+    "note": "Berat sama dipikul, ringan sama dijinjing—itulah ruh kerja sama.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "tbg-04",
+    "mode": "tebak_gaya",
+    "pillar": "Empat Tali Keimanan",
+    "character": "Berdoa",
+    "difficulty": "easy",
+    "hideOnStage": true,
+    "prompt": "Peragakan tanpa suara sampai timmu bisa menebak karakter luhur ini!",
+    "secretWord": "Berdoa (Memohon kepada Allah Sebelum Beraktivitas)",
+    "clue": "Pura-pura menengadahkan kedua telapak tangan dengan khusyuk, menunduk, lalu mengusap wajah dengan tenang.",
+    "answer": "Berdoa",
+    "note": "Senjata paling kuat seorang mukmin sebelum melangkah dalam urusan apa pun adalah berdoa.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "tbg-05",
+    "mode": "tebak_gaya",
+    "pillar": "Empat Roda Kehidupan",
+    "character": "Yang kuat membantu yang lemah",
+    "difficulty": "easy",
+    "hideOnStage": true,
+    "prompt": "Peragakan tanpa suara sampai timmu bisa menebak karakter luhur ini!",
+    "secretWord": "Yang Kuat Membantu yang Lemah (Menuntun Orang Tua Menyeberang)",
+    "clue": "Pura-pura melihat orang jalan bungkuk membawa kantong berat, lalu kamu mengulurkan tangan menuntunnya dan membawakan barangnya.",
+    "answer": "Yang kuat membantu yang lemah",
+    "note": "Kepekaan sosial bikin masa muda kita bermanfaat nyata bagi orang di sekitar.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "tbg-06",
+    "mode": "tebak_gaya",
+    "pillar": "Enam Thabiat Luhur",
+    "character": "Mujhid-Muzhid",
+    "difficulty": "medium",
+    "hideOnStage": true,
+    "prompt": "Peragakan tanpa suara sampai timmu bisa menebak karakter luhur ini!",
+    "secretWord": "Mujhid-Muzhid (Kerja Keras lalu Menabung/Hemat)",
+    "clue": "Pura-pura bekerja keras mengelap keringat, menerima uang, menolak godaan belanja mewah, lalu memasukkan koin ke celengan.",
+    "answer": "Mujhid-Muzhid",
+    "note": "Kerja keras tanpa hemat bikin uang cepat habis; hemat tanpa kerja keras bikin hidup jalan di tempat.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "tbg-07",
+    "mode": "tebak_gaya",
+    "pillar": "Enam Thabiat Luhur",
+    "character": "Jujur",
+    "difficulty": "medium",
+    "hideOnStage": true,
+    "prompt": "Peragakan tanpa suara sampai timmu bisa menebak karakter luhur ini!",
+    "secretWord": "Jujur (Menolak Menyontek saat Ujian)",
+    "clue": "Pura-pura menulis ujian, teman sebelah melirik menawarkan contekan, kamu menggeleng tegas dan menutupi kertasmu lalu lanjut mikir sendiri.",
+    "answer": "Jujur",
+    "note": "Kejujuran di bangku sekolah adalah latihan integritas untuk masa depan kita.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "tbg-08",
+    "mode": "tebak_gaya",
+    "pillar": "Tiga Prinsip Kerja",
+    "character": "Janji",
+    "difficulty": "medium",
+    "hideOnStage": true,
+    "prompt": "Peragakan tanpa suara sampai timmu bisa menebak karakter luhur ini!",
+    "secretWord": "Menepati Janji (Datang Tepat Waktu Sesuai Kesepakatan)",
+    "clue": "Pura-pura mengaitkan jari kelingking (janji), melihat jam tangan, berlari kecil agar tidak telat, lalu mengacungkan jempol tepat waktu.",
+    "answer": "Janji (Tiga Prinsip Kerja)",
+    "note": "Datang tepat waktu menunjukkan kita menghargai waktu dan kepercayaan orang lain.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "tbg-09",
+    "mode": "tebak_gaya",
+    "pillar": "Empat Maqodirulloh",
+    "character": "Istirja' saat musibah",
+    "difficulty": "medium",
+    "hideOnStage": true,
+    "prompt": "Peragakan tanpa suara sampai timmu bisa menebak karakter luhur ini!",
+    "secretWord": "Istirja' saat Musibah (HP Jatuh tapi Tidak Marah)",
+    "clue": "Pura-pura memegang HP lalu terjatuh retak, kaget sebentar, tahan emosi tidak mengumpat, lalu mengelus dada dan menenangkan diri.",
+    "answer": "Istirja' saat musibah",
+    "note": "Kualitas kedewasaan terlihat pada 3 detik pertama saat hal yang tidak kita inginkan terjadi.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "tbg-10",
+    "mode": "tebak_gaya",
+    "pillar": "Lima Syarat Rukun dan Kompak",
+    "character": "Tidak menyakiti/merusak diri sendiri maupun sesama",
+    "difficulty": "medium",
+    "hideOnStage": true,
+    "prompt": "Peragakan tanpa suara sampai timmu bisa menebak karakter luhur ini!",
+    "secretWord": "Tidak Merusak Diri Sendiri (Menolak Rokok / Pergaulan Buruk)",
+    "clue": "Pura-pura ditawari rokok/vape oleh seseorang, kamu langsung menyilangkan tangan tegas menolak lalu pergi memilih aktivitas sehat.",
+    "answer": "Tidak menyakiti/merusak diri sendiri maupun sesama",
+    "note": "Berani bilang 'Tidak' ke ajakan merusak diri sendiri adalah bentuk keren yang sesungguhnya.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "tbg-11",
+    "mode": "tebak_gaya",
+    "pillar": "Empat Tali Keimanan",
+    "character": "Mengagungkan",
+    "difficulty": "hard",
+    "hideOnStage": true,
+    "prompt": "Peragakan tanpa suara sampai timmu bisa menebak karakter luhur ini!",
+    "secretWord": "Mengagungkan Allah (Berhenti Main Game Saat Adzan)",
+    "clue": "Pura-pura asyik main game di HP, lalu menaruh tangan di telinga (dengar adzan), langsung mematikan HP, berdiri rapi dan gerakan wudhu.",
+    "answer": "Mengagungkan",
+    "note": "Tidak menunda panggilan shalat demi layar HP adalah tanda hati yang mengagungkan Allah.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "tbg-12",
+    "mode": "tebak_gaya",
+    "pillar": "Tiga Prinsip Kerja",
+    "character": "Kurup",
+    "difficulty": "hard",
+    "hideOnStage": true,
+    "prompt": "Peragakan tanpa suara sampai timmu bisa menebak karakter luhur ini!",
+    "secretWord": "Kurup (Kerja Fokus, Cepat, dan Tepat Sasaran)",
+    "clue": "Pura-pura menyingkirkan HP yang mengganggu, mencoret daftar ceklis satu per satu dengan cepat dan rapi, lalu tersenyum puas melihat jam.",
+    "answer": "Kurup (Tiga Prinsip Kerja)",
+    "note": "Fokus tanpa distraksi membuat tugas beres lebih cepat tanpa bikin capek begadang.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "tbg-13",
+    "mode": "tebak_gaya",
+    "pillar": "Empat Maqodirulloh",
+    "character": "Bertaubat atas kesalahan",
+    "difficulty": "hard",
+    "hideOnStage": true,
+    "prompt": "Peragakan tanpa suara sampai timmu bisa menebak karakter luhur ini!",
+    "secretWord": "Bertaubat atas Kesalahan (Menyesal dan Kembali ke Jalan Benar)",
+    "clue": "Pura-pura sadar berbuat salah, menunduk penuh penyesalan, membuang kebiasaan buruk ke belakang, lalu melangkah mantap ke depan sambil berdoa.",
+    "answer": "Bertaubat atas kesalahan",
+    "note": "Orang hebat bukan yang tidak pernah salah, tapi yang paling cepat sadar dan berhenti dari kesalahannya.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "tbg-14",
+    "mode": "tebak_gaya",
+    "pillar": "Empat Roda Kehidupan",
+    "character": "Yang ingat mengingatkan yang lupa",
+    "difficulty": "hard",
+    "hideOnStage": true,
+    "prompt": "Peragakan tanpa suara sampai timmu bisa menebak karakter luhur ini!",
+    "secretWord": "Yang Ingat Mengingatkan yang Lupa",
+    "clue": "Pura-pura melihat teman mau pergi tanpa membawa barang penting/lupa jadwal, kamu menepuk bahunya, menunjuk jam/buku, lalu dia menepuk jidat sadar.",
+    "answer": "Yang ingat mengingatkan yang lupa",
+    "note": "Teman yang saling mengingatkan kebaikan adalah investasi persahabatan dunia sampai akhirat.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "tbg-15",
+    "mode": "tebak_gaya",
+    "pillar": "Lima Syarat Rukun dan Kompak",
+    "character": "Sabar dan mengalah demi kebaikan bersama",
+    "difficulty": "hard",
+    "hideOnStage": true,
+    "prompt": "Peragakan tanpa suara sampai timmu bisa menebak karakter luhur ini!",
+    "secretWord": "Sabar dan Mengalah Demi Kebaikan Bersama",
+    "clue": "Pura-pura sedang berdebat sengit, lalu menarik napas panjang meredam amarah, menunduk sopan mempersilakan pendapat teman sambil tersenyum.",
+    "answer": "Sabar dan mengalah demi kebaikan bersama",
+    "note": "Menahan ego di tengah perdebatan butuh kekuatan mental jauh lebih besar daripada membalas emosi.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "sbk-01",
+    "mode": "sebut_kata",
+    "pillar": "Tri Sukses Generus",
+    "character": "Akhlaqul Karimah",
+    "difficulty": "easy",
+    "hideOnStage": true,
+    "activeLetter": "A",
+    "prompt": "Sebutkan karakter luhur, akhlak mulia, atau contoh perilaku terpuji remaja yang berawalan huruf A!",
+    "exampleAnswers": [
+      "Akhlaqul Karimah",
+      "Alim",
+      "Amanah",
+      "Adil",
+      "Antri tertib",
+      "Anti menyontek"
+    ],
+    "answer": "Huruf A — Akhlaqul Karimah, Alim, Amanah, Adil, dll.",
+    "note": "Semakin kaya kosakata kebaikan di kepala kita, semakin mudah kita mengingatnya dalam tindakan nyata.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "sbk-02",
+    "mode": "sebut_kata",
+    "pillar": "Enam Thabiat Luhur",
+    "character": "Jujur",
+    "difficulty": "easy",
+    "hideOnStage": true,
+    "activeLetter": "J",
+    "prompt": "Sebutkan karakter luhur, sikap jujur, atau kebiasaan baik pelajar yang berawalan huruf J!",
+    "exampleAnswers": [
+      "Jujur",
+      "Janji (menepati janji)",
+      "Jaga lisan",
+      "Jaga pandangan",
+      "Jaga amanah",
+      "Jaga kebersihan"
+    ],
+    "answer": "Huruf J — Jujur, Janji, Jaga lisan, Jaga amanah, dll.",
+    "note": "Jujur dan menjaga janji adalah dua modal utama agar hidup kita dipercaya orang lain.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "sbk-03",
+    "mode": "sebut_kata",
+    "pillar": "Enam Thabiat Luhur",
+    "character": "Kompak",
+    "difficulty": "easy",
+    "hideOnStage": true,
+    "activeLetter": "K",
+    "prompt": "Sebutkan karakter luhur atau contoh sikap kompak & kerja sama yang berawalan huruf K!",
+    "exampleAnswers": [
+      "Kompak",
+      "Kerja sama yang baik",
+      "Kurup",
+      "Kerja keras",
+      "Komitmen",
+      "Kasih sayang",
+      "Kontribusi"
+    ],
+    "answer": "Huruf K — Kompak, Kerja sama, Kurup, Komitmen, dll.",
+    "note": "Kompak dan Kurup bikin kegiatan apa pun berjalan mulus tanpa drama.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "sbk-04",
+    "mode": "sebut_kata",
+    "pillar": "Empat Tali Keimanan",
+    "character": "Bersyukur",
+    "difficulty": "easy",
+    "hideOnStage": true,
+    "activeLetter": "B",
+    "prompt": "Sebutkan karakter luhur, amalan ibadah, atau sikap baik terhadap orang tua yang berawalan huruf B!",
+    "exampleAnswers": [
+      "Bersyukur",
+      "Berdoa",
+      "Benar",
+      "Bertaubat",
+      "Berbicara baik",
+      "Berbakti pada orang tua",
+      "Berbagi"
+    ],
+    "answer": "Huruf B — Bersyukur, Berdoa, Benar, Bertaubat, Berbakti, dll.",
+    "note": "Mulai hari dengan Bersyukur dan Berdoa biar langkah kita selalu di jalur yang Benar.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "sbk-05",
+    "mode": "sebut_kata",
+    "pillar": "Empat Maqodirulloh",
+    "character": "Sabar dalam cobaan",
+    "difficulty": "easy",
+    "hideOnStage": true,
+    "activeLetter": "S",
+    "prompt": "Sebutkan karakter luhur atau sikap positif saat menghadapi ujian & pertemanan yang berawalan huruf S!",
+    "exampleAnswers": [
+      "Sabar",
+      "Syukur",
+      "Saling memperhatikan",
+      "Saling mempercayai",
+      "Sopan santun",
+      "Sedekah",
+      "Silaturahim"
+    ],
+    "answer": "Huruf S — Sabar, Syukur, Saling memperhatikan, Sopan, dll.",
+    "note": "Sabar saat diuji dan Syukur saat diberi nikmat adalah dua sayap ketenangan hati.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "sbk-06",
+    "mode": "sebut_kata",
+    "pillar": "Tri Sukses Generus",
+    "character": "Mandiri",
+    "difficulty": "medium",
+    "hideOnStage": true,
+    "activeLetter": "M",
+    "prompt": "Sebutkan karakter luhur atau kebiasaan remaja sukses yang berawalan huruf M!",
+    "exampleAnswers": [
+      "Mandiri",
+      "Mujhid-Muzhid",
+      "Mempersungguh",
+      "Mengagungkan",
+      "Menjaga perasaan",
+      "Mengalah",
+      "Memaafkan",
+      "Menabung"
+    ],
+    "answer": "Huruf M — Mandiri, Mujhid-Muzhid, Mempersungguh, Mengagungkan, dll.",
+    "note": "Huruf M adalah paket lengkap generasi tangguh: Mandiri, Mujhid-Muzhid, Mempersungguh, dan Mengagungkan.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "sbk-07",
+    "mode": "sebut_kata",
+    "pillar": "Empat Tali Keimanan",
+    "character": "Mempersungguh",
+    "difficulty": "medium",
+    "hideOnStage": true,
+    "activeLetter": "I",
+    "prompt": "Sebutkan sikap keimanan, ibadah, atau prinsip hidup muslim yang berawalan huruf I!",
+    "exampleAnswers": [
+      "Istirja'",
+      "Istiqomah",
+      "Ikhlas",
+      "Ilmu",
+      "Ibadah",
+      "Infaq",
+      "Ikhtiar"
+    ],
+    "answer": "Huruf I — Istirja', Istiqomah, Ikhlas, Ikhtiar, Ilmu, dll.",
+    "note": "Ikhlas dalam niat dan Istiqomah dalam amalan bikin usaha kecil bernilai besar di sisi Allah.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "sbk-08",
+    "mode": "sebut_kata",
+    "pillar": "Tiga Prinsip Kerja",
+    "character": "Janji",
+    "difficulty": "medium",
+    "hideOnStage": true,
+    "activeLetter": "T",
+    "prompt": "Sebutkan sikap tanggung jawab, disiplin kerja, atau kebaikan di sekolah/organisasi yang berawalan huruf T!",
+    "exampleAnswers": [
+      "Tepat waktu",
+      "Tanggung jawab",
+      "Taubat",
+      "Tawadhu",
+      "Tolong-menolong",
+      "Tidak menyakiti",
+      "Tekun"
+    ],
+    "answer": "Huruf T — Tepat waktu, Tanggung jawab, Taubat, Tekun, dll.",
+    "note": "Tepat waktu dan Tanggung jawab adalah ciri anak muda yang siap dipercaya memegang peran besar.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "sbk-09",
+    "mode": "sebut_kata",
+    "pillar": "Empat Roda Kehidupan",
+    "character": "Yang kuat membantu yang lemah",
+    "difficulty": "medium",
+    "hideOnStage": true,
+    "activeLetter": "R",
+    "prompt": "Sebutkan karakter luhur atau sikap baik dalam pergaulan yang berawalan huruf R!",
+    "exampleAnswers": [
+      "Rukun",
+      "Ramah",
+      "Rendah hati",
+      "Rajin",
+      "Rela berkorban",
+      "Rapi",
+      "Ringan tangan"
+    ],
+    "answer": "Huruf R — Rukun, Ramah, Rendah hati, Ringan tangan, dll.",
+    "note": "Ringan tangan membantu teman dan rendah hati bikin kita disukai di mana pun berada.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "sbk-10",
+    "mode": "sebut_kata",
+    "pillar": "Lima Syarat Rukun dan Kompak",
+    "character": "Saling memperhatikan dan menjaga perasaan",
+    "difficulty": "medium",
+    "hideOnStage": true,
+    "activeLetter": "P",
+    "prompt": "Sebutkan sikap peduli, menjaga perasaan teman, atau kebiasaan positif remaja yang berawalan huruf P!",
+    "exampleAnswers": [
+      "Peduli",
+      "Pemaaf",
+      "Patuh pada orang tua",
+      "Peka",
+      "Produktif",
+      "Paham agama",
+      "Percaya diri"
+    ],
+    "answer": "Huruf P — Peduli, Pemaaf, Peka, Produktif, Patuh, dll.",
+    "note": "Jadilah teman yang Peka dan Pemaaf—dua hal sederhana yang bikin pertemanan awet bertahun-tahun.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "sbk-11",
+    "mode": "sebut_kata",
+    "pillar": "Tiga Prinsip Kerja",
+    "character": "Kurup",
+    "difficulty": "hard",
+    "hideOnStage": true,
+    "activeLetter": "D",
+    "prompt": "Sebutkan kebiasaan disiplin, manajemen waktu, atau amal baik yang berawalan huruf D!",
+    "exampleAnswers": [
+      "Disiplin",
+      "Doa",
+      "Dapat dipercaya",
+      "Dermawan",
+      "Dewasa",
+      "Dengar nasihat"
+    ],
+    "answer": "Huruf D — Disiplin, Dapat dipercaya, Dermawan, Doa, dll.",
+    "note": "Disiplin melatih kita menang melawan mood yang naik turun.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "sbk-12",
+    "mode": "sebut_kata",
+    "pillar": "Empat Maqodirulloh",
+    "character": "Syukur atas nikmat",
+    "difficulty": "hard",
+    "hideOnStage": true,
+    "activeLetter": "H",
+    "prompt": "Sebutkan sikap hidup sederhana, menjaga diri, atau akhlak baik yang berawalan huruf H!",
+    "exampleAnswers": [
+      "Hemat",
+      "Hormat orang tua",
+      "Hati-hati bicara",
+      "Husnudzon (baik sangka)",
+      "Hargai teman",
+      "Hidup bersih"
+    ],
+    "answer": "Huruf H — Hemat, Hormat, Husnudzon, Hargai teman, dll.",
+    "note": "Husnudzon menjaga hati dari curiga, sementara Hemat menjaga masa depan dari gaya hidup boros.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "sbk-13",
+    "mode": "sebut_kata",
+    "pillar": "Empat Roda Kehidupan",
+    "character": "Yang salah dinasihati untuk bertaubat",
+    "difficulty": "hard",
+    "hideOnStage": true,
+    "activeLetter": "N",
+    "prompt": "Sebutkan kata terkait nasihat, niat baik, atau sikap saling mengingatkan yang berawalan huruf N!",
+    "exampleAnswers": [
+      "Nasihat",
+      "Niat ikhlas",
+      "Ngaji",
+      "Ngalah demi kebaikan",
+      "Niat baik",
+      "Nyaman diajak diskusi"
+    ],
+    "answer": "Huruf N — Nasihat, Niat ikhlas, Ngaji, Ngalah demi kebaikan, dll.",
+    "note": "Nasihat yang keluar dari niat tulus akan jauh lebih mudah menyentuh hati teman.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "sbk-14",
+    "mode": "sebut_kata",
+    "pillar": "Lima Syarat Rukun dan Kompak",
+    "character": "Berbicara yang baik dan benar",
+    "difficulty": "hard",
+    "hideOnStage": true,
+    "activeLetter": "L",
+    "prompt": "Sebutkan kata terkait kelembutan hati, lisan baik, atau sikap positif yang berawalan huruf L!",
+    "exampleAnswers": [
+      "Lembut bicara",
+      "Lapang dada",
+      "Lurus niat",
+      "Loyal pada kebaikan",
+      "Lancar baca Qur'an",
+      "Lisan terjaga"
+    ],
+    "answer": "Huruf L — Lembut bicara, Lapang dada, Lisan terjaga, dll.",
+    "note": "Lapang dada dan lisan yang lembut bikin suasana rapat maupun tongkrongan selalu adem.",
+    "timerSeconds": 45
+  },
+  {
+    "id": "sbk-15",
+    "mode": "sebut_kata",
+    "pillar": "Lima Syarat Rukun dan Kompak",
+    "character": "Jujur, dapat dipercaya, dan saling mempercayai",
+    "difficulty": "hard",
+    "hideOnStage": true,
+    "activeLetter": "G",
+    "prompt": "Sebutkan contoh kegiatan positif remaja, gotong royong, atau semangat belajar yang berawalan huruf G!",
+    "exampleAnswers": [
+      "Gotong royong",
+      "Giat belajar",
+      "Generus tri sukses",
+      "Gembira dalam ibadah",
+      "Gagah menolak maksiat"
+    ],
+    "answer": "Huruf G — Gotong royong, Giat belajar, Generus tri sukses, dll.",
+    "note": "Generus yang giat belajar dan suka gotong royong adalah aset berharga bagi keluarga dan masyarakat.",
+    "timerSeconds": 45
+  }
+]

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#F1F5F9"/>
+  <!-- Remaja memegang HP di kiri -->
+  <rect x="95" y="95" width="44" height="12" fill="#0B0D17"/>
+  <rect x="95" y="107" width="44" height="36" rx="5" fill="#FDE68A" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="82" y="143" width="70" height="135" fill="#38BDF8" stroke="#0B0D17" stroke-width="5"/>
+  <!-- HP besar -->
+  <rect x="175" y="145" width="64" height="100" rx="10" fill="#1E293B" stroke="#0B0D17" stroke-width="5"/>
+  <rect x="184" y="158" width="46" height="72" fill="#E2E8F0"/>
+  <!-- Balon Komentar Merah Marah (dicoret) -->
+  <rect x="300" y="55" width="245" height="90" rx="14" fill="#FEE2E2" stroke="#0B0D17" stroke-width="5"/>
+  <line x1="330" y1="88" x2="515" y2="88" stroke="#EF4444" stroke-width="8"/>
+  <line x1="330" y1="112" x2="465" y2="112" stroke="#EF4444" stroke-width="8"/>
+  <line x1="295" y1="50" x2="550" y2="150" stroke="#DC2626" stroke-width="10" stroke-linecap="round"/>
+  <!-- Balon Komentar Hijau Santun (dicentang) -->
+  <rect x="300" y="195" width="245" height="95" rx="14" fill="#DCFCE7" stroke="#0B0D17" stroke-width="5"/>
+  <line x1="330" y1="230" x2="475" y2="230" stroke="#16A34A" stroke-width="8"/>
+  <line x1="330" y1="255" x2="440" y2="255" stroke="#16A34A" stroke-width="8"/>
+  <path d="M495 242 L510 258 L535 224" stroke="#16A34A" stroke-width="9" fill="none" stroke-linecap="round"/>
+</svg>

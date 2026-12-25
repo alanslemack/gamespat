@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#FEF9C3"/>
+  <!-- Meja Kantin -->
+  <rect x="60" y="210" width="520" height="24" fill="#D97706" stroke="#0B0D17" stroke-width="5"/>
+  <rect x="85" y="234" width="50" height="126" fill="#92400E" stroke="#0B0D17" stroke-width="5"/>
+  <rect x="505" y="234" width="50" height="126" fill="#92400E" stroke="#0B0D17" stroke-width="5"/>
+  <!-- Penjaga Kantin (Kiri) -->
+  <path d="M135 82 C135 62 195 62 195 82 V140 H135 Z" fill="#34D399" stroke="#0B0D17" stroke-width="5"/>
+  <rect x="145" y="90" width="40" height="34" rx="5" fill="#FDE68A" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="130" y="138" width="70" height="72" fill="#FFFFFF" stroke="#0B0D17" stroke-width="5"/>
+  <!-- Siswa mengembalikan dompet & uang (Kanan) -->
+  <rect x="435" y="75" width="44" height="12" fill="#0B0D17"/>
+  <rect x="435" y="87" width="44" height="36" rx="5" fill="#FDE68A" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="422" y="123" width="70" height="87" fill="#38BDF8" stroke="#0B0D17" stroke-width="5"/>
+  <!-- Tangan mengulurkan dompet + uang -->
+  <rect x="348" y="156" width="76" height="16" fill="#FDE68A" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="288" y="140" width="66" height="44" rx="6" fill="#78350F" stroke="#0B0D17" stroke-width="4"/>
+  <rect x="262" y="152" width="44" height="22" fill="#22C55E" stroke="#0B0D17" stroke-width="4"/>
+  <!-- Sparkle Kejujuran -->
+  <rect x="314" y="90" width="8" height="24" fill="#FACC15"/>
+  <rect x="306" y="98" width="24" height="8" fill="#FACC15"/>
+</svg>
