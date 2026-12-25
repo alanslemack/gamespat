@@ -104,12 +104,12 @@ export function StagePodium({ teams }: StagePodiumProps) {
       )}
 
       {/* 5 Karakter Remaja Piksel Merayakan */}
-      <div className="hidden sm:flex items-end justify-center gap-4 pt-1">
+      <div className="relative z-10 flex items-end justify-center gap-2 sm:gap-4 pt-1">
         {[0, 1, 2, 3, 4].map((idx) => (
           <PixelCharacter
             key={idx}
             index={idx}
-            size={68}
+            size={64}
             delayMs={idx * 200}
             showCloud={false}
           />

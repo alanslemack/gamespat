@@ -119,7 +119,19 @@ export function StageHostOnly({
         </div>
       </div>
 
-      <div className="h-2" />
+      {/* Mobile/Tablet: 5 Karakter kompak di bawah */}
+      <div className="flex lg:hidden items-end justify-center gap-2 z-10">
+        {[0, 1, 2, 3, 4].map((idx) => (
+          <PixelCharacter
+            key={idx}
+            index={idx}
+            size={50}
+            delayMs={idx * 200}
+            showCloud={true}
+          />
+        ))}
+      </div>
+      <div className="hidden lg:block h-2" />
     </section>
   );
 }

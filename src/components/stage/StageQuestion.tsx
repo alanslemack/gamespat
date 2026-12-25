@@ -187,12 +187,12 @@ export function StageQuestion({
         </div>
       )}
 
-      {/* Aksen 2 karakter kecil di sudut luar bawah */}
-      <div className="pointer-events-none hidden xl:block absolute bottom-1 left-3 opacity-90">
-        <PixelCharacter index={0} size={62} delayMs={0} showCloud={false} />
+      {/* Aksen 2 karakter kecil di sudut luar bawah (tampil di layar >= lg) */}
+      <div className="pointer-events-none hidden lg:block absolute bottom-1 left-3 z-10 opacity-95">
+        <PixelCharacter index={0} size={60} delayMs={0} showCloud={false} />
       </div>
-      <div className="pointer-events-none hidden xl:block absolute bottom-1 right-3 opacity-90">
-        <PixelCharacter index={2} size={62} delayMs={300} showCloud={false} />
+      <div className="pointer-events-none hidden lg:block absolute bottom-1 right-3 z-10 opacity-95">
+        <PixelCharacter index={2} size={60} delayMs={300} showCloud={false} />
       </div>
     </section>
   );

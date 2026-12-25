@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { Crown, Sparkles, Zap } from 'lucide-react';
+import { PixelCharacter } from '@/components/stage/PixelDecorations';
 import type { BuzzerState } from '@/types/game';
 
 interface StageJackpotProps {
@@ -102,6 +103,18 @@ export function StageJackpot({
           : isSpinning
           ? 'MENGOCOK POIN JACKPOT...'
           : 'MENUNGGU HOST...'}
+      </div>
+      {/* 5 Karakter Remaja Bersorak di Bawah */}
+      <div className="relative z-10 flex items-end justify-center gap-2 sm:gap-4 pt-1">
+        {[0, 1, 2, 3, 4].map((idx) => (
+          <PixelCharacter
+            key={idx}
+            index={idx}
+            size={58}
+            delayMs={idx * 200}
+            showCloud={true}
+          />
+        ))}
       </div>
     </section>
   );

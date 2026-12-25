@@ -77,8 +77,20 @@ export function StageStandby({
         </div>
       </div>
 
+      {/* Mobile/Tablet: 5 Karakter kompak di bawah */}
+      <div className="relative z-10 flex md:hidden items-end justify-center gap-2 pb-1">
+        {[0, 1, 2, 3, 4].map((idx) => (
+          <PixelCharacter
+            key={idx}
+            index={idx}
+            size={52}
+            delayMs={idx * 200}
+            showCloud={true}
+          />
+        ))}
+      </div>
       {/* Spacer bawah */}
-      <div className="h-2" />
+      <div className="hidden md:block h-2" />
     </section>
   );
 }
