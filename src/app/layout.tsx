@@ -27,24 +27,27 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: 'swap',
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : 'http://localhost:3000');
+
 const siteTitle =
   'GAMES PAT 29 KARAKTER LUHUR — BY GENMATEK STUDIO X ALANSLEBEWW';
 const siteDescription =
   'Permainan interaktif 29 Karakter Luhur oleh Genmatek Studio x Alanslebeww.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ||
-      (process.env.VERCEL_PROJECT_PRODUCTION_URL
-        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-        : 'http://localhost:3000')
-  ),
+  metadataBase: new URL(siteUrl),
   title: siteTitle,
   description: siteDescription,
   icons: {
-    icon: '/Icon.jpeg',
-    shortcut: '/Icon.jpeg',
-    apple: '/Icon.jpeg',
+    icon: '/icon.jpg?v=3',
+    shortcut: '/icon.jpg?v=3',
+    apple: '/icon.jpg?v=3',
   },
   openGraph: {
     type: 'website',
@@ -54,7 +57,7 @@ export const metadata: Metadata = {
     description: siteDescription,
     images: [
       {
-        url: '/og-image.jpeg',
+        url: '/og-image.jpg',
         width: 1200,
         height: 630,
         alt: 'GAMES PAT 29 KARAKTER LUHUR — BY GENMATEK STUDIO X ALANSLEBEWW',
@@ -65,7 +68,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: siteTitle,
     description: siteDescription,
-    images: ['/og-image.jpeg'],
+    images: ['/og-image.jpg'],
   },
 };
 
