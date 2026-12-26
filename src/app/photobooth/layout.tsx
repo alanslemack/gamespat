@@ -18,6 +18,7 @@ import {
   Comic_Neue,
   Great_Vibes,
   Oswald,
+  Press_Start_2P,
 } from 'next/font/google';
 
 const montserrat = Montserrat({
@@ -149,6 +150,13 @@ const oswald = Oswald({
   display: 'swap',
 });
 
+const pressStart2p = Press_Start_2P({
+  weight: ['400'],
+  subsets: ['latin'],
+  variable: '--font-pb-pixel',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
   title: 'PHOTOBOOTH • GENERUSTASIK — BY GENMATEK STUDIO X ALAMSLEBEWW',
   description:
@@ -162,7 +170,7 @@ export default function PhotoboothLayout({
 }>) {
   return (
     <div
-      className={`${montserrat.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${plusJakarta.variable} ${permanentMarker.variable} ${caveat.variable} ${playfair.variable} ${outfit.variable} ${bebasNeue.variable} ${rakkas.variable} ${reemKufi.variable} ${pacifico.variable} ${cormorant.variable} ${pinyon.variable} ${bangers.variable} ${comicNeue.variable} ${greatVibes.variable} ${oswald.variable}`}
+      className={`${montserrat.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${plusJakarta.variable} ${permanentMarker.variable} ${caveat.variable} ${playfair.variable} ${outfit.variable} ${bebasNeue.variable} ${rakkas.variable} ${reemKufi.variable} ${pacifico.variable} ${cormorant.variable} ${pinyon.variable} ${bangers.variable} ${comicNeue.variable} ${greatVibes.variable} ${oswald.variable} ${pressStart2p.variable}`}
     >
       {children}
     </div>

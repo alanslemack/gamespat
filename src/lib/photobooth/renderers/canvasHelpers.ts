@@ -38,7 +38,8 @@ export type PhotoboothFontKey =
   | 'bangers'
   | 'comicNeue'
   | 'greatVibes'
-  | 'oswald';
+  | 'oswald'
+  | 'pixel';
 
 const FONT_VAR_MAP: Record<PhotoboothFontKey, { cssVar: string; fallback: string }> = {
   montserrat: { cssVar: '--font-pb-montserrat', fallback: 'Montserrat, sans-serif' },
@@ -59,6 +60,7 @@ const FONT_VAR_MAP: Record<PhotoboothFontKey, { cssVar: string; fallback: string
   comicNeue: { cssVar: '--font-pb-comic-neue', fallback: '"Comic Neue", cursive' },
   greatVibes: { cssVar: '--font-pb-great-vibes', fallback: '"Great Vibes", cursive' },
   oswald: { cssVar: '--font-pb-oswald', fallback: 'Oswald, sans-serif' },
+  pixel: { cssVar: '--font-pb-pixel', fallback: '"Press Start 2P", monospace' },
 };
 
 export function resolveFont(
