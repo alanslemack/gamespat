@@ -1,0 +1,45 @@
+<svg width="222" height="395" xmlns="http://www.w3.org/2000/svg" class="chibi-motorbike" viewBox="0 0 222 395" fill="none">
+        <!-- Speed Lines -->
+        <line x1="150" y1="290" x2="215" y2="290" stroke="#D92626" stroke-width="5" stroke-linecap="round"></line>
+        <line x1="162" y1="312" x2="218" y2="312" stroke="#1E254D" stroke-width="4" stroke-linecap="round"></line>
+
+        <!-- Envelope "SURAT LAMARAN" held high -->
+        <g transform="rotate(-14 74 72)">
+          <rect x="14" y="34" width="122" height="76" rx="8" fill="#FFF7EE" stroke="#1E254D" stroke-width="5"></rect>
+          <path d="M16 38 L75 76 L134 38" stroke="#D92626" stroke-width="4.5" stroke-linejoin="round"></path>
+          <circle cx="75" cy="74" r="9" fill="#D92626" stroke="#1E254D" stroke-width="3"></circle>
+          <text x="75" y="96" text-anchor="middle" font-family="&#39;Outfit&#39;, sans-serif" font-weight="900" font-size="11.5" fill="#1E254D" letter-spacing="0.5">SURAT LAMARAN</text>
+        </g>
+
+        <!-- Arm Raising Envelope -->
+        <path d="M126 178 L86 112" stroke="#1E254D" stroke-width="20" stroke-linecap="round"></path>
+        <path d="M126 178 L86 112" stroke="#D92626" stroke-width="11" stroke-linecap="round"></path>
+        <circle cx="84" cy="108" r="11" fill="#FAD2B4" stroke="#1E254D" stroke-width="4"></circle>
+
+        <!-- Racing Jacket Torso -->
+        <path d="M98 168 C98 152, 174 152, 174 168 L184 252 L88 252 Z" fill="#D92626" stroke="#1E254D" stroke-width="5" stroke-linejoin="round"></path>
+        <path d="M114 162 L136 250 L158 162" fill="#1E254D" stroke="#FFFFFF" stroke-width="3"></path>
+
+        <!-- Head & Open Racing Helmet / Peci -->
+        <ellipse cx="136" cy="122" rx="34" ry="32" fill="#FAD2B4" stroke="#1E254D" stroke-width="5"></ellipse>
+        <!-- Helmet / Peci Top -->
+        <path d="M100 116 C102 74, 172 74, 174 116 Z" fill="#1E254D" stroke="#1E254D" stroke-width="5" stroke-linejoin="round"></path>
+        <path d="M104 106 H170" stroke="#F5C451" stroke-width="5"></path>
+        <!-- Eyes & Confident Grin -->
+        <circle cx="122" cy="122" r="4.5" fill="#1E254D"></circle>
+        <circle cx="146" cy="122" r="4.5" fill="#1E254D"></circle>
+        <path d="M122 136 Q134 146 146 135" stroke="#1E254D" stroke-width="4" stroke-linecap="round"></path>
+
+        <!-- Red Sport Motorbike -->
+        <!-- Front Wheel -->
+        <circle cx="66" cy="330" r="36" fill="#1E254D" stroke="#151B3B" stroke-width="5"></circle>
+        <circle cx="66" cy="330" r="18" fill="#F0F2F5" stroke="#1E254D" stroke-width="4"></circle>
+        <!-- Rear Wheel -->
+        <circle cx="176" cy="330" r="34" fill="#1E254D" stroke="#151B3B" stroke-width="5"></circle>
+        <circle cx="176" cy="330" r="16" fill="#F0F2F5" stroke="#1E254D" stroke-width="4"></circle>
+        <!-- Bike Body -->
+        <path d="M52 288 C78 242, 134 240, 194 274 L178 322 H78 Z" fill="#D92626" stroke="#1E254D" stroke-width="5" stroke-linejoin="round"></path>
+        <path d="M72 268 L112 246 L124 274 Z" fill="#FFFFFF" stroke="#1E254D" stroke-width="4"></path>
+        <!-- Headlight -->
+        <ellipse cx="56" cy="272" rx="10" ry="12" fill="#F5C451" stroke="#1E254D" stroke-width="4"></ellipse>
+      </svg>

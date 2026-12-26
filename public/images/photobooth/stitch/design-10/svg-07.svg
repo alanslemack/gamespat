@@ -1,0 +1,11 @@
+<svg width="540" height="120" xmlns="http://www.w3.org/2000/svg" class="checkered-top-arc" viewBox="0 0 540 120" fill="none">
+        <path d="M0 0 H540 V68 Q270 114 0 68 Z" fill="#1E254D"></path>
+        <g fill="#FFFFFF">
+          <rect x="0" y="0" width="45" height="36"></rect><rect x="90" y="0" width="45" height="36"></rect>
+          <rect x="180" y="0" width="45" height="36"></rect><rect x="270" y="0" width="45" height="36"></rect>
+          <rect x="360" y="0" width="45" height="36"></rect><rect x="450" y="0" width="45" height="36"></rect>
+          <rect x="45" y="36" width="45" height="36"></rect><rect x="135" y="36" width="45" height="36"></rect>
+          <rect x="225" y="36" width="45" height="36"></rect><rect x="315" y="36" width="45" height="36"></rect>
+          <rect x="405" y="36" width="45" height="36"></rect><rect x="495" y="36" width="45" height="36"></rect>
+        </g>
+      </svg>

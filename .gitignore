@@ -1,9 +1,11 @@
 ﻿node_modules
 .next
 .env*
-docs/photobooth/stitch-ref/.local
+docs/photobooth/stitch-ref/
+/stitch_generus_pop_poster_template/.local
 .env
 .vercel
 .vercel
 .env*
 docs/photobooth/stitch-ref/
+/stitch_generus_pop_poster_template/

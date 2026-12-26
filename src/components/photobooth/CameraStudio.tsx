@@ -107,30 +107,40 @@ export function CameraStudio({
     activeStickersRef.current = activeStickers;
   }, [activeStickers]);
 
-  // Lazy-load MediaPipe FaceLandmarker hanya saat stiker pertama kali diaktifkan
-  useEffect(() => {
-    if (activeStickers.length === 0 || trackerStatus !== 'idle') return;
-    let cancelled = false;
-    setTrackerStatus('loading');
+  // Helper loader FaceDetector dengan batas timeout 8 detik agar tidak macet selamanya
+  const loadFaceTrackerSafe = useCallback(
+    (silent: boolean) => {
+      if (trackerStatus === 'ready') return;
+      if (!silent) setTrackerStatus('loading');
 
-    void initFaceTracker()
-      .then(() => {
-        if (!cancelled) setTrackerStatus('ready');
-      })
-      .catch(() => {
-        if (!cancelled) {
+      const timeoutPromise = new Promise<never>((_, reject) => {
+        window.setTimeout(
+          () => reject(new Error('Timeout memuat pelacak wajah.')),
+          8000
+        );
+      });
+
+      void Promise.race([initFaceTracker(), timeoutPromise])
+        .then(() => {
+          setTrackerStatus('ready');
+        })
+        .catch(() => {
+          if (silent) return;
           setTrackerStatus('error');
           setActiveStickers([]);
           setShowStickerBar(false);
           setArToast('Stiker AR belum didukung browser ini, kamera tetap normal');
           window.setTimeout(() => setArToast(null), 4000);
-        }
-      });
+        });
+    },
+    [trackerStatus]
+  );
 
-    return () => {
-      cancelled = true;
-    };
-  }, [activeStickers.length, trackerStatus]);
+  // Lazy-load saat stiker pertama kali diaktifkan (jika silent preload belum selesai)
+  useEffect(() => {
+    if (activeStickers.length === 0 || trackerStatus !== 'idle') return;
+    loadFaceTrackerSafe(false);
+  }, [activeStickers.length, trackerStatus, loadFaceTrackerSafe]);
 
   // Loop deteksi wajah & gambar overlay AR (hanya aktif jika ada stiker aktif)
   useEffect(() => {
@@ -208,6 +218,10 @@ export function CameraStudio({
       if (video) {
         video.srcObject = stream;
         await video.play();
+        // Silent background preload 1500ms setelah kamera menyala
+        window.setTimeout(() => {
+          loadFaceTrackerSafe(true);
+        }, 1500);
       }
     } catch (err) {
       setCameraError(
@@ -216,7 +230,7 @@ export function CameraStudio({
           : 'Izin kamera ditolak atau kamera tidak ditemukan.'
       );
     }
-  }, []);
+  }, [loadFaceTrackerSafe]);
 
   useEffect(() => {
     void initCamera(facingMode);

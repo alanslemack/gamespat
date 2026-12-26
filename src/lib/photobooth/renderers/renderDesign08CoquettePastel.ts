@@ -7,51 +7,20 @@ import {
   roundRectPath,
   type SlotPhotoTransform,
 } from '@/lib/photobooth/renderers/canvasHelpers';
-import { getExtraArtworkImages } from '@/lib/photobooth/renderers/extraArtwork';
-
-function drawScallopedPhotoFrame(
-  ctx: CanvasRenderingContext2D,
-  img: HTMLImageElement | undefined,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  frameColor: string,
-  transform?: SlotPhotoTransform
-) {
-  ctx.save();
-  ctx.fillStyle = frameColor;
-
-  // Bingkai bergelombang tebal (scalloped frame)
-  const bumpR = 18;
-  ctx.beginPath();
-  ctx.rect(x - 10, y - 10, w + 20, h + 20);
-  for (let bx = x + 10; bx <= x + w - 10; bx += 28) {
-    ctx.moveTo(bx + bumpR, y - 10);
-    ctx.arc(bx, y - 10, bumpR, 0, Math.PI * 2);
-    ctx.moveTo(bx + bumpR, y + h + 10);
-    ctx.arc(bx, y + h + 10, bumpR, 0, Math.PI * 2);
-  }
-  for (let by = y + 10; by <= y + h - 10; by += 28) {
-    ctx.moveTo(x - 10 + bumpR, by);
-    ctx.arc(x - 10, by, bumpR, 0, Math.PI * 2);
-    ctx.moveTo(x + w + 10 + bumpR, by);
-    ctx.arc(x + w + 10, by, bumpR, 0, Math.PI * 2);
-  }
-  ctx.fill();
-
-  if (img) {
-    drawCoverImage(ctx, img, x, y, w, h, 16, transform);
-  }
-  ctx.restore();
-}
+import { loadStitchSet } from '@/lib/photobooth/renderers/stitchAssets';
 
 export async function renderDesign08CoquettePastel(
   ctx: CanvasRenderingContext2D,
   images: HTMLImageElement[],
   slotTransforms?: Record<number, SlotPhotoTransform>
 ): Promise<void> {
-  const art = await getExtraArtworkImages();
+  const svgs = await loadStitchSet('design-08', {
+    scallopFrame: 'svg-01.svg',
+    bowTop: 'svg-02.svg',
+    heartsMid: 'svg-04.svg',
+    bowBottom: 'svg-06.svg',
+    sparkle: 'svg-07.svg',
+  });
 
   // Latar Garis Vertikal Pastel #FFFAD4 & #FFEAF2
   const stripeW = 36;
@@ -72,13 +41,15 @@ export async function renderDesign08CoquettePastel(
   ctx.restore();
 
   const stripCenters = [270, 810];
-  const photoW = 404;
-  const photoH = 380;
-  const photoGap = 44;
+  const frameW = 432;
+  const frameH = 360;
+  const photoPadX = 24;
+  const photoPadY = 22;
+  const photoGap = 54;
   const startY = 148;
 
   for (const cx of stripCenters) {
-    const px = cx - photoW / 2;
+    const fx = cx - frameW / 2;
 
     // Header Puncak: Mini Ikon + GENMATEKID
     ctx.fillStyle = '#E45D9D';
@@ -92,40 +63,44 @@ export async function renderDesign08CoquettePastel(
     ctx.font = resolveFont('outfit', 24, 800);
     ctx.fillText('G E N M A T E K I D', cx + 16, 84);
 
-    // 3 Foto Bingkai Scalloped + 3 Stiker Coquette
+    // 3 Foto Bingkai Scalloped SVG Asli Stitch
     for (let i = 0; i < 3; i++) {
-      const py = startY + i * (photoH + photoGap);
-      drawScallopedPhotoFrame(
-        ctx,
-        images[i % images.length],
-        px,
-        py,
-        photoW,
-        photoH,
-        '#D95695',
-        slotTransforms?.[i]
-      );
+      const fy = startY + i * (frameH + photoGap);
+      ctx.drawImage(svgs.scallopFrame, fx, fy, frameW, frameH);
+      const img = images[i % images.length];
+      if (img) {
+        drawCoverImage(
+          ctx,
+          img,
+          fx + photoPadX,
+          fy + photoPadY,
+          frameW - photoPadX * 2,
+          frameH - photoPadY * 2,
+          14,
+          slotTransforms?.[i]
+        );
+      }
     }
 
-    // Stiker Coquette menumpuk tepi bingkai Foto 1, 2, 3
-    ctx.drawImage(art.coquetteBowCherry, px + photoW - 92, startY - 36, 118, 94);
+    // 3 Stiker Coquette SVG Asli Stitch
+    ctx.drawImage(svgs.bowTop, fx + frameW - 90, startY - 26, 100, 80);
     ctx.drawImage(
-      art.coquetteCoffeeCup,
-      px - 32,
-      startY + photoH + photoGap + photoH - 68,
-      100,
-      100
+      svgs.heartsMid,
+      fx - 20,
+      startY + frameH + photoGap + frameH - 48,
+      80,
+      70
     );
     ctx.drawImage(
-      art.coquetteCrescent,
-      px + photoW - 86,
-      startY + 2 * (photoH + photoGap) + photoH - 72,
-      104,
-      104
+      svgs.bowBottom,
+      fx + frameW - 82,
+      startY + 2 * (frameH + photoGap) + frameH - 54,
+      90,
+      72
     );
 
     // Headline Kaligrafi Serif Besar 2 Baris: HELLO / ✦ 2 0 2 7 ✦
-    const footY = startY + 3 * (photoH + photoGap) + 84;
+    const footY = startY + 3 * (frameH + photoGap) + 92;
     ctx.textAlign = 'center';
     ctx.fillStyle = '#D95695';
     ctx.font = resolveFont('greatVibes', 86, 400);
@@ -133,12 +108,14 @@ export async function renderDesign08CoquettePastel(
     ctx.font = resolveFont('cormorant', 58, 700);
     ctx.fillText('E L L O', cx + 24, footY);
 
+    ctx.drawImage(svgs.sparkle, cx - 122, footY + 38, 24, 24);
     ctx.fillStyle = '#C95B8E';
     ctx.font = resolveFont('cormorant', 44, 600);
-    ctx.fillText('✦  2 0 2 7  ✦', cx, footY + 70);
+    ctx.fillText('2 0 2 7', cx, footY + 66);
+    ctx.drawImage(svgs.sparkle, cx + 98, footY + 38, 24, 24);
 
-    // Pill Rounded: AMALSHOLIH RIANG GEMBIRA • PROFESIONAL RELIGIUS
-    const pillY = footY + 96;
+    // Pill Rounded
+    const pillY = footY + 94;
     ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
     roundRectPath(ctx, cx - 220, pillY, 440, 34, 17);
     ctx.fill();

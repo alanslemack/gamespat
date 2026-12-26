@@ -1,0 +1,10 @@
+<svg width="132" height="195" xmlns="http://www.w3.org/2000/svg" class="sticker-rocket-left" viewBox="0 0 132 195" fill="none">
+        <g stroke="#0D0D0F" stroke-width="8" stroke-linejoin="round">
+          <path d="M68 12 C94 42, 102 92, 92 134 L44 134 C34 92, 42 42, 68 12 Z" fill="#FAF9F6"></path>
+          <path d="M44 106 L16 140 L46 134 Z" fill="#FAF9F6"></path>
+          <path d="M92 106 L120 140 L90 134 Z" fill="#FAF9F6"></path>
+          <polygon points="56,138 80,138 68,184" fill="#C81E24"></polygon>
+        </g>
+        <path d="M68 12 C94 42, 102 92, 92 134 L44 134 C34 92, 42 42, 68 12 Z" fill="#FAF9F6"></path>
+        <circle cx="68" cy="70" r="14" fill="#C81E24" stroke="#0D0D0F" stroke-width="4"></circle>
+      </svg>

@@ -1,0 +1,8 @@
+<svg width="96" height="96" xmlns="http://www.w3.org/2000/svg" class="stamp-halal-2027" viewBox="0 0 96 96" fill="none">
+          <circle cx="48" cy="48" r="42" fill="#FAF9F6" stroke="#0D0D0F" stroke-width="4.5"></circle>
+          <circle cx="48" cy="48" r="35" fill="none" stroke="#C81E24" stroke-width="2.5" stroke-dasharray="5 3"></circle>
+          <polygon points="48,14 54,42 82,48 54,54 48,82 42,54 14,48 42,42" fill="#0D0D0F"></polygon>
+          <circle cx="48" cy="48" r="12" fill="#C81E24" stroke="#FAF9F6" stroke-width="2.5"></circle>
+          <text x="48" y="25" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;, monospace" font-weight="700" font-size="8.5" fill="#C81E24">2027</text>
+          <text x="48" y="76" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;, monospace" font-weight="700" font-size="8.5" fill="#C81E24">HALAL</text>
+        </svg>

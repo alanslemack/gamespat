@@ -1,0 +1,5 @@
+<svg width="300" height="225" xmlns="http://www.w3.org/2000/svg" class="burst-right" viewBox="0 0 300 225" fill="none">
+        <polygon points="150,10 178,50 236,20 224,74 288,88 238,126 276,174 216,170 216,214 164,182 126,216 110,172 44,192 66,138 12,116 66,88 34,36 98,54 116,12" fill="#E53935" stroke="#101828" stroke-width="7" stroke-linejoin="round"></polygon>
+        <polygon points="150,36 170,66 214,46 204,86 250,96 214,124 240,156 196,154 196,184 158,162 130,186 118,154 72,166 86,128 48,114 86,92 66,56 110,68 124,38" fill="#FF8F00" stroke="#101828" stroke-width="5" stroke-linejoin="round"></polygon>
+        <text x="150" y="124" text-anchor="middle" dominant-baseline="central" font-family="&#39;Bangers&#39;, cursive" font-size="64" letter-spacing="3" fill="#FFD600" stroke="#101828" stroke-width="14" stroke-linejoin="round" paint-order="stroke fill">HALAL!</text>
+      </svg>

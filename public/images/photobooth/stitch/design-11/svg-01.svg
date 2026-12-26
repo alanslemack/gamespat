@@ -1,0 +1,5 @@
+<svg width="540" height="1920" xmlns="http://www.w3.org/2000/svg" class="left-brush-bg" viewBox="0 0 540 1920" fill="none">
+        <path d="M-20 480 L240 430 L260 465 L-20 520 Z" fill="#0D0D0F" opacity="0.35"></path>
+        <path d="M320 1050 L560 1010 L560 1055 L310 1090 Z" fill="#0D0D0F" opacity="0.4"></path>
+        <circle cx="80" cy="1750" r="140" fill="#0D0D0F" opacity="0.25"></circle>
+      </svg>

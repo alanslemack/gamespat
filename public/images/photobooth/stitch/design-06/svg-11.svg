@@ -1,0 +1,29 @@
+<svg width="220" height="220" xmlns="http://www.w3.org/2000/svg" class="chibi-bottom-left" viewBox="0 0 220 220" fill="none">
+      <!-- Big Yellow Star Base -->
+      <path d="M110 72 L134 120 L188 126 L148 162 L158 214 L110 188 L62 214 L72 162 L32 126 L86 120 Z" fill="#F6D24A" stroke="#1D1B1A" stroke-width="6" stroke-linejoin="round"></path>
+      <!-- Chibi Legs Sitting -->
+      <ellipse cx="86" cy="150" rx="14" ry="10" fill="#2667B8" stroke="#1D1B1A" stroke-width="5"></ellipse>
+      <ellipse cx="134" cy="150" rx="14" ry="10" fill="#2667B8" stroke="#1D1B1A" stroke-width="5"></ellipse>
+      <!-- Torso -->
+      <path d="M78 108 C78 96, 142 96, 142 108 L148 148 L72 148 Z" fill="#0F8B6D" stroke="#1D1B1A" stroke-width="5.5" stroke-linejoin="round"></path>
+      <!-- Arms Raised in Excitement -->
+      <path d="M76 118 L50 92" stroke="#1D1B1A" stroke-width="14" stroke-linecap="round"></path>
+      <path d="M76 118 L50 92" stroke="#FFF6C7" stroke-width="6" stroke-linecap="round"></path>
+      <circle cx="48" cy="88" r="10" fill="#F9C7A1" stroke="#1D1B1A" stroke-width="5"></circle>
+      <path d="M144 118 L170 92" stroke="#1D1B1A" stroke-width="14" stroke-linecap="round"></path>
+      <path d="M144 118 L170 92" stroke="#FFF6C7" stroke-width="6" stroke-linecap="round"></path>
+      <circle cx="172" cy="88" r="10" fill="#F9C7A1" stroke="#1D1B1A" stroke-width="5"></circle>
+      <!-- Head -->
+      <ellipse cx="110" cy="68" rx="44" ry="40" fill="#F9C7A1" stroke="#1D1B1A" stroke-width="5.5"></ellipse>
+      <!-- Peci / Cap -->
+      <path d="M72 52 C74 26, 146 26, 148 52 Z" fill="#2667B8" stroke="#1D1B1A" stroke-width="5.5" stroke-linejoin="round"></path>
+      <!-- Eyes & Joyful Smile -->
+      <circle cx="94" cy="68" r="6.5" fill="#1D1B1A"></circle>
+      <circle cx="92" cy="65" r="2.2" fill="#FFFFFF"></circle>
+      <circle cx="126" cy="68" r="6.5" fill="#1D1B1A"></circle>
+      <circle cx="124" cy="65" r="2.2" fill="#FFFFFF"></circle>
+      <path d="M98 82 Q110 96 122 82 Z" fill="#E54D2E" stroke="#1D1B1A" stroke-width="4.5" stroke-linejoin="round"></path>
+      <!-- "27" Badge on Star -->
+      <rect x="92" y="162" width="36" height="24" rx="8" fill="#E54D2E" stroke="#1D1B1A" stroke-width="4"></rect>
+      <text x="110" y="175" text-anchor="middle" dominant-baseline="central" font-family="&#39;Outfit&#39;, sans-serif" font-weight="900" font-size="14" fill="#FFFFFF">27</text>
+    </svg>

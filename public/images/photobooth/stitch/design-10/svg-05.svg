@@ -1,0 +1,32 @@
+<svg width="220" height="550" xmlns="http://www.w3.org/2000/svg" class="chibi-thinking-girl" viewBox="0 0 220 550" fill="none">
+        <!-- Thought Bubble -->
+        <circle cx="62" cy="112" r="7" fill="#FFFFFF" stroke="#151B3B" stroke-width="3.5"></circle>
+        <circle cx="48" cy="88" r="10" fill="#FFFFFF" stroke="#151B3B" stroke-width="3.5"></circle>
+        <rect x="18" y="14" width="136" height="62" rx="31" fill="#FFFFFF" stroke="#151B3B" stroke-width="4"></rect>
+        <!-- Ring + 2027 inside thought bubble -->
+        <circle cx="52" cy="48" r="11" fill="none" stroke="#F5C451" stroke-width="4.5"></circle>
+        <polygon points="52,30 58,37 52,41 46,37" fill="#D92626" stroke="#151B3B" stroke-width="2"></polygon>
+        <text x="104" y="47" text-anchor="middle" dominant-baseline="central" font-family="&#39;Outfit&#39;, sans-serif" font-weight="900" font-size="20" fill="#D92626">2027?</text>
+
+        <!-- Sporty Jacket Torso -->
+        <path d="M44 275 C44 248, 186 248, 186 275 L204 548 H28 Z" fill="#D92626" stroke="#151B3B" stroke-width="5" stroke-linejoin="round"></path>
+        <!-- White Racing Stripes -->
+        <rect x="108" y="265" width="16" height="280" fill="#FFFFFF" stroke="#151B3B" stroke-width="4"></rect>
+        <!-- Hijab Outer -->
+        <path d="M46 218 C46 122, 184 122, 184 218 L194 318 C148 334, 82 334, 36 318 Z" fill="#1E254D" stroke="#151B3B" stroke-width="5" stroke-linejoin="round"></path>
+        <!-- Hijab Inner Cream -->
+        <path d="M60 220 C60 142, 170 142, 170 220 L174 298 C138 308, 92 308, 56 298 Z" fill="#FFFFFF" stroke="#151B3B" stroke-width="4.5" stroke-linejoin="round"></path>
+        <!-- Face -->
+        <ellipse cx="115" cy="212" rx="46" ry="44" fill="#FAD2B4" stroke="#151B3B" stroke-width="4.5"></ellipse>
+        <!-- Eyes Looking Up-Left (Thinking) -->
+        <ellipse cx="94" cy="204" rx="7" ry="8" fill="#FFFFFF" stroke="#151B3B" stroke-width="3"></ellipse>
+        <circle cx="92" cy="201" r="4" fill="#151B3B"></circle>
+        <ellipse cx="132" cy="204" rx="7" ry="8" fill="#FFFFFF" stroke="#151B3B" stroke-width="3"></ellipse>
+        <circle cx="130" cy="201" r="4" fill="#151B3B"></circle>
+        <!-- Cute Mouth -->
+        <path d="M106 232 Q115 236 124 231" stroke="#151B3B" stroke-width="4" stroke-linecap="round"></path>
+        <!-- Thinking Hand Resting on Chin -->
+        <path d="M56 340 L84 256" stroke="#151B3B" stroke-width="18" stroke-linecap="round"></path>
+        <path d="M56 340 L84 256" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"></path>
+        <circle cx="88" cy="248" r="13" fill="#FAD2B4" stroke="#151B3B" stroke-width="4.5"></circle>
+      </svg>

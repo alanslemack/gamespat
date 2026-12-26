@@ -8,11 +8,11 @@ import {
   roundRectPath,
   type SlotPhotoTransform,
 } from '@/lib/photobooth/renderers/canvasHelpers';
-import { getExtraArtworkImages } from '@/lib/photobooth/renderers/extraArtwork';
 import {
   HALAL_VARIANT_TEXTS,
   type HalalVariant,
 } from '@/lib/photobooth/renderers/renderDesign09ComicHalal';
+import { loadStitchSet } from '@/lib/photobooth/renderers/stitchAssets';
 
 function drawTornFrame(
   ctx: CanvasRenderingContext2D,
@@ -69,19 +69,36 @@ export async function renderDesign11GrungeSah(
   halalVariant: HalalVariant = 'nikah',
   slotTransforms?: Record<number, SlotPhotoTransform>
 ): Promise<void> {
-  const art = await getExtraArtworkImages();
+  const svgs = await loadStitchSet('design-11', {
+    leftBrushBg: 'svg-01.svg',
+    stampHalal: 'svg-02.svg',
+    cameraTop: 'svg-03.svg',
+    rocketLeft: 'svg-04.svg',
+    calendar: 'svg-05.svg',
+    boltWhite: 'svg-06.svg',
+    coffeeLeft: 'svg-07.svg',
+    ringsBolt: 'svg-08.svg',
+    rightSplatterBg: 'svg-09.svg',
+    envelopeRight: 'svg-10.svg',
+    keyWoodcut: 'svg-11.svg',
+    coffeeRight: 'svg-12.svg',
+    cameraBottom: 'svg-13.svg',
+  });
+
   const texts = HALAL_VARIANT_TEXTS[halalVariant];
   const halfW = BASE_W / 2;
 
-  // ================= STRIP KIRI: CRIMSON GRUNGE #C81E24 =================
+  // ================= STRIP KIRI: CRIMSON GRUNGE + BRUSH SVG =================
   ctx.fillStyle = '#C81E24';
   ctx.fillRect(0, 0, halfW, BASE_H);
+  ctx.drawImage(svgs.leftBrushBg, 0, 0, halfW, BASE_H);
 
-  // ================= STRIP KANAN: MATTE BLACK #0E0E10 =================
+  // ================= STRIP KANAN: MATTE BLACK + SPLATTER SVG =================
   ctx.fillStyle = '#0E0E10';
   ctx.fillRect(halfW, 0, halfW, BASE_H);
+  ctx.drawImage(svgs.rightSplatterBg, halfW, 0, halfW, BASE_H);
 
-  // Pola Halftone Grunge di kedua sisi
+  // Pola Halftone Grunge
   ctx.fillStyle = 'rgba(0, 0, 0, 0.14)';
   for (let y = 12; y < BASE_H; y += 22) {
     for (let x = 12; x < BASE_W; x += 22) {
@@ -98,7 +115,6 @@ export async function renderDesign11GrungeSah(
   ctx.font = resolveFont('bebas', 34, 400);
   ctx.fillText('GENERUSTASIK', halfW / 2, 62);
 
-  // Tag Putih Miring AMALSHOLIH
   ctx.save();
   ctx.translate(halfW / 2, 92);
   ctx.rotate(-0.04);
@@ -109,7 +125,7 @@ export async function renderDesign11GrungeSah(
   ctx.fillText('AMALSHOLIH', 0, 6);
   ctx.restore();
 
-  // Foto 1 Kiri: Polaroid Miring + Cap HALAL ERA
+  // Foto 1 Kiri: Polaroid Miring
   ctx.save();
   ctx.translate(270, 344);
   ctx.rotate(-0.03);
@@ -147,7 +163,7 @@ export async function renderDesign11GrungeSah(
   }
   ctx.restore();
 
-  // Foto 3 Kiri: Tepi Sobek Hitam
+  // Foto 3 Kiri: Tepi Sobek
   drawTornFrame(
     ctx,
     images[2 % images.length],
@@ -159,7 +175,7 @@ export async function renderDesign11GrungeSah(
     slotTransforms?.[2]
   );
 
-  // Tag Hitam GENERUS LDII di kanan atas Foto 3
+  // Tag Hitam GENERUS LDII
   ctx.save();
   ctx.translate(394, 1126);
   ctx.rotate(-0.08);
@@ -170,14 +186,16 @@ export async function renderDesign11GrungeSah(
   ctx.fillText('GENERUS LDII', 0, 5);
   ctx.restore();
 
-  // Stiker Grunge Kiri
-  ctx.drawImage(art.grungeCompassStamp, 22, 22, 92, 92);
-  ctx.drawImage(art.grungeRetroCam, 402, 30, 108, 86);
-  ctx.drawImage(art.grungeCalendar, 398, 594, 106, 106);
-  ctx.drawImage(art.grungeCoffeeCup, 20, 1260, 104, 124);
-  ctx.drawImage(art.grungeRingLightning, 24, 1612, 136, 120);
+  // Stiker SVG Asli Stitch Strip Kiri
+  ctx.drawImage(svgs.stampHalal, 20, 20, 96, 96);
+  ctx.drawImage(svgs.cameraTop, 404, 24, 96, 76);
+  ctx.drawImage(svgs.rocketLeft, 8, 535, 132, 195);
+  ctx.drawImage(svgs.calendar, 398, 594, 96, 106);
+  ctx.drawImage(svgs.boltWhite, 424, 960, 78, 112);
+  ctx.drawImage(svgs.coffeeLeft, 14, 1215, 96, 126);
+  ctx.drawImage(svgs.ringsBolt, 12, 1680, 158, 185);
 
-  // Kotak 2027 ADVISORY di kanan bawah Foto 3
+  // Kotak 2027 ADVISORY
   ctx.fillStyle = '#0E0E10';
   ctx.fillRect(298, 1424, 198, 116);
   ctx.strokeStyle = '#FFFFFF';
@@ -229,12 +247,12 @@ export async function renderDesign11GrungeSah(
   ctx.fillText('RIANG GEMBIRA', 0, 5);
   ctx.restore();
 
-  ctx.drawImage(art.grungeLetter, ox + 382, 26, 122, 86);
+  ctx.drawImage(svgs.envelopeRight, ox + 402, 24, 104, 76);
 
   // Foto 1 Kanan: Lingkaran Putih
   ctx.save();
   ctx.beginPath();
-  ctx.arc(ox + 260, 324, 186, 0, Math.PI * 2);
+  ctx.arc(ox + 260, 344, 194, 0, Math.PI * 2);
   ctx.fillStyle = '#FFFFFF';
   ctx.fill();
   ctx.lineWidth = 10;
@@ -242,17 +260,17 @@ export async function renderDesign11GrungeSah(
   ctx.stroke();
   ctx.clip();
   if (images[0]) {
-    drawCoverImage(ctx, images[0], ox + 74, 138, 372, 372, 0, slotTransforms?.[0]);
+    drawCoverImage(ctx, images[0], ox + 66, 150, 388, 388, 0, slotTransforms?.[0]);
   }
   ctx.restore();
-  ctx.drawImage(art.grungeKeyHeart, ox + 394, 240, 124, 142);
+  ctx.drawImage(svgs.keyWoodcut, ox + 406, 215, 122, 245);
 
-  // Foto 2 Kanan: Tepi Sobek Merah + HALAL ERA '27 + Kopi 2027
+  // Foto 2 Kanan: Tepi Sobek Merah + HALAL ERA '27 + Kopi
   drawTornFrame(
     ctx,
     images[1 % images.length],
     ox + 68,
-    622,
+    642,
     404,
     364,
     '#C81E24',
@@ -260,7 +278,7 @@ export async function renderDesign11GrungeSah(
   );
 
   ctx.save();
-  ctx.translate(ox + 412, 608);
+  ctx.translate(ox + 412, 628);
   ctx.rotate(0.06);
   ctx.fillStyle = '#C81E24';
   ctx.fillRect(-94, -18, 188, 36);
@@ -268,11 +286,11 @@ export async function renderDesign11GrungeSah(
   ctx.font = resolveFont('jetbrains', 14, 700);
   ctx.fillText("HALAL ERA '27", 0, 5);
   ctx.restore();
-  ctx.drawImage(art.grungeCoffeeCup, ox + 20, 740, 102, 122);
+  ctx.drawImage(svgs.coffeeRight, ox + 14, 790, 90, 118);
 
   // Foto 3 Kanan: Polaroid Miring + Pita Putih Teks Dinamis
   ctx.save();
-  ctx.translate(ox + 270, 1280);
+  ctx.translate(ox + 270, 1300);
   ctx.rotate(-0.02);
   ctx.fillStyle = '#FFFFFF';
   ctx.fillRect(-206, -196, 412, 410);
@@ -290,7 +308,7 @@ export async function renderDesign11GrungeSah(
   }
   ctx.restore();
 
-  ctx.drawImage(art.grungeRetroCam, ox + 36, 1468, 118, 92);
+  ctx.drawImage(svgs.cameraBottom, ox + 16, 1455, 96, 76);
   ctx.fillStyle = '#FFFFFF';
   ctx.fillRect(ox + 150, 1484, 344, 58);
   ctx.textAlign = 'center';

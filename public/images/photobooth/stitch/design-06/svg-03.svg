@@ -1,0 +1,10 @@
+<svg width="195" height="925" class="vertical-arabesque" viewBox="0 0 195 925" xmlns="http://www.w3.org/2000/svg">
+      <!-- Giant Arabic Calligraphy rotated -90deg, connected glyphs -->
+      <text x="76" y="445" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 76 445)" font-family="&#39;Rakkas&#39;, serif" font-size="122" letter-spacing="0" fill="#E54D2E" stroke="#FFFFFF" stroke-width="28" stroke-linejoin="round" paint-order="stroke fill">جِيْنِيْرُوْس ٢٧</text>
+
+      <!-- Crisp Latin Sub-Strip along inner edge -->
+      <g transform="translate(158, 445) rotate(-90)">
+        <rect x="-230" y="-18" width="460" height="36" rx="18" fill="#1D1B1A" stroke="#FFFFFF" stroke-width="6"></rect>
+        <text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-family="&#39;Outfit&#39;, sans-serif" font-weight="900" font-size="21" letter-spacing="4.5" fill="#FFF6C7">GENERUS LDII 27</text>
+      </g>
+    </svg>

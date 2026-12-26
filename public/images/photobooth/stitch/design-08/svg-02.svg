@@ -1,0 +1,7 @@
+<svg width="100" height="80" xmlns="http://www.w3.org/2000/svg" class="sticker-bow-top" viewBox="0 0 100 80" fill="none">
+            <path d="M50 38 C34 14, 10 18, 14 38 C17 52, 36 48, 50 40 Z" fill="#FFF7EE" stroke="#C95B8E" stroke-width="3.2" stroke-linejoin="round"></path>
+            <path d="M50 38 C66 14, 90 18, 86 38 C83 52, 64 48, 50 40 Z" fill="#FFF7EE" stroke="#C95B8E" stroke-width="3.2" stroke-linejoin="round"></path>
+            <path d="M46 42 C36 56, 26 68, 18 72" stroke="#C95B8E" stroke-width="3.2" stroke-linecap="round"></path>
+            <path d="M54 42 C64 56, 74 68, 82 72" stroke="#C95B8E" stroke-width="3.2" stroke-linecap="round"></path>
+            <circle cx="50" cy="39" r="7" fill="#FFEAF2" stroke="#C95B8E" stroke-width="3"></circle>
+          </svg>

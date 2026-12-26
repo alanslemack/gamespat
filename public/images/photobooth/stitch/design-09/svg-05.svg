@@ -1,0 +1,5 @@
+<svg width="270" height="215" xmlns="http://www.w3.org/2000/svg" class="burst-left" viewBox="0 0 270 215" fill="none">
+        <polygon points="135,10 162,48 214,22 204,72 260,82 216,120 250,166 196,164 198,205 148,176 114,208 98,166 40,186 58,134 10,114 58,86 30,38 86,54 104,12" fill="#2E9E44" stroke="#101828" stroke-width="7" stroke-linejoin="round"></polygon>
+        <polygon points="135,34 156,64 194,46 186,84 228,92 194,118 218,150 178,148 178,178 144,158 118,180 106,150 66,162 78,126 42,112 76,90 58,56 98,68 112,36" fill="#FFD600" stroke="#101828" stroke-width="5" stroke-linejoin="round"></polygon>
+        <text x="135" y="122" text-anchor="middle" dominant-baseline="central" font-family="&#39;Bangers&#39;, cursive" font-size="68" letter-spacing="3" fill="#FFFFFF" stroke="#101828" stroke-width="14" stroke-linejoin="round" paint-order="stroke fill">SAH!</text>
+      </svg>

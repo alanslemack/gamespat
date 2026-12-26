@@ -1,55 +1,49 @@
 import {
   FilesetResolver,
-  FaceLandmarker,
-  type NormalizedLandmark,
+  FaceDetector,
+  type Detection,
 } from '@mediapipe/tasks-vision';
 import type { Point2D, TrackedFace } from '@/lib/photobooth/types';
 
-const WASM_CDN =
-  'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.5.0/wasm';
-const MODEL_URL =
-  'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+const LOCAL_WASM_DIR = '/mediapipe/wasm';
+const LOCAL_MODEL_PATH = '/mediapipe/blaze_face_short_range.tflite';
 
-let landmarkerInstance: FaceLandmarker | null = null;
-let initPromise: Promise<FaceLandmarker> | null = null;
+let detectorInstance: FaceDetector | null = null;
+let initPromise: Promise<FaceDetector> | null = null;
 
 /**
- * Singleton lazy-loader untuk MediaPipe FaceLandmarker (maks. 4 wajah).
- * Hanya dipanggil saat pengguna pertama kali mengaktifkan stiker AR.
+ * Singleton loader untuk MediaPipe FaceDetector lokal (/mediapipe/wasm + blaze_face_short_range.tflite).
+ * Hanya ~220 KB sehingga termuat instan (< 1 detik) tanpa bergantung CDN luar.
  */
-export async function initFaceTracker(): Promise<FaceLandmarker> {
-  if (landmarkerInstance) return landmarkerInstance;
+export async function initFaceTracker(): Promise<FaceDetector> {
+  if (detectorInstance) return detectorInstance;
   if (initPromise) return initPromise;
 
   initPromise = (async () => {
-    const vision = await FilesetResolver.forVisionTasks(WASM_CDN);
+    const vision = await FilesetResolver.forVisionTasks(LOCAL_WASM_DIR);
 
     try {
-      landmarkerInstance = await FaceLandmarker.createFromOptions(vision, {
+      detectorInstance = await FaceDetector.createFromOptions(vision, {
         baseOptions: {
-          modelAssetPath: MODEL_URL,
+          modelAssetPath: LOCAL_MODEL_PATH,
           delegate: 'GPU',
         },
         runningMode: 'VIDEO',
-        numFaces: 4,
-        minFaceDetectionConfidence: 0.5,
-        minTrackingConfidence: 0.5,
+        minDetectionConfidence: 0.5,
       });
     } catch {
       // Fallback otomatis ke CPU jika GPU delegate gagal
-      landmarkerInstance = await FaceLandmarker.createFromOptions(vision, {
+      detectorInstance = await FaceDetector.createFromOptions(vision, {
         baseOptions: {
-          modelAssetPath: MODEL_URL,
+          modelAssetPath: LOCAL_MODEL_PATH,
           delegate: 'CPU',
         },
         runningMode: 'VIDEO',
-        numFaces: 4,
-        minFaceDetectionConfidence: 0.5,
-        minTrackingConfidence: 0.5,
+        minDetectionConfidence: 0.5,
       });
     }
 
-    return landmarkerInstance;
+    return detectorInstance;
   })().catch((err) => {
     initPromise = null;
     throw err;
@@ -73,46 +67,61 @@ function lerpAngle(prev: number, next: number, alpha: number): number {
 }
 
 /**
- * Mengekstrak jangkar anatomi stabil dari 478 landmark wajah MediaPipe
- * dengan EMA smoothing (alpha = 0.65) untuk mengurangi jitter.
+ * Mengekstrak jangkar anatomi dari 6 keypoint baku BlazeFace:
+ * kp[0] = mata kanan, kp[1] = mata kiri, kp[2] = hidung, kp[3] = mulut
+ * dengan EMA smoothing (alpha = 0.6).
  */
 export function extractFaceAnchors(
-  landmarks: NormalizedLandmark[],
+  detection: Detection,
   prevFace?: TrackedFace
-): TrackedFace {
-  const leftEyeOuter = landmarks[33] ?? landmarks[0];
-  const rightEyeOuter = landmarks[263] ?? landmarks[0];
-  const noseTip = landmarks[2] ?? landmarks[1];
-  const upperLip = landmarks[0] ?? landmarks[13];
-  const foreheadLandmark = landmarks[10] ?? landmarks[151];
-  const leftCheekLm = landmarks[50] ?? landmarks[234];
-  const rightCheekLm = landmarks[280] ?? landmarks[454];
+): TrackedFace | null {
+  const kps = detection.keypoints;
+  if (!kps || kps.length < 4) return null;
+
+  const rightEye = kps[0];
+  const leftEye = kps[1];
+  const nose = kps[2];
+  const mouth = kps[3];
 
   const eyesCenter: Point2D = {
-    x: (leftEyeOuter.x + rightEyeOuter.x) / 2,
-    y: (leftEyeOuter.y + rightEyeOuter.y) / 2,
+    x: (rightEye.x + leftEye.x) / 2,
+    y: (rightEye.y + leftEye.y) / 2,
   };
 
-  const dx = rightEyeOuter.x - leftEyeOuter.x;
-  const dy = rightEyeOuter.y - leftEyeOuter.y;
-  const eyeDistance = Math.hypot(dx, dy);
+  const dx = leftEye.x - rightEye.x;
+  const dy = leftEye.y - rightEye.y;
+  const rawEyeDist = Math.hypot(dx, dy);
+  if (rawEyeDist <= 0.001) return null;
+
+  // Skala jarak pusat-mata ke lebar outer-eye agar proporsional dengan arStickers.ts
+  const eyeDistance = rawEyeDist * 1.42;
   const rollAngle = Math.atan2(dy, dx);
 
+  // Kumis: interpolasi 55% dari ujung hidung (kp[2]) ke tengah mulut (kp[3])
   const mustacheCenter: Point2D = {
-    x: (noseTip.x + upperLip.x) / 2,
-    y: (noseTip.y + upperLip.y) / 2,
+    x: nose.x + (mouth.x - nose.x) * 0.55,
+    y: nose.y + (mouth.y - nose.y) * 0.55,
   };
 
-  // Vektor ke atas tegak lurus rollAngle dari puncak dahi (landmark 10)
-  const upX = Math.sin(rollAngle) * eyeDistance * 0.24;
-  const upY = -Math.cos(rollAngle) * eyeDistance * 0.24;
+  // Dahi: geser ke atas tegak lurus rollAngle sejauh ~1.15 * rawEyeDist dari eyesCenter
+  const upVecX = Math.sin(rollAngle);
+  const upVecY = -Math.cos(rollAngle);
   const foreheadTop: Point2D = {
-    x: foreheadLandmark.x + upX,
-    y: foreheadLandmark.y + upY,
+    x: eyesCenter.x + upVecX * rawEyeDist * 1.15,
+    y: eyesCenter.y + upVecY * rawEyeDist * 1.15,
   };
 
-  const leftCheek: Point2D = { x: leftCheekLm.x, y: leftCheekLm.y };
-  const rightCheek: Point2D = { x: rightCheekLm.x, y: rightCheekLm.y };
+  // Pipi kiri & kanan: di bawah masing-masing mata sejauh ~0.55 * rawEyeDist
+  const downVecX = -upVecX;
+  const downVecY = -upVecY;
+  const rightCheek: Point2D = {
+    x: rightEye.x + downVecX * rawEyeDist * 0.55 + (nose.x - rightEye.x) * 0.18,
+    y: rightEye.y + downVecY * rawEyeDist * 0.55 + (nose.y - rightEye.y) * 0.18,
+  };
+  const leftCheek: Point2D = {
+    x: leftEye.x + downVecX * rawEyeDist * 0.55 + (nose.x - leftEye.x) * 0.18,
+    y: leftEye.y + downVecY * rawEyeDist * 0.55 + (nose.y - leftEye.y) * 0.18,
+  };
 
   if (!prevFace) {
     return {
@@ -126,7 +135,7 @@ export function extractFaceAnchors(
     };
   }
 
-  const alpha = 0.65;
+  const alpha = 0.6;
   return {
     eyesCenter: lerpPoint(prevFace.eyesCenter, eyesCenter, alpha),
     eyeDistance:
@@ -140,21 +149,25 @@ export function extractFaceAnchors(
 }
 
 /**
- * Mendeteksi hingga 4 wajah pada elemen <video> dan mengembalikan array TrackedFace.
+ * Mendeteksi semua wajah pada elemen <video> secara real-time.
  */
 export function detectFacesInVideo(
   video: HTMLVideoElement,
   timestampMs: number,
   prevFaces: TrackedFace[]
 ): TrackedFace[] {
-  if (!landmarkerInstance || video.readyState < 2) return prevFaces;
+  if (!detectorInstance || video.readyState < 2) return prevFaces;
 
-  const result = landmarkerInstance.detectForVideo(video, timestampMs);
-  if (!result.faceLandmarks || result.faceLandmarks.length === 0) {
+  const result = detectorInstance.detectForVideo(video, timestampMs);
+  if (!result.detections || result.detections.length === 0) {
     return [];
   }
 
-  return result.faceLandmarks.map((lm, idx) =>
-    extractFaceAnchors(lm, prevFaces[idx])
-  );
+  const faces: TrackedFace[] = [];
+  result.detections.forEach((det, idx) => {
+    const face = extractFaceAnchors(det, prevFaces[idx]);
+    if (face) faces.push(face);
+  });
+
+  return faces;
 }
