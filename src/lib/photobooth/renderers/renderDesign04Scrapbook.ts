@@ -6,6 +6,7 @@ import {
   OFFICIAL_CREDIT,
   resolveFont,
   roundRectPath,
+  type SlotPhotoTransform,
 } from '@/lib/photobooth/renderers/canvasHelpers';
 
 function drawFivePointStar(
@@ -34,7 +35,8 @@ function drawFivePointStar(
 
 export async function renderDesign04Scrapbook(
   ctx: CanvasRenderingContext2D,
-  images: HTMLImageElement[]
+  images: HTMLImageElement[],
+  slotTransforms?: Record<number, SlotPhotoTransform>
 ): Promise<void> {
   // Latar Obsidian Matte + grain halus
   ctx.fillStyle = '#121417';
@@ -62,7 +64,7 @@ export async function renderDesign04Scrapbook(
     ctx.fillRect(-slot.w / 2 - 14, -slot.h / 2 - 14, slot.w + 28, slot.h + 36);
 
     if (img) {
-      drawCoverImage(ctx, img, -slot.w / 2, -slot.h / 2, slot.w, slot.h, 4);
+      drawCoverImage(ctx, img, -slot.w / 2, -slot.h / 2, slot.w, slot.h, 4, slotTransforms?.[idx]);
     }
     ctx.restore();
   });

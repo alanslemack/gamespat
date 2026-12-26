@@ -8,6 +8,7 @@ import {
   OFFICIAL_IG_QR_URL,
   resolveFont,
   roundRectPath,
+  type SlotPhotoTransform,
 } from '@/lib/photobooth/renderers/canvasHelpers';
 
 export type BoardingPassVariant = 'grid-2x2' | 'twin-strip';
@@ -15,7 +16,8 @@ export type BoardingPassVariant = 'grid-2x2' | 'twin-strip';
 export async function renderDesign02BoardingPass(
   ctx: CanvasRenderingContext2D,
   images: HTMLImageElement[],
-  variant: BoardingPassVariant = 'grid-2x2'
+  variant: BoardingPassVariant = 'grid-2x2',
+  slotTransforms?: Record<number, SlotPhotoTransform>
 ): Promise<void> {
   // Latar kanvas Deep Pine Emerald
   ctx.fillStyle = '#093429';
@@ -74,7 +76,7 @@ export async function renderDesign02BoardingPass(
       for (let i = 0; i < 4; i++) {
         const py = startY + i * (ph + gap);
         const img = images[i % images.length];
-        if (img) drawCoverImage(ctx, img, px, py, pw, ph, 10);
+        if (img) drawCoverImage(ctx, img, px, py, pw, ph, 10, slotTransforms?.[i]);
       }
 
       // Garis sobekan
@@ -188,7 +190,7 @@ export async function renderDesign02BoardingPass(
     ctx.stroke();
 
     if (img) {
-      drawCoverImage(ctx, img, fx, fy, cellW, cellH, 14);
+      drawCoverImage(ctx, img, fx, fy, cellW, cellH, 14, slotTransforms?.[i]);
     }
   }
 

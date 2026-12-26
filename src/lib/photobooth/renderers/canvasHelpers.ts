@@ -8,6 +8,18 @@ export const OFFICIAL_IG_QR_URL =
   'https://www.instagram.com/generustasik?hvrq=MWsyaDdpa2E5dHk5Nw==';
 export const OFFICIAL_CREDIT = 'BY GENMATEK STUDIO X ALAMSLEBEWW';
 
+export type SlotPhotoTransform = {
+  scale: number;
+  offsetX: number;
+  offsetY: number;
+};
+
+export const DEFAULT_SLOT_TRANSFORM: SlotPhotoTransform = {
+  scale: 1,
+  offsetX: 0,
+  offsetY: 0,
+};
+
 export type PhotoboothFontKey =
   | 'montserrat'
   | 'spaceGrotesk'
@@ -17,7 +29,14 @@ export type PhotoboothFontKey =
   | 'caveat'
   | 'playfair'
   | 'outfit'
-  | 'bebas';
+  | 'bebas'
+  | 'rakkas'
+  | 'reemKufi'
+  | 'pacifico'
+  | 'cormorant'
+  | 'pinyon'
+  | 'bangers'
+  | 'comicNeue';
 
 const FONT_VAR_MAP: Record<PhotoboothFontKey, { cssVar: string; fallback: string }> = {
   montserrat: { cssVar: '--font-pb-montserrat', fallback: 'Montserrat, sans-serif' },
@@ -29,6 +48,13 @@ const FONT_VAR_MAP: Record<PhotoboothFontKey, { cssVar: string; fallback: string
   playfair: { cssVar: '--font-pb-playfair', fallback: '"Playfair Display", serif' },
   outfit: { cssVar: '--font-pb-outfit', fallback: 'Outfit, sans-serif' },
   bebas: { cssVar: '--font-pb-bebas', fallback: '"Bebas Neue", sans-serif' },
+  rakkas: { cssVar: '--font-pb-rakkas', fallback: 'Rakkas, serif' },
+  reemKufi: { cssVar: '--font-pb-reem-kufi', fallback: '"Reem Kufi", sans-serif' },
+  pacifico: { cssVar: '--font-pb-pacifico', fallback: 'Pacifico, cursive' },
+  cormorant: { cssVar: '--font-pb-cormorant', fallback: '"Cormorant Garamond", serif' },
+  pinyon: { cssVar: '--font-pb-pinyon', fallback: '"Pinyon Script", cursive' },
+  bangers: { cssVar: '--font-pb-bangers', fallback: 'Bangers, cursive' },
+  comicNeue: { cssVar: '--font-pb-comic-neue', fallback: '"Comic Neue", cursive' },
 };
 
 export function resolveFont(
@@ -80,7 +106,8 @@ export function roundRectPath(
 }
 
 /**
- * Menggambar gambar secara center-crop proporsional (anti-gepeng) dengan sudut membulat.
+ * Menggambar gambar secara center-crop proporsional (anti-gepeng) dengan dukungan
+ * Zoom In/Out (0.85x-2.5x) dan Pan (offsetX/Y ternormalisasi -1 s/d 1).
  */
 export function drawCoverImage(
   ctx: CanvasRenderingContext2D,
@@ -89,7 +116,8 @@ export function drawCoverImage(
   y: number,
   w: number,
   h: number,
-  radius = 0
+  radius = 0,
+  transform?: SlotPhotoTransform
 ): void {
   const srcW =
     img instanceof HTMLImageElement ? img.naturalWidth || img.width : img.width;
@@ -100,36 +128,53 @@ export function drawCoverImage(
 
   if (!srcW || !srcH) return;
 
-  const targetRatio = w / h;
-  const srcRatio = srcW / srcH;
+  const scale = Math.max(0.85, Math.min(2.5, transform?.scale ?? 1));
+  const offsetX = Math.max(-1, Math.min(1, transform?.offsetX ?? 0));
+  const offsetY = Math.max(-1, Math.min(1, transform?.offsetY ?? 0));
 
-  let sx = 0;
-  let sy = 0;
-  let sw = srcW;
-  let sh = srcH;
+  // Ukuran dasar cover dalam koordinat slot (w x h)
+  const coverRatio = Math.max(w / srcW, h / srcH);
+  const baseDrawW = srcW * coverRatio;
+  const baseDrawH = srcH * coverRatio;
 
-  if (srcRatio > targetRatio) {
-    sw = srcH * targetRatio;
-    sx = (srcW - sw) / 2;
-  } else {
-    sh = srcW / targetRatio;
-    sy = (srcH - sh) / 2;
-  }
+  const drawW = baseDrawW * scale;
+  const drawH = baseDrawH * scale;
+
+  // Hitung pusat gambar dengan clamping halus agar tidak keluar bingkai
+  const maxShiftX = Math.max(w * 0.35, (drawW - w) / 2);
+  const maxShiftY = Math.max(h * 0.35, (drawH - h) / 2);
+  const shiftX = Math.max(-maxShiftX, Math.min(maxShiftX, offsetX * w * 0.5));
+  const shiftY = Math.max(-maxShiftY, Math.min(maxShiftY, offsetY * h * 0.5));
+
+  const dx = x + (w - drawW) / 2 + shiftX;
+  const dy = y + (h - drawH) / 2 + shiftY;
 
   ctx.save();
   if (radius > 0) {
     roundRectPath(ctx, x, y, w, h, radius);
     ctx.clip();
+  } else {
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.clip();
   }
-  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+
+  // Jika zoom-out (scale < 1) atau bergeser hingga tepi terbuka, gambar latar blur/gelap estetis
+  if (scale < 1 || dx > x || dy > y || dx + drawW < x + w || dy + drawH < y + h) {
+    ctx.save();
+    ctx.filter = 'blur(14px) brightness(0.65)';
+    const bgX = x + (w - baseDrawW * 1.08) / 2;
+    const bgY = y + (h - baseDrawH * 1.08) / 2;
+    ctx.drawImage(img, bgX, bgY, baseDrawW * 1.08, baseDrawH * 1.08);
+    ctx.restore();
+  }
+
+  ctx.drawImage(img, dx, dy, drawW, drawH);
   ctx.restore();
 }
 
 const qrCache = new Map<string, HTMLCanvasElement>();
 
-/**
- * Merender QR Code tajam berbingkai putih (quiet zone minimal 10px).
- */
 export async function generateQrCanvas(
   url: string,
   size: number
@@ -149,7 +194,6 @@ export async function generateQrCanvas(
     },
   });
 
-  // Bungkus dengan bingkai putih quiet zone >= 10px
   const pad = 10;
   const framed = document.createElement('canvas');
   framed.width = size + pad * 2;
@@ -165,9 +209,6 @@ export async function generateQrCanvas(
   return framed;
 }
 
-/**
- * Generator barcode deterministik tajam untuk Boarding Pass.
- */
 export function drawBarcode(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -237,9 +278,6 @@ function getGrainTile(): HTMLCanvasElement {
   return tile;
 }
 
-/**
- * Tekstur analog print grain halus yang di-cache di offscreen canvas.
- */
 export function drawFilmGrain(
   ctx: CanvasRenderingContext2D,
   w: number,
@@ -257,10 +295,6 @@ export function drawFilmGrain(
   ctx.restore();
 }
 
-/**
- * Khusus Desain 5: terapkan Fisheye 0.5x hanya jika enableFisheye === true
- * DAN foto belum menggunakan fisheye saat dijepret (!alreadyFisheye).
- */
 export function applyPostFisheyeIfNeeded(
   img: HTMLImageElement,
   alreadyFisheye: boolean,

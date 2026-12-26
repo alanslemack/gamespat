@@ -51,13 +51,22 @@ Begitu `/photobooth` dibuka, pengguna langsung masuk ke layar kamera siap jepret
   - Minimal **3 foto** sudah cukup untuk mengaktifkan tombol **"Pilih Frame →"**.
 
 ### Langkah 2 — Live Preview & Pilih Frame
-- **Carousel 5 Desain:** Pengguna menggeser 5 desain (`design-01` s/d `design-05`) dengan wajah/foto peserta langsung terpasang secara *live* di dalam frame:
-  - **Desain 1:** Hello 2027 (Filmstrip × Social Feed — 4 pose)
-  - **Desain 2:** Boarding Pass: Sukses Dunia-Akhir (4 pose) + **Toggle Varian** (`Grid 2×2` vs `Twin Strip`)
-  - **Desain 3:** It's Time To Wake Up Again! (Street Zine & Doodle Islami — 3 pose)
-  - **Desain 4:** Rise & Up (Dark Y2K Scrapbook Collage — 6 pose)
-  - **Desain 5:** Generustasik Retro Warp (Twin Strip — 3 pose) + **Toggle Warna** (`Vintage Maroon` vs `Noble Emerald`) + **Fisheye otomatis aktif** jika foto belum fisheye
-- **Pose Picker:** Di bawah preview tersedia pemilih/pengurut **3, 4, atau 6 pose terbaik** dari hingga 7 jepretan yang sudah diambil.
+- **Tab Kategori & Carousel 11 Desain:** Tersedia 3 tab kategori di atas carousel (`Semua (11)`, `Umum 2027`, `Siap Halal '27`):
+  - **Umum 2027 (Desain 01–08):**
+    - `design-01`: Hello 2027 (Filmstrip × Social Feed — 4 pose)
+    - `design-02`: Boarding Pass: Sukses Dunia-Akhir (4 pose + toggle `Grid 2×2` vs `Twin Strip`)
+    - `design-03`: It's Time To Wake Up Again! (Street Zine & Doodle Islami — 3 pose)
+    - `design-04`: Rise & Up (Dark Y2K Scrapbook Collage — 6 pose)
+    - `design-05`: Generustasik Retro Warp (Twin Strip — 3 pose + toggle warna `Vintage Maroon` vs `Noble Emerald` + Auto-Fisheye)
+    - `design-06`: Halftone Pop & Kaligrafi Arab (`جِيْنِيْرُوْس ٢٧` — 3 pose asimetris)
+    - `design-07`: Cinema Ticket Pengajian Akhir Tahun 2026 (4 pose twin strip)
+    - `design-08`: Coquette Pastel (`HELLO 2027` — 3 pose twin strip)
+  - **Siap Halal '27 (Desain 09–11, dilengkapi toggle `Imam-mu` | `Istri Sholehah` | `Siap Nikah`):**
+    - `design-09`: Comic Halal Mission 2027 (1 pose hero)
+    - `design-10`: Race to Halal '27 (3 pose 2 strip kontras)
+    - `design-11`: Grunge From Single to Sah! (3 pose 2 strip merah-hitam)
+- **Zoom In/Out & Geser Posisi Foto Per Slot:** Pengguna dapat menekan `🔍 Atur Posisi / Zoom` untuk drag 1 jari, pinch-to-zoom 2 jari, atau slider `0.85×–2.5×` per slot foto langsung di preview (identik 100% saat ekspor HD `2160 × 3840 px`).
+- **Pose Picker:** Di bawah preview tersedia pemilih/pengurut **1, 3, 4, atau 6 pose terbaik** dari hingga 7 jepretan yang sudah diambil.
 
 ### Langkah 3 — Simpan HD & Upload Arsip Otomatis
 - Render kanvas final beresolusi **2× Retina (`2160 × 3840 px`, rasio 9:16)** sebagai JPEG berkualitas tinggi.

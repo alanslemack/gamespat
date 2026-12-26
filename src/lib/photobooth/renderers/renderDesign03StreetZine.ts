@@ -5,12 +5,14 @@ import {
   drawFilmGrain,
   OFFICIAL_CREDIT,
   resolveFont,
+  type SlotPhotoTransform,
 } from '@/lib/photobooth/renderers/canvasHelpers';
 import { getZineArtworkImages } from '@/lib/photobooth/renderers/zineArtwork';
 
 export async function renderDesign03StreetZine(
   ctx: CanvasRenderingContext2D,
-  images: HTMLImageElement[]
+  images: HTMLImageElement[],
+  slotTransforms?: Record<number, SlotPhotoTransform>
 ): Promise<void> {
   const art = await getZineArtworkImages();
   const halfW = BASE_W / 2; // 540
@@ -108,7 +110,7 @@ export async function renderDesign03StreetZine(
     ctx.strokeRect(photoX - 6, py - 6, photoW + 12, photoH + 12);
 
     if (img) {
-      drawCoverImage(ctx, img, photoX, py, photoW, photoH, 2);
+      drawCoverImage(ctx, img, photoX, py, photoW, photoH, 2, slotTransforms?.[i]);
     }
 
     ctx.strokeStyle = '#0E0E10';
@@ -317,7 +319,7 @@ export async function renderDesign03StreetZine(
     const img = images[i % images.length];
 
     if (img) {
-      drawCoverImage(ctx, img, px, py, photoW, photoH, 2);
+      drawCoverImage(ctx, img, px, py, photoW, photoH, 2, slotTransforms?.[i]);
     }
 
     ctx.strokeStyle = 'rgba(248, 248, 245, 0.25)';

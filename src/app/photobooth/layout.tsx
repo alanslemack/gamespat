@@ -9,6 +9,13 @@ import {
   Playfair_Display,
   Outfit,
   Bebas_Neue,
+  Rakkas,
+  Reem_Kufi,
+  Pacifico,
+  Cormorant_Garamond,
+  Pinyon_Script,
+  Bangers,
+  Comic_Neue,
 } from 'next/font/google';
 
 const montserrat = Montserrat({
@@ -74,6 +81,55 @@ const bebasNeue = Bebas_Neue({
   display: 'swap',
 });
 
+const rakkas = Rakkas({
+  weight: ['400'],
+  subsets: ['arabic', 'latin'],
+  variable: '--font-pb-rakkas',
+  display: 'swap',
+});
+
+const reemKufi = Reem_Kufi({
+  weight: ['700'],
+  subsets: ['arabic', 'latin'],
+  variable: '--font-pb-reem-kufi',
+  display: 'swap',
+});
+
+const pacifico = Pacifico({
+  weight: ['400'],
+  subsets: ['latin'],
+  variable: '--font-pb-pacifico',
+  display: 'swap',
+});
+
+const cormorant = Cormorant_Garamond({
+  weight: ['600', '700'],
+  subsets: ['latin'],
+  variable: '--font-pb-cormorant',
+  display: 'swap',
+});
+
+const pinyon = Pinyon_Script({
+  weight: ['400'],
+  subsets: ['latin'],
+  variable: '--font-pb-pinyon',
+  display: 'swap',
+});
+
+const bangers = Bangers({
+  weight: ['400'],
+  subsets: ['latin'],
+  variable: '--font-pb-bangers',
+  display: 'swap',
+});
+
+const comicNeue = Comic_Neue({
+  weight: ['700'],
+  subsets: ['latin'],
+  variable: '--font-pb-comic-neue',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
   title: 'PHOTOBOOTH • GENERUSTASIK — BY GENMATEK STUDIO X ALAMSLEBEWW',
   description:
@@ -87,7 +143,7 @@ export default function PhotoboothLayout({
 }>) {
   return (
     <div
-      className={`${montserrat.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${plusJakarta.variable} ${permanentMarker.variable} ${caveat.variable} ${playfair.variable} ${outfit.variable} ${bebasNeue.variable}`}
+      className={`${montserrat.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${plusJakarta.variable} ${permanentMarker.variable} ${caveat.variable} ${playfair.variable} ${outfit.variable} ${bebasNeue.variable} ${rakkas.variable} ${reemKufi.variable} ${pacifico.variable} ${cormorant.variable} ${pinyon.variable} ${bangers.variable} ${comicNeue.variable}`}
     >
       {children}
     </div>

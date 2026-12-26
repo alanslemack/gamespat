@@ -7,11 +7,13 @@ import {
   OFFICIAL_IG_QR_URL,
   resolveFont,
   roundRectPath,
+  type SlotPhotoTransform,
 } from '@/lib/photobooth/renderers/canvasHelpers';
 
 export async function renderDesign01Filmstrip(
   ctx: CanvasRenderingContext2D,
-  images: HTMLImageElement[]
+  images: HTMLImageElement[],
+  slotTransforms?: Record<number, SlotPhotoTransform>
 ): Promise<void> {
   // Latar kanvas gelap elegan
   ctx.fillStyle = '#07080C';
@@ -79,7 +81,7 @@ export async function renderDesign01Filmstrip(
     ctx.fill();
 
     if (img) {
-      drawCoverImage(ctx, img, leftPhotoX, py, leftPhotoW, leftPhotoH, 6);
+      drawCoverImage(ctx, img, leftPhotoX, py, leftPhotoW, leftPhotoH, 6, slotTransforms?.[i]);
     }
 
     // Kode pinggir emas tiap frame
@@ -140,7 +142,7 @@ export async function renderDesign01Filmstrip(
     const py = feedStartY + i * (feedPhotoH + feedGap);
     const img = images[i % images.length];
     if (img) {
-      drawCoverImage(ctx, img, feedPhotoX, py, feedPhotoW, feedPhotoH, 10);
+      drawCoverImage(ctx, img, feedPhotoX, py, feedPhotoW, feedPhotoH, 10, slotTransforms?.[i]);
     }
   }
 

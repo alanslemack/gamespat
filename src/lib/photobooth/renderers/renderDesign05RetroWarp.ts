@@ -7,6 +7,7 @@ import {
   OFFICIAL_CREDIT,
   resolveFont,
   roundRectPath,
+  type SlotPhotoTransform,
 } from '@/lib/photobooth/renderers/canvasHelpers';
 import type { CapturedPhoto } from '@/lib/photobooth/types';
 
@@ -76,7 +77,8 @@ export async function renderDesign05RetroWarp(
   images: HTMLImageElement[],
   photos: CapturedPhoto[],
   colorVariant: RetroWarpColor = 'maroon',
-  enableFisheye = true
+  enableFisheye = true,
+  slotTransforms?: Record<number, SlotPhotoTransform>
 ): Promise<void> {
   const pal = PALETTES[colorVariant];
 
@@ -134,7 +136,7 @@ export async function renderDesign05RetroWarp(
       ctx.fill();
 
       if (source) {
-        drawCoverImage(ctx, source, px, py, photoW, photoH, 28);
+        drawCoverImage(ctx, source, px, py, photoW, photoH, 28, slotTransforms?.[i]);
       }
 
       // Stamp mikro pada Foto 3: PUTUNE MBAH MAN
