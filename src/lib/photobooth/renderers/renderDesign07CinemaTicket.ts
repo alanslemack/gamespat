@@ -22,7 +22,7 @@ function drawScallopedTicket(
 
   // 4 sudut sobekan melengkung (concave notches)
   ctx.fillStyle = outerColor;
-  const r = 26;
+  const r = 24;
   for (const [cx, cy] of [
     [x, y],
     [x + w, y],
@@ -35,12 +35,22 @@ function drawScallopedTicket(
   }
 
   // Tepi lekukan scalloped perforation kiri & kanan
-  for (let py = y + 48; py < y + h - 48; py += 36) {
+  for (let py = y + 48; py < y + h - 40; py += 36) {
     ctx.beginPath();
     ctx.arc(x, py, 9, 0, Math.PI * 2);
     ctx.fill();
     ctx.beginPath();
     ctx.arc(x + w, py, 9, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Tepi lekukan scalloped perforation atas & bawah
+  for (let px = x + 46; px < x + w - 40; px += 34) {
+    ctx.beginPath();
+    ctx.arc(px, y, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(px, y + h, 8, 0, Math.PI * 2);
     ctx.fill();
   }
 
@@ -66,48 +76,55 @@ export async function renderDesign07CinemaTicket(
 
   for (const sx of positions) {
     const sy = 36;
-    drawScallopedTicket(ctx, sx, sy, stripW, stripH, '#FDFBF7', maroonBg);
+    drawScallopedTicket(ctx, sx, sy, stripW, stripH, '#FAF6EE', maroonBg);
 
     const cx = sx + stripW / 2;
 
     // 3 Bintang Marun
     ctx.textAlign = 'center';
     ctx.fillStyle = '#6A0E12';
-    ctx.font = resolveFont('montserrat', 20, 800);
+    ctx.font = resolveFont('montserrat', 18, 800);
     ctx.fillText('★   ★   ★', cx, sy + 64);
 
     // Judul Serif Miring 2 Baris: Pengajian Akhir / Tahun 2026
-    ctx.fillStyle = '#5E0B0E';
-    ctx.font = resolveFont('cormorant', 44, 'italic 700');
-    ctx.fillText('Pengajian Akhir', cx, sy + 116);
-    ctx.fillText('Tahun 2026', cx, sy + 160);
+    ctx.fillStyle = '#4A080B';
+    ctx.font = resolveFont('playfair', 42, 'italic 700');
+    ctx.fillText('Pengajian Akhir', cx, sy + 114);
+    ctx.fillText('Tahun 2026', cx, sy + 158);
 
-    // Tabel 3 Kolom
-    const tblY = sy + 184;
+    // Tabel 3 Kolom (Row / 29 | Show / '27 | Thu, 31 Dec 2026 / 20.00)
+    const tblY = sy + 180;
     const tblX = sx + 38;
     const tblW = stripW - 76;
     ctx.strokeStyle = '#6A0E12';
     ctx.lineWidth = 2;
-    ctx.strokeRect(tblX, tblY, tblW, 66);
     ctx.beginPath();
-    ctx.moveTo(tblX + 118, tblY);
-    ctx.lineTo(tblX + 118, tblY + 66);
-    ctx.moveTo(tblX + 240, tblY);
-    ctx.lineTo(tblX + 240, tblY + 66);
+    ctx.moveTo(tblX, tblY);
+    ctx.lineTo(tblX + tblW, tblY);
+    ctx.moveTo(tblX, tblY + 68);
+    ctx.lineTo(tblX + tblW, tblY + 68);
+    ctx.moveTo(tblX + 112, tblY);
+    ctx.lineTo(tblX + 112, tblY + 68);
+    ctx.moveTo(tblX + 228, tblY);
+    ctx.lineTo(tblX + 228, tblY + 68);
     ctx.stroke();
 
     ctx.fillStyle = '#6A0E12';
-    ctx.font = resolveFont('jetbrains', 13, 700);
-    ctx.fillText('Row: 29', tblX + 59, tblY + 40);
-    ctx.fillText("Show: '27", tblX + 179, tblY + 40);
-    ctx.font = resolveFont('jetbrains', 11, 700);
-    ctx.fillText('Thu, 31 Dec 2026', tblX + 324, tblY + 29);
-    ctx.fillText('20.00 WIB', tblX + 324, tblY + 49);
+    ctx.font = resolveFont('cormorant', 16, 600);
+    ctx.fillText('Row', tblX + 56, tblY + 24);
+    ctx.fillText('Show', tblX + 170, tblY + 24);
+    ctx.fillText('Thu, 31 Dec 2026', tblX + 319, tblY + 24);
+
+    ctx.fillStyle = '#2B090A';
+    ctx.font = resolveFont('playfair', 28, 700);
+    ctx.fillText('29', tblX + 56, tblY + 56);
+    ctx.fillText("'27", tblX + 170, tblY + 56);
+    ctx.fillText('20.00', tblX + 319, tblY + 56);
 
     // 4 Slot Foto Landscape Rapat
     const px = sx + 38;
     const pw = stripW - 76;
-    const ph = 296;
+    const ph = 292;
     const gap = 14;
     const startY = tblY + 86;
 
@@ -115,30 +132,43 @@ export async function renderDesign07CinemaTicket(
       const py = startY + i * (ph + gap);
       const img = images[i % images.length];
       if (img) {
-        drawCoverImage(ctx, img, px, py, pw, ph, 4, slotTransforms?.[i]);
+        drawCoverImage(ctx, img, px, py, pw, ph, 2, slotTransforms?.[i]);
       }
       ctx.strokeStyle = '#6A0E12';
-      ctx.lineWidth = 2.5;
+      ctx.lineWidth = 2;
       ctx.strokeRect(px, py, pw, ph);
     }
 
-    // Pita Bawah: AMALSHOLIH RIANG GEMBIRA ★ PROFESIONAL RELIGIUS
-    const ribbonY = startY + 4 * (ph + gap) + 8;
+    // Garis + Teks Bawah: AMALSHOLIH RIANG GEMBIRA ★ PROFESIONAL RELIGIUS
+    const ribbonY = startY + 4 * (ph + gap) + 12;
+    ctx.strokeStyle = '#6A0E12';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(px, ribbonY);
+    ctx.lineTo(px + pw, ribbonY);
+    ctx.moveTo(px, ribbonY + 38);
+    ctx.lineTo(px + pw, ribbonY + 38);
+    ctx.stroke();
+
     ctx.fillStyle = '#6A0E12';
-    ctx.fillRect(px, ribbonY, pw, 34);
-    ctx.fillStyle = '#FDFBF7';
-    ctx.font = resolveFont('jetbrains', 11, 700);
-    ctx.fillText('AMALSHOLIH RIANG GEMBIRA ★ PROFESIONAL RELIGIUS', cx, ribbonY + 22);
+    ctx.font = resolveFont('oswald', 15, 600);
+    ctx.fillText('AMALSHOLIH RIANG GEMBIRA  ★  PROFESIONAL RELIGIUS', cx, ribbonY + 25);
 
-    // Wordmark Besar Bawah: generustasik.
-    ctx.fillStyle = '#5E0B0E';
+    // Wordmark Besar Bawah: generustasik. (2 warna: generus maroon gelap + tasik. merah crimson)
+    ctx.font = resolveFont('playfair', 58, 'italic 700');
+    const w1 = ctx.measureText('generus').width;
+    const w2 = ctx.measureText('tasik.').width;
+    const startTextX = cx - (w1 + w2) / 2;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#2B090A';
+    ctx.fillText('generus', startTextX, ribbonY + 114);
+    ctx.fillStyle = '#B91C1C';
+    ctx.fillText('tasik.', startTextX + w1, ribbonY + 114);
+
+    // Baris Mikro Bawah
     ctx.textAlign = 'center';
-    ctx.font = resolveFont('cormorant', 56, 'italic 700');
-    ctx.fillText('generustasik.', cx, ribbonY + 102);
-
-    // Baris Mikro Bawah (tanpa putune Mbah man sesuai spec)
     ctx.fillStyle = '#6A0E12';
     ctx.font = resolveFont('jetbrains', 10, 700);
-    ctx.fillText(`GENERUS LDII • GENMATEKID • ${OFFICIAL_CREDIT}`, cx, sy + stripH - 36);
+    ctx.fillText(`GENERUS LDII • GENMATEKID • ${OFFICIAL_CREDIT}`, cx, sy + stripH - 48);
   }
 }

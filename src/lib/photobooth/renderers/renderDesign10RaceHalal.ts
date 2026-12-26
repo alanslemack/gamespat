@@ -27,139 +27,218 @@ export async function renderDesign10RaceHalal(
   ctx.fillStyle = '#1E254D';
   ctx.fillRect(0, 0, halfW, BASE_H);
 
-  ctx.textAlign = 'center';
-  ctx.fillStyle = '#FACC15';
-  ctx.font = resolveFont('pacifico', 36, 400);
-  ctx.fillText('✦ Generustasik ✦', halfW / 2, 84);
-
-  // 3 Foto Strip Kiri (oval besar + kotak bulat + oval miring)
-  // Foto 1: Oval besar
+  // Garis balap diagonal halus
   ctx.save();
   ctx.beginPath();
-  ctx.ellipse(246, 330, 196, 186, 0, 0, Math.PI * 2);
-  ctx.fillStyle = '#FFFFFF';
-  ctx.fill();
-  ctx.lineWidth = 8;
-  ctx.strokeStyle = '#DC2626';
-  ctx.stroke();
+  ctx.rect(0, 0, halfW, BASE_H);
   ctx.clip();
-  if (images[0]) {
-    drawCoverImage(ctx, images[0], 50, 144, 392, 372, 0, slotTransforms?.[0]);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+  ctx.lineWidth = 28;
+  for (let y = -200; y < BASE_H + 400; y += 110) {
+    ctx.beginPath();
+    ctx.moveTo(-40, y);
+    ctx.lineTo(halfW + 40, y - 220);
+    ctx.stroke();
   }
   ctx.restore();
 
-  // Foto 2: Kotak bulat
+  ctx.textAlign = 'center';
   ctx.fillStyle = '#FFFFFF';
-  roundRectPath(ctx, 44, 566, 386, 354, 28);
+  ctx.font = resolveFont('pacifico', 34, 400);
+  ctx.fillText('✦ Generustasik ✦', halfW / 2, 76);
+
+  // Foto 1 Kiri: Oval besar + badge 2027! + badge mikir
+  ctx.save();
+  ctx.beginPath();
+  ctx.ellipse(254, 326, 198, 192, 0, 0, Math.PI * 2);
+  ctx.fillStyle = '#FFFFFF';
   ctx.fill();
-  ctx.strokeStyle = '#FACC15';
-  ctx.lineWidth = 7;
+  ctx.lineWidth = 9;
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.stroke();
+  ctx.clip();
+  if (images[0]) {
+    drawCoverImage(ctx, images[0], 56, 134, 396, 384, 0, slotTransforms?.[0]);
+  }
+  ctx.restore();
+
+  // Badge merah 2027! miring di kiri atas Foto 1
+  ctx.save();
+  ctx.translate(88, 184);
+  ctx.rotate(-0.24);
+  ctx.fillStyle = '#DC2626';
+  roundRectPath(ctx, -48, -22, 96, 44, 10);
+  ctx.fill();
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = resolveFont('bangers', 28, 400);
+  ctx.fillText('2027!', 0, 10);
+  ctx.restore();
+
+  // Badge close-up mikir di kanan bawah Foto 1
+  ctx.drawImage(art.girlHijabThinkingBadge, 356, 434, 136, 136);
+
+  // Foto 2 Kiri: Kotak bulat sedikit miring
+  ctx.save();
+  ctx.translate(248, 756);
+  ctx.rotate(-0.025);
+  ctx.fillStyle = '#FFFFFF';
+  roundRectPath(ctx, -198, -178, 396, 356, 26);
+  ctx.fill();
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.lineWidth = 8;
   ctx.stroke();
   if (images[1 % images.length]) {
     drawCoverImage(
       ctx,
       images[1 % images.length],
-      52,
-      574,
-      370,
-      338,
-      22,
+      -190,
+      -170,
+      380,
+      340,
+      20,
       slotTransforms?.[1]
     );
   }
+  ctx.restore();
 
-  // Badge close-up mikir di tengah kanan
-  ctx.drawImage(art.girlHijabThinkingBadge, 394, 520, 134, 134);
-
-  // Papan Lampu Neon Merah-Putih Teks Dinamis
-  ctx.fillStyle = '#DC2626';
-  roundRectPath(ctx, 36, 956, 468, 72, 16);
+  // Stiker PROFESIONAL RELIGIUS • 29 KARAKTER di kiri bawah Foto 2
+  ctx.save();
+  ctx.translate(108, 932);
+  ctx.rotate(-0.1);
+  ctx.fillStyle = '#FFFFFF';
+  roundRectPath(ctx, -96, -34, 192, 68, 10);
   ctx.fill();
-  ctx.strokeStyle = '#FFFFFF';
-  ctx.lineWidth = 5;
+  ctx.strokeStyle = '#DC2626';
+  ctx.lineWidth = 4;
   ctx.stroke();
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#FFFFFF';
-  ctx.font = resolveFont('bangers', 36, 400);
-  ctx.fillText(texts.neonText, halfW / 2, 1005);
+  ctx.fillStyle = '#DC2626';
+  ctx.font = resolveFont('outfit', 15, 800);
+  ctx.fillText('PROFESIONAL', 0, -8);
+  ctx.fillText('RELIGIUS', 0, 10);
+  ctx.fillStyle = '#1E254D';
+  ctx.font = resolveFont('jetbrains', 11, 700);
+  ctx.fillText('• 29 KARAKTER •', 0, 26);
+  ctx.restore();
 
-  // Foto 3: Oval miring
+  // Foto 3 Kiri: Oval + bendera checkered kecil di atas + balon 2027?
+  const sqMini = 14;
+  for (let r = 0; r < 2; r++) {
+    for (let c = 0; c < 4; c++) {
+      ctx.fillStyle = (r + c) % 2 === 0 ? '#0B0D17' : '#FFFFFF';
+      ctx.fillRect(242 + c * sqMini, 1030 + r * sqMini, sqMini, sqMini);
+    }
+  }
+
   ctx.save();
-  ctx.translate(226, 1265);
-  ctx.rotate(-0.06);
   ctx.beginPath();
-  ctx.ellipse(0, 0, 184, 174, 0, 0, Math.PI * 2);
+  ctx.ellipse(248, 1255, 194, 168, 0, 0, Math.PI * 2);
   ctx.fillStyle = '#FFFFFF';
   ctx.fill();
-  ctx.lineWidth = 8;
-  ctx.strokeStyle = '#38BDF8';
+  ctx.lineWidth = 9;
+  ctx.strokeStyle = '#FFFFFF';
   ctx.stroke();
   ctx.clip();
   if (images[2 % images.length]) {
     drawCoverImage(
       ctx,
       images[2 % images.length],
-      -184,
-      -174,
-      368,
-      348,
+      54,
+      1087,
+      388,
+      336,
       0,
       slotTransforms?.[2]
     );
   }
   ctx.restore();
 
-  // Lencana PROFESIONAL RELIGIUS
-  ctx.fillStyle = '#FACC15';
-  roundRectPath(ctx, 34, 1495, 290, 48, 12);
+  // Balon kata 2027? di kanan Foto 3
+  ctx.fillStyle = '#FFFFFF';
+  roundRectPath(ctx, 338, 1280, 124, 50, 25);
   ctx.fill();
+  ctx.strokeStyle = '#0B0D17';
+  ctx.lineWidth = 4;
+  ctx.stroke();
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#0B0D17';
-  ctx.font = resolveFont('jetbrains', 16, 700);
-  ctx.fillText('PROFESIONAL RELIGIUS', 179, 1525);
+  ctx.fillStyle = '#DC2626';
+  ctx.font = resolveFont('outfit', 22, 900);
+  ctx.fillText('💍 2027?', 400, 1313);
+
+  // Papan Lampu Neon Merah-Putih Teks Dinamis (kiri bawah)
+  ctx.save();
+  ctx.translate(182, 1648);
+  ctx.rotate(-0.08);
+  ctx.fillStyle = '#DC2626';
+  roundRectPath(ctx, -162, -48, 324, 96, 16);
+  ctx.fill();
+  ctx.setLineDash([8, 6]);
+  ctx.strokeStyle = '#FACC15';
+  ctx.lineWidth = 4;
+  roundRectPath(ctx, -152, -38, 304, 76, 12);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = resolveFont('bangers', 34, 400);
+  ctx.fillText(texts.neonText, 0, 12);
+  ctx.restore();
 
   // Karakter Perempuan Berhijab Mikir Besar di Pojok Kanan Bawah Strip Kiri
-  ctx.drawImage(art.girlHijabThinking, 296, 1565, 240, 280);
+  ctx.drawImage(art.girlHijabThinking, 294, 1525, 240, 310);
 
   ctx.textAlign = 'left';
   ctx.fillStyle = '#CBD5E1';
-  ctx.font = resolveFont('jetbrains', 12, 700);
-  ctx.fillText('PUTUNE MBAH MAN • GENMATEKID', 34, 1810);
-  ctx.fillText(OFFICIAL_CREDIT, 34, 1878);
+  ctx.font = resolveFont('jetbrains', 11, 700);
+  ctx.fillText(`GENERUS LDII • GENMATEKID • ${OFFICIAL_CREDIT}`, 24, 1882);
 
   // ================= STRIP KANAN: TRACK SILVER #F0F2F5 =================
   const ox = halfW;
   ctx.fillStyle = '#F0F2F5';
   ctx.fillRect(ox, 0, halfW, BASE_H);
 
-  // Checkered Flag strip atas
+  // Checkered Flag strip atas & bawah
   const sq = 22;
   for (let r = 0; r < 2; r++) {
     for (let c = 0; c < Math.ceil(halfW / sq); c++) {
       ctx.fillStyle = (r + c) % 2 === 0 ? '#0B0D17' : '#FFFFFF';
       ctx.fillRect(ox + c * sq, r * sq, sq, sq);
+      ctx.fillRect(ox + c * sq, BASE_H - 44 + r * sq, sq, sq);
     }
   }
 
-  // Pita AMALSHOLIH RIANG GEMBIRA: + Judul Balap RACE TO HALAL '27
-  ctx.fillStyle = '#DC2626';
-  ctx.fillRect(ox + 28, 66, halfW - 56, 36);
+  // Pita Miring AMALSHOLIH RIANG GEMBIRA:
+  ctx.save();
+  ctx.translate(ox + halfW / 2, 92);
+  ctx.rotate(-0.02);
+  ctx.fillStyle = '#1E254D';
+  ctx.fillRect(-190, -18, 380, 36);
   ctx.textAlign = 'center';
   ctx.fillStyle = '#FFFFFF';
   ctx.font = resolveFont('jetbrains', 15, 700);
-  ctx.fillText('AMALSHOLIH RIANG GEMBIRA:', ox + halfW / 2, 90);
+  ctx.fillText('AMALSHOLIH RIANG GEMBIRA:', 0, 6);
+  ctx.restore();
 
+  // Judul Balap: RACE TO (merah) / HALAL '27 (navy)
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#DC2626';
+  ctx.font = resolveFont('outfit', 54, 900);
+  ctx.fillText('RACE TO', ox + halfW / 2, 166);
   ctx.fillStyle = '#1E254D';
-  ctx.font = resolveFont('bangers', 58, 400);
-  ctx.fillText("RACE TO HALAL '27", ox + halfW / 2, 162);
+  ctx.font = resolveFont('outfit', 62, 900);
+  ctx.fillText("HALAL '27", ox + halfW / 2, 224);
 
   // 3 Foto Rapi Strip Kanan
-  const rPhotoYs = [196, 650, 1104];
-  const rPhotoW = 416;
-  const rPhotoH = 386;
+  const rPhotoYs = [258, 690, 1122];
+  const rPhotoW = 414;
+  const rPhotoH = 382;
 
   for (let i = 0; i < 3; i++) {
-    const px = ox + 46;
+    const px = ox + 48;
     const py = rPhotoYs[i];
     const img = images[i % images.length];
 
@@ -172,34 +251,67 @@ export async function renderDesign10RaceHalal(
   }
 
   // Karakter Laki-laki Naik Motor Pegang SURAT LAMARAN menumpuk sisi kanan Foto 1
-  ctx.drawImage(art.boyMotorLamaran, ox + 245, 390, 280, 240);
+  ctx.drawImage(art.boyMotorLamaran, ox + 245, 446, 282, 242);
 
-  // Tag Vertikal GENERUSTASIK
+  // Tag Vertikal GENERUSTASIK di kiri Foto 2
   ctx.save();
-  ctx.fillStyle = '#DC2626';
-  ctx.font = resolveFont('montserrat', 20, 800);
-  ctx.translate(BASE_W - 22, 1180);
+  ctx.translate(ox + 42, 882);
   ctx.rotate(-Math.PI / 2);
-  ctx.fillText('GENERUSTASIK', 0, 0);
+  ctx.fillStyle = '#DC2626';
+  roundRectPath(ctx, -110, -18, 220, 36, 10);
+  ctx.fill();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = resolveFont('montserrat', 18, 800);
+  ctx.fillText('GENERUSTASIK', 0, 6);
   ctx.restore();
 
-  // Tanggal Miring 3112 / 2026 + Generus LDII + Kredit Resmi
+  // Tanggal Miring 3112 / 2026 di pojok kanan atas Foto 3
   ctx.save();
-  ctx.translate(ox + 150, 1620);
-  ctx.rotate(-0.08);
+  ctx.translate(BASE_W - 76, 1126);
+  ctx.rotate(-0.14);
+  ctx.fillStyle = '#DC2626';
+  roundRectPath(ctx, -56, -26, 112, 52, 10);
+  ctx.fill();
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.lineWidth = 3;
+  ctx.stroke();
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#1E254D';
-  ctx.font = resolveFont('bangers', 64, 400);
-  ctx.fillText('3112 / 2026', 0, 0);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = resolveFont('jetbrains', 18, 700);
+  ctx.fillText('3112', 0, -2);
+  ctx.font = resolveFont('jetbrains', 14, 700);
+  ctx.fillText('2026', 0, 17);
   ctx.restore();
 
-  ctx.textAlign = 'right';
-  ctx.fillStyle = '#1E254D';
-  ctx.font = resolveFont('montserrat', 24, 800);
-  ctx.fillText('Generus LDII', BASE_W - 36, 1630);
-
+  // Bottom Right: ✦ Generus LDII ✦ + Pill Varian + Kredit
   ctx.textAlign = 'center';
+  ctx.fillStyle = '#1E254D';
+  ctx.font = resolveFont('pacifico', 30, 400);
+  ctx.fillText('✦ Generus LDII ✦', ox + halfW / 2, 1586);
+
+  // Pill Selector Varian (IMAM | ISTRI | NIKAH)
+  ctx.fillStyle = '#1E254D';
+  roundRectPath(ctx, ox + 98, 1618, 344, 54, 27);
+  ctx.fill();
+  const pills: Array<{ key: HalalVariant; label: string; px: number }> = [
+    { key: 'imam', label: 'IMAM', px: ox + 162 },
+    { key: 'istri', label: 'ISTRI', px: ox + 270 },
+    { key: 'nikah', label: 'NIKAH', px: ox + 378 },
+  ];
+  for (const pill of pills) {
+    const active = halalVariant === pill.key;
+    if (active) {
+      ctx.fillStyle = '#FACC15';
+      roundRectPath(ctx, pill.px - 46, 1625, 92, 40, 20);
+      ctx.fill();
+    }
+    ctx.fillStyle = active ? '#1E254D' : '#FFFFFF';
+    ctx.font = resolveFont('outfit', 17, 800);
+    ctx.fillText(pill.label, pill.px, 1651);
+  }
+
   ctx.fillStyle = '#475569';
   ctx.font = resolveFont('jetbrains', 12, 700);
-  ctx.fillText(OFFICIAL_CREDIT, ox + halfW / 2, 1878);
+  ctx.fillText(`GENMATEKID • ${OFFICIAL_CREDIT}`, ox + halfW / 2, 1720);
 }

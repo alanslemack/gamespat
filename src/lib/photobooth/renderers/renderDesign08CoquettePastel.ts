@@ -4,6 +4,7 @@ import {
   drawCoverImage,
   OFFICIAL_CREDIT,
   resolveFont,
+  roundRectPath,
   type SlotPhotoTransform,
 } from '@/lib/photobooth/renderers/canvasHelpers';
 import { getExtraArtworkImages } from '@/lib/photobooth/renderers/extraArtwork';
@@ -21,7 +22,7 @@ function drawScallopedPhotoFrame(
   ctx.save();
   ctx.fillStyle = frameColor;
 
-  // Gambar bingkai bergelombang tebal (scalloped frame)
+  // Bingkai bergelombang tebal (scalloped frame)
   const bumpR = 18;
   ctx.beginPath();
   ctx.rect(x - 10, y - 10, w + 20, h + 20);
@@ -52,21 +53,21 @@ export async function renderDesign08CoquettePastel(
 ): Promise<void> {
   const art = await getExtraArtworkImages();
 
-  // Latar Garis Vertikal Pastel #FFF8D8 & #FFEAF2
+  // Latar Garis Vertikal Pastel #FFFAD4 & #FFEAF2
   const stripeW = 36;
   for (let x = 0; x < BASE_W; x += stripeW) {
-    ctx.fillStyle = Math.floor(x / stripeW) % 2 === 0 ? '#FFF8D8' : '#FFEAF2';
+    ctx.fillStyle = Math.floor(x / stripeW) % 2 === 0 ? '#FFFAD4' : '#FFEAF2';
     ctx.fillRect(x, 0, stripeW, BASE_H);
   }
 
   // Garis potong putus-putus di tengah x = 540
   ctx.save();
-  ctx.setLineDash([14, 12]);
-  ctx.strokeStyle = '#D9689E';
-  ctx.lineWidth = 3;
+  ctx.setLineDash([12, 10]);
+  ctx.strokeStyle = '#C95B8E';
+  ctx.lineWidth = 2.5;
   ctx.beginPath();
-  ctx.moveTo(BASE_W / 2, 16);
-  ctx.lineTo(BASE_W / 2, BASE_H - 16);
+  ctx.moveTo(BASE_W / 2, 14);
+  ctx.lineTo(BASE_W / 2, BASE_H - 14);
   ctx.stroke();
   ctx.restore();
 
@@ -74,19 +75,22 @@ export async function renderDesign08CoquettePastel(
   const photoW = 404;
   const photoH = 380;
   const photoGap = 44;
-  const startY = 178;
+  const startY = 148;
 
   for (const cx of stripCenters) {
     const px = cx - photoW / 2;
 
-    // Header Puncak: GENMATEKID + AMALSHOLIH RIANG GEMBIRA
+    // Header Puncak: Mini Ikon + GENMATEKID
+    ctx.fillStyle = '#E45D9D';
+    ctx.fillRect(cx - 124, 68, 12, 12);
+    ctx.strokeStyle = '#E45D9D';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(cx - 108, 68, 12, 12);
+
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#C95B8E';
-    ctx.font = resolveFont('montserrat', 24, 800);
-    ctx.fillText('GENMATEKID', cx, 84);
-    ctx.fillStyle = '#D9689E';
-    ctx.font = resolveFont('jetbrains', 14, 700);
-    ctx.fillText('AMALSHOLIH RIANG GEMBIRA', cx, 114);
+    ctx.fillStyle = '#D95695';
+    ctx.font = resolveFont('outfit', 24, 800);
+    ctx.fillText('G E N M A T E K I D', cx + 16, 84);
 
     // 3 Foto Bingkai Scalloped + 3 Stiker Coquette
     for (let i = 0; i < 3; i++) {
@@ -98,51 +102,61 @@ export async function renderDesign08CoquettePastel(
         py,
         photoW,
         photoH,
-        '#D9689E',
+        '#D95695',
         slotTransforms?.[i]
       );
     }
 
     // Stiker Coquette menumpuk tepi bingkai Foto 1, 2, 3
-    ctx.drawImage(art.coquetteBowCherry, px + photoW - 96, startY - 38, 120, 96);
+    ctx.drawImage(art.coquetteBowCherry, px + photoW - 92, startY - 36, 118, 94);
     ctx.drawImage(
       art.coquetteCoffeeCup,
-      px - 34,
-      startY + photoH + photoGap - 24,
-      104,
-      104
+      px - 32,
+      startY + photoH + photoGap + photoH - 68,
+      100,
+      100
     );
     ctx.drawImage(
       art.coquetteCrescent,
-      px + photoW - 84,
-      startY + 2 * (photoH + photoGap) + photoH - 74,
+      px + photoW - 86,
+      startY + 2 * (photoH + photoGap) + photoH - 72,
       104,
       104
     );
 
-    // Headline Kaligrafi Serif Besar 2 Baris: HELLO / 2027
-    const footY = startY + 3 * (photoH + photoGap) + 64;
+    // Headline Kaligrafi Serif Besar 2 Baris: HELLO / ✦ 2 0 2 7 ✦
+    const footY = startY + 3 * (photoH + photoGap) + 84;
     ctx.textAlign = 'center';
+    ctx.fillStyle = '#D95695';
+    ctx.font = resolveFont('greatVibes', 86, 400);
+    ctx.fillText('H', cx - 108, footY + 8);
+    ctx.font = resolveFont('cormorant', 58, 700);
+    ctx.fillText('E L L O', cx + 24, footY);
+
     ctx.fillStyle = '#C95B8E';
-    ctx.font = resolveFont('pinyon', 72, 400);
-    ctx.fillText('H', cx - 102, footY + 6);
-    ctx.font = resolveFont('cormorant', 56, 700);
-    ctx.fillText('ELLO', cx + 18, footY);
+    ctx.font = resolveFont('cormorant', 44, 600);
+    ctx.fillText('✦  2 0 2 7  ✦', cx, footY + 70);
 
-    ctx.font = resolveFont('cormorant', 78, 700);
-    ctx.fillText('2027', cx, footY + 78);
-
-    // Tag & Sosial
-    ctx.font = resolveFont('jetbrains', 15, 700);
-    ctx.fillStyle = '#D9689E';
-    ctx.fillText('#ProfesionalReligius', cx, footY + 122);
-
-    ctx.fillStyle = '#831843';
-    ctx.font = resolveFont('jakarta', 14, 700);
-    ctx.fillText('@generustasik • Generus LDII', cx, footY + 154);
+    // Pill Rounded: AMALSHOLIH RIANG GEMBIRA • PROFESIONAL RELIGIUS
+    const pillY = footY + 96;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+    roundRectPath(ctx, cx - 220, pillY, 440, 34, 17);
+    ctx.fill();
+    ctx.strokeStyle = '#D9689E';
+    ctx.lineWidth = 2;
+    ctx.stroke();
 
     ctx.fillStyle = '#9D174D';
-    ctx.font = resolveFont('jetbrains', 10, 700);
-    ctx.fillText(OFFICIAL_CREDIT, cx, BASE_H - 32);
+    ctx.font = resolveFont('jakarta', 11.5, 700);
+    ctx.fillText('AMALSHOLIH RIANG GEMBIRA • PROFESIONAL RELIGIUS', cx, pillY + 21);
+
+    // Footer Generustasik & Kredit
+    ctx.fillStyle = '#B84B7F';
+    ctx.font = resolveFont('jakarta', 12, 700);
+    ctx.fillText('GENERUSTASIK • PUTUNE MBAH MAN', cx, pillY + 58);
+
+    ctx.fillStyle = '#9D174D';
+    ctx.font = resolveFont('jetbrains', 10.5, 700);
+    ctx.fillText(OFFICIAL_CREDIT, cx, BASE_H - 36);
   }
 }

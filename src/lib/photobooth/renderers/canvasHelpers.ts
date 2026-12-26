@@ -36,7 +36,9 @@ export type PhotoboothFontKey =
   | 'cormorant'
   | 'pinyon'
   | 'bangers'
-  | 'comicNeue';
+  | 'comicNeue'
+  | 'greatVibes'
+  | 'oswald';
 
 const FONT_VAR_MAP: Record<PhotoboothFontKey, { cssVar: string; fallback: string }> = {
   montserrat: { cssVar: '--font-pb-montserrat', fallback: 'Montserrat, sans-serif' },
@@ -55,6 +57,8 @@ const FONT_VAR_MAP: Record<PhotoboothFontKey, { cssVar: string; fallback: string
   pinyon: { cssVar: '--font-pb-pinyon', fallback: '"Pinyon Script", cursive' },
   bangers: { cssVar: '--font-pb-bangers', fallback: 'Bangers, cursive' },
   comicNeue: { cssVar: '--font-pb-comic-neue', fallback: '"Comic Neue", cursive' },
+  greatVibes: { cssVar: '--font-pb-great-vibes', fallback: '"Great Vibes", cursive' },
+  oswald: { cssVar: '--font-pb-oswald', fallback: 'Oswald, sans-serif' },
 };
 
 export function resolveFont(

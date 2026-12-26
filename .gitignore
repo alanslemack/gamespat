@@ -1,7 +1,9 @@
 ﻿node_modules
 .next
-.env*.local
+.env*
+docs/photobooth/stitch-ref/.local
 .env
 .vercel
 .vercel
 .env*
+docs/photobooth/stitch-ref/

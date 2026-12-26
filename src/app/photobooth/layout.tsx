@@ -16,6 +16,8 @@ import {
   Pinyon_Script,
   Bangers,
   Comic_Neue,
+  Great_Vibes,
+  Oswald,
 } from 'next/font/google';
 
 const montserrat = Montserrat({
@@ -62,6 +64,7 @@ const caveat = Caveat({
 
 const playfair = Playfair_Display({
   weight: ['700'],
+  style: ['normal', 'italic'],
   subsets: ['latin'],
   variable: '--font-pb-playfair',
   display: 'swap',
@@ -104,6 +107,7 @@ const pacifico = Pacifico({
 
 const cormorant = Cormorant_Garamond({
   weight: ['600', '700'],
+  style: ['normal', 'italic'],
   subsets: ['latin'],
   variable: '--font-pb-cormorant',
   display: 'swap',
@@ -125,8 +129,23 @@ const bangers = Bangers({
 
 const comicNeue = Comic_Neue({
   weight: ['700'],
+  style: ['normal', 'italic'],
   subsets: ['latin'],
   variable: '--font-pb-comic-neue',
+  display: 'swap',
+});
+
+const greatVibes = Great_Vibes({
+  weight: ['400'],
+  subsets: ['latin'],
+  variable: '--font-pb-great-vibes',
+  display: 'swap',
+});
+
+const oswald = Oswald({
+  weight: ['500', '600'],
+  subsets: ['latin'],
+  variable: '--font-pb-oswald',
   display: 'swap',
 });
 
@@ -143,7 +162,7 @@ export default function PhotoboothLayout({
 }>) {
   return (
     <div
-      className={`${montserrat.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${plusJakarta.variable} ${permanentMarker.variable} ${caveat.variable} ${playfair.variable} ${outfit.variable} ${bebasNeue.variable} ${rakkas.variable} ${reemKufi.variable} ${pacifico.variable} ${cormorant.variable} ${pinyon.variable} ${bangers.variable} ${comicNeue.variable}`}
+      className={`${montserrat.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${plusJakarta.variable} ${permanentMarker.variable} ${caveat.variable} ${playfair.variable} ${outfit.variable} ${bebasNeue.variable} ${rakkas.variable} ${reemKufi.variable} ${pacifico.variable} ${cormorant.variable} ${pinyon.variable} ${bangers.variable} ${comicNeue.variable} ${greatVibes.variable} ${oswald.variable}`}
     >
       {children}
     </div>
