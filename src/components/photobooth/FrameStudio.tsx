@@ -6,11 +6,11 @@ import {
   ArrowRight,
   Camera,
   Check,
-  Download,
   Loader2,
   Repeat,
   Sparkles,
 } from 'lucide-react';
+import { ResultView } from '@/components/photobooth/ResultView';
 import {
   PHOTOBOOTH_TEMPLATES,
   renderTemplateToCanvas,
@@ -23,9 +23,14 @@ import type { CapturedPhoto } from '@/lib/photobooth/types';
 interface FrameStudioProps {
   photos: CapturedPhoto[];
   onBackToCamera: () => void;
+  onStartNewSession: () => void;
 }
 
-export function FrameStudio({ photos, onBackToCamera }: FrameStudioProps) {
+export function FrameStudio({
+  photos,
+  onBackToCamera,
+  onStartNewSession,
+}: FrameStudioProps) {
   const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const [selectedTemplateId, setSelectedTemplateId] =
@@ -44,7 +49,8 @@ export function FrameStudio({ photos, onBackToCamera }: FrameStudioProps) {
   const [isExportingHd, setIsExportingHd] = useState(false);
   const [hdResult, setHdResult] = useState<{
     url: string;
-    sizeBytes: number;
+    blob: Blob;
+    templateId: TemplateId;
     templateName: string;
   } | null>(null);
 
@@ -187,7 +193,8 @@ export function FrameStudio({ photos, onBackToCamera }: FrameStudioProps) {
       const url = URL.createObjectURL(blob);
       setHdResult({
         url,
-        sizeBytes: blob.size,
+        blob,
+        templateId: selectedTemplateId,
         templateName: activeTemplate.name,
       });
     } finally {
@@ -195,65 +202,24 @@ export function FrameStudio({ photos, onBackToCamera }: FrameStudioProps) {
     }
   };
 
-  const handleDownloadHd = () => {
-    if (!hdResult) return;
-    const a = document.createElement('a');
-    a.href = hdResult.url;
-    a.download = `generustasik-${selectedTemplateId}-${Date.now()}.jpg`;
-    a.click();
-  };
-
-  // --- Layar Hasil HD (Tahap 2 Verifikasi) ---
+  // --- Layar Hasil HD Final (ResultView) ---
   if (hdResult) {
-    const sizeKb = Math.round(hdResult.sizeBytes / 1024);
     return (
-      <main
-        className="min-h-[100dvh] w-full bg-[#13152A] text-white font-host p-4 flex flex-col items-center justify-between gap-4"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)',
-          backgroundSize: '24px 24px',
+      <ResultView
+        imageUrl={hdResult.url}
+        imageBlob={hdResult.blob}
+        templateId={hdResult.templateId}
+        templateName={hdResult.templateName}
+        onBackToFrames={() => {
+          URL.revokeObjectURL(hdResult.url);
+          setHdResult(null);
         }}
-      >
-        <div className="w-full max-w-md flex items-center justify-between">
-          <span className="font-arcade text-[10px] text-[#FACC15]">
-            HASIL HD SIAP • 2160×3840 PX
-          </span>
-          <span className="px-2.5 py-1 bg-[#0B0D17] border border-white/20 rounded text-xs font-bold text-[#34D399]">
-            {sizeKb} KB (JPEG)
-          </span>
-        </div>
-
-        <div className="flex-1 flex items-center justify-center min-h-0 w-full max-w-md">
-          <img
-            src={hdResult.url}
-            alt={hdResult.templateName}
-            className="max-h-[68dvh] w-auto aspect-[9/16] object-contain arcade-border-4 arcade-shadow-lg rounded-xl bg-black"
-          />
-        </div>
-
-        <div className="w-full max-w-md grid grid-cols-2 gap-3 pb-2">
-          <button
-            type="button"
-            onClick={() => {
-              URL.revokeObjectURL(hdResult.url);
-              setHdResult(null);
-            }}
-            className="min-h-[52px] px-4 bg-white text-[#0B0D17] arcade-border arcade-shadow rounded-xl font-extrabold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" strokeWidth={2.5} />
-            Coba Frame Lain
-          </button>
-          <button
-            type="button"
-            onClick={handleDownloadHd}
-            className="min-h-[52px] px-4 bg-[#34D399] text-[#0B0D17] arcade-border arcade-shadow rounded-xl font-extrabold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
-          >
-            <Download className="w-4 h-4" strokeWidth={2.5} />
-            Unduh Tes HD
-          </button>
-        </div>
-      </main>
+        onStartNewSession={() => {
+          URL.revokeObjectURL(hdResult.url);
+          setHdResult(null);
+          onStartNewSession();
+        }}
+      />
     );
   }
 

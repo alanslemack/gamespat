@@ -16,7 +16,7 @@ export default function PhotoboothPage() {
     photosRef.current = photos;
   }, [photos]);
 
-  // Bersihkan seluruh ObjectURL hanya saat meninggalkan /photobooth
+  // Bersihkan seluruh ObjectURL saat meninggalkan /photobooth
   useEffect(() => {
     return () => {
       for (const p of photosRef.current) {
@@ -25,12 +25,21 @@ export default function PhotoboothPage() {
     };
   }, []);
 
+  const handleStartNewSession = () => {
+    for (const p of photosRef.current) {
+      if (p?.blobUrl) URL.revokeObjectURL(p.blobUrl);
+    }
+    setPhotos(Array(7).fill(null));
+    setStep('camera');
+  };
+
   if (step === 'frame') {
     const validPhotos = photos.filter((p): p is CapturedPhoto => p !== null);
     return (
       <FrameStudio
         photos={validPhotos}
         onBackToCamera={() => setStep('camera')}
+        onStartNewSession={handleStartNewSession}
       />
     );
   }
