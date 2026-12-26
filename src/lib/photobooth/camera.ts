@@ -1,5 +1,11 @@
+import { drawArStickers } from '@/lib/photobooth/arStickers';
 import { renderProcessedFrameToCanvas } from '@/lib/photobooth/filters';
-import type { CapturedPhoto, FilterId } from '@/lib/photobooth/types';
+import type {
+  ArStickerId,
+  CapturedPhoto,
+  FilterId,
+  TrackedFace,
+} from '@/lib/photobooth/types';
 
 /**
  * Meminta stream kamera resolusi tinggi dengan graceful fallback bertahap.
@@ -54,16 +60,59 @@ export async function captureFullResFrame(
     filter: FilterId;
     fisheye: boolean;
     mirror: boolean;
+    arOverlay?: {
+      faces: TrackedFace[];
+      stickers: ArStickerId[];
+    };
   }
 ): Promise<CapturedPhoto> {
   const width = video.videoWidth || 1280;
   const height = video.videoHeight || 720;
 
+  let sourceForFilter: HTMLVideoElement | HTMLCanvasElement = video;
+  let shouldMirrorInFilter = opts.mirror;
+
+  if (
+    opts.arOverlay &&
+    opts.arOverlay.stickers.length > 0 &&
+    opts.arOverlay.faces.length > 0
+  ) {
+    const tempCanvas = document.createElement('canvas');
+    tempCanvas.width = width;
+    tempCanvas.height = height;
+    const tctx = tempCanvas.getContext('2d');
+    if (tctx) {
+      tctx.save();
+      if (opts.mirror) {
+        tctx.translate(width, 0);
+        tctx.scale(-1, 1);
+      }
+      tctx.drawImage(video, 0, 0, width, height);
+      tctx.restore();
+
+      drawArStickers(
+        tctx,
+        opts.arOverlay.faces,
+        opts.arOverlay.stickers,
+        width,
+        height,
+        opts.mirror
+      );
+
+      sourceForFilter = tempCanvas;
+      shouldMirrorInFilter = false;
+    }
+  }
+
   const processedCanvas = renderProcessedFrameToCanvas(
-    video,
+    sourceForFilter,
     width,
     height,
-    opts
+    {
+      filter: opts.filter,
+      fisheye: opts.fisheye,
+      mirror: shouldMirrorInFilter,
+    }
   );
 
   const blob = await new Promise<Blob>((resolve, reject) => {

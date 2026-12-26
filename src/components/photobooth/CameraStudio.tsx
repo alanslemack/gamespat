@@ -13,7 +13,17 @@ import {
   Trash2,
   ArrowRight,
   AlertCircle,
+  Smile,
+  X,
 } from 'lucide-react';
+import {
+  AR_STICKER_LIST,
+  drawArStickers,
+} from '@/lib/photobooth/arStickers';
+import {
+  detectFacesInVideo,
+  initFaceTracker,
+} from '@/lib/photobooth/faceTracker';
 import {
   captureFullResFrame,
   detectInAppBrowser,
@@ -27,9 +37,11 @@ import {
   type WebGLPipeline,
 } from '@/lib/photobooth/filters';
 import type {
+  ArStickerId,
   CapturedPhoto,
   FilterId,
   TimerOption,
+  TrackedFace,
 } from '@/lib/photobooth/types';
 
 const MAX_SHOTS = 7;
@@ -48,14 +60,23 @@ export function CameraStudio({
 }: CameraStudioProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const arOverlayCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const pipelineRef = useRef<WebGLPipeline | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const latestFacesRef = useRef<TrackedFace[]>([]);
 
   const [facingMode, setFacingMode] = useState<'user' | 'environment'>('user');
   const [timerSec, setTimerSec] = useState<TimerOption>(3);
   const [screenFlash, setScreenFlash] = useState(true);
   const [fisheye, setFisheye] = useState(false);
   const [activeFilter, setActiveFilter] = useState<FilterId>('clean-glow');
+
+  const [showStickerBar, setShowStickerBar] = useState(false);
+  const [activeStickers, setActiveStickers] = useState<ArStickerId[]>([]);
+  const [trackerStatus, setTrackerStatus] = useState<
+    'idle' | 'loading' | 'ready' | 'error'
+  >('idle');
+  const [arToast, setArToast] = useState<string | null>(null);
 
   const [retakeTargetIdx, setRetakeTargetIdx] = useState<number | null>(null);
   const [selectedSlotIdx, setSelectedSlotIdx] = useState<number | null>(null);
@@ -72,6 +93,7 @@ export function CameraStudio({
   const filterRef = useRef(activeFilter);
   const fisheyeRef = useRef(fisheye);
   const facingRef = useRef(facingMode);
+  const activeStickersRef = useRef(activeStickers);
   useEffect(() => {
     filterRef.current = activeFilter;
   }, [activeFilter]);
@@ -81,6 +103,91 @@ export function CameraStudio({
   useEffect(() => {
     facingRef.current = facingMode;
   }, [facingMode]);
+  useEffect(() => {
+    activeStickersRef.current = activeStickers;
+  }, [activeStickers]);
+
+  // Lazy-load MediaPipe FaceLandmarker hanya saat stiker pertama kali diaktifkan
+  useEffect(() => {
+    if (activeStickers.length === 0 || trackerStatus !== 'idle') return;
+    let cancelled = false;
+    setTrackerStatus('loading');
+
+    void initFaceTracker()
+      .then(() => {
+        if (!cancelled) setTrackerStatus('ready');
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setTrackerStatus('error');
+          setActiveStickers([]);
+          setShowStickerBar(false);
+          setArToast('Stiker AR belum didukung browser ini, kamera tetap normal');
+          window.setTimeout(() => setArToast(null), 4000);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeStickers.length, trackerStatus]);
+
+  // Loop deteksi wajah & gambar overlay AR (hanya aktif jika ada stiker aktif)
+  useEffect(() => {
+    const overlayCanvas = arOverlayCanvasRef.current;
+    if (trackerStatus !== 'ready' || activeStickers.length === 0) {
+      latestFacesRef.current = [];
+      if (overlayCanvas) {
+        const octx = overlayCanvas.getContext('2d');
+        octx?.clearRect(0, 0, overlayCanvas.width, overlayCanvas.height);
+      }
+      return;
+    }
+
+    let rafId = 0;
+    const trackLoop = () => {
+      const video = videoRef.current;
+      const canvas = arOverlayCanvasRef.current;
+      if (
+        video &&
+        canvas &&
+        video.readyState >= 2 &&
+        video.videoWidth > 0 &&
+        video.videoHeight > 0
+      ) {
+        if (
+          canvas.width !== video.videoWidth ||
+          canvas.height !== video.videoHeight
+        ) {
+          canvas.width = video.videoWidth;
+          canvas.height = video.videoHeight;
+        }
+        const faces = detectFacesInVideo(
+          video,
+          performance.now(),
+          latestFacesRef.current
+        );
+        latestFacesRef.current = faces;
+
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          drawArStickers(
+            ctx,
+            faces,
+            activeStickersRef.current,
+            canvas.width,
+            canvas.height,
+            facingRef.current === 'user'
+          );
+        }
+      }
+      rafId = window.requestAnimationFrame(trackLoop);
+    };
+
+    rafId = window.requestAnimationFrame(trackLoop);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [trackerStatus, activeStickers.length]);
 
   useEffect(() => {
     setIsInApp(detectInAppBrowser());
@@ -198,6 +305,13 @@ export function CameraStudio({
         filter: filterRef.current,
         fisheye: fisheyeRef.current,
         mirror: facingRef.current === 'user',
+        arOverlay:
+          activeStickersRef.current.length > 0
+            ? {
+                faces: latestFacesRef.current,
+                stickers: activeStickersRef.current,
+              }
+            : undefined,
       });
 
       setPhotos((prev) => {
@@ -375,6 +489,25 @@ export function CameraStudio({
             />
           )}
 
+          {/* Overlay Transparan Stiker AR Multi-Face */}
+          <canvas
+            ref={arOverlayCanvasRef}
+            className="pointer-events-none absolute inset-0 w-full h-full object-cover"
+          />
+
+          {/* Status Mikro Memuat Pelacak Wajah */}
+          {trackerStatus === 'loading' && (
+            <div className="absolute top-3 right-3 px-3 py-1 bg-[#0B0D17]/85 text-[#FACC15] border border-white/30 rounded-full text-[11px] font-extrabold">
+              Memuat pelacak wajah...
+            </div>
+          )}
+
+          {arToast && (
+            <div className="absolute bottom-3 left-3 right-3 px-3 py-2 bg-[#FEF08A] text-[#0B0D17] arcade-border rounded-lg text-[11px] font-extrabold text-center">
+              {arToast}
+            </div>
+          )}
+
           {cameraError && (
             <div className="absolute inset-0 bg-[#0B0D17]/90 flex flex-col items-center justify-center p-6 text-center gap-3">
               <AlertCircle className="w-10 h-10 text-red-400" />
@@ -409,7 +542,7 @@ export function CameraStudio({
 
       {/* ZONA BAWAH RAMAH SATU JEMPOL (THUMB-ZONE) */}
       <footer className="relative z-20 w-full max-w-lg mx-auto px-3 pb-3 pt-1.5 space-y-2">
-        {/* Baris 1: Toggle Fisheye 0.5x + Carousel 5 Filter */}
+        {/* Baris 1: Toggle Fisheye 0.5x + Stiker AR + Carousel 5 Filter */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
           <button
             type="button"
@@ -422,6 +555,21 @@ export function CameraStudio({
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>0.5x Fisheye</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowStickerBar((v) => !v)}
+            className={`shrink-0 min-h-[36px] px-3 rounded-full border-2 border-[#0B0D17] font-extrabold text-xs flex items-center gap-1 cursor-pointer ${
+              activeStickers.length > 0 || showStickerBar
+                ? 'bg-[#FACC15] text-[#0B0D17]'
+                : 'bg-slate-800 text-slate-200'
+            }`}
+          >
+            <Smile className="w-3.5 h-3.5" />
+            <span>
+              Stiker{activeStickers.length > 0 ? ` (${activeStickers.length})` : ''}
+            </span>
           </button>
 
           {FILTER_PRESETS.map((preset) => {
@@ -445,6 +593,45 @@ export function CameraStudio({
             );
           })}
         </div>
+
+        {/* Baris Stiker AR (Expandable) */}
+        {showStickerBar && (
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+            {activeStickers.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setActiveStickers([])}
+                className="shrink-0 min-h-[34px] px-2.5 bg-red-600 text-white border-2 border-[#0B0D17] rounded-full text-[11px] font-extrabold flex items-center gap-1 cursor-pointer"
+              >
+                <X className="w-3 h-3" /> Bersihkan
+              </button>
+            )}
+            {AR_STICKER_LIST.map((st) => {
+              const isSelected = activeStickers.includes(st.id);
+              return (
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() =>
+                    setActiveStickers((prev) =>
+                      prev.includes(st.id)
+                        ? prev.filter((id) => id !== st.id)
+                        : [...prev, st.id]
+                    )
+                  }
+                  className={`shrink-0 min-h-[34px] px-2.5 rounded-full border-2 border-[#0B0D17] text-[11px] font-extrabold flex items-center gap-1 cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#34D399] text-[#0B0D17]'
+                      : 'bg-slate-900 text-slate-200'
+                  }`}
+                >
+                  <span>{st.emoji}</span>
+                  <span>{st.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {/* Baris 2: Strip Film Mini 7 Slot */}
         <div className="relative grid grid-cols-7 gap-1.5">

@@ -1,0 +1,541 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, initial-scale=1.0">
+  <title>MISSION 2027 • Comic Hero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Comic+Neue:ital,wght@0,700;1,700&amp;family=JetBrains+Mono:wght@600&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background-color: #101828;
+      font-family: 'Space Grotesk', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .comic-canvas {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background-color: #101828;
+      overflow: hidden;
+    }
+
+    /* Zona Header Komik (y: 0–420 px) */
+    .header-panels {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1080px;
+      height: 430px;
+      display: grid;
+      grid-template-columns: 600px 480px;
+      z-index: 2;
+    }
+
+    .panel-top-left {
+      position: relative;
+      background-color: #1E88E5;
+      border-bottom: 7px solid #101828;
+      border-right: 7px solid #101828;
+      overflow: hidden;
+    }
+
+    .panel-top-left::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(#0D47A1 3px, transparent 3.2px);
+      background-size: 16px 16px;
+      opacity: 0.45;
+    }
+
+    .panel-top-right {
+      position: relative;
+      background-color: #FFD600;
+      border-bottom: 7px solid #101828;
+      overflow: hidden;
+    }
+
+    .panel-top-right::before {
+      content: "";
+      position: absolute;
+      inset: -40px;
+      background: repeating-conic-gradient(
+        from 0deg at 75% 35%,
+        rgba(255, 143, 0, 0.36) 0deg 10deg,
+        transparent 10deg 22deg
+      );
+    }
+
+    /* Left & Right Side Panels (y: 420–1465 px) */
+    .middle-panels {
+      position: absolute;
+      top: 420px;
+      left: 0;
+      width: 1080px;
+      height: 1050px;
+      display: flex;
+      justify-content: space-between;
+      z-index: 2;
+    }
+
+    .panel-side-left {
+      width: 540px;
+      height: 1050px;
+      background-color: #E53935;
+      position: relative;
+      border-bottom: 7px solid #101828;
+      overflow: hidden;
+    }
+
+    .panel-side-left::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(#8E0000 3px, transparent 3.2px);
+      background-size: 16px 16px;
+      opacity: 0.42;
+    }
+
+    .panel-side-right {
+      width: 540px;
+      height: 1050px;
+      background-color: #2E9E44;
+      position: relative;
+      border-bottom: 7px solid #101828;
+      border-left: 7px solid #101828;
+      overflow: hidden;
+    }
+
+    .panel-side-right::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-conic-gradient(
+          from 15deg at 95% 50%,
+          rgba(11, 79, 122, 0.52) 0deg 12deg,
+          transparent 12deg 26deg
+        ),
+        radial-gradient(#0B4F7A 2.8px, transparent 3px);
+      background-size: 100% 100%, 16px 16px;
+    }
+
+    /* Header Title & Dynamic Sub-Headline (-6deg) */
+    .header-title-wrap {
+      position: absolute;
+      top: 44px;
+      left: 28px;
+      width: 590px;
+      z-index: 25;
+      transform: rotate(-6deg);
+      transform-origin: left center;
+    }
+
+    .mission-svg {
+      width: 560px;
+      height: 225px;
+      filter: drop-shadow(7px 9px 0px #101828);
+      display: block;
+    }
+
+    .sub-headline-badge {
+      display: inline-block;
+      margin-top: -8px;
+      margin-left: 12px;
+      background-color: #E53935;
+      color: #FFD600;
+      border: 5px solid #101828;
+      padding: 8px 22px;
+      font-family: 'Bangers', cursive;
+      font-size: 42px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      box-shadow: 6px 6px 0px #101828;
+      text-shadow: 2px 2px 0px #101828;
+      line-height: 1.05;
+    }
+
+    /* Speech Bubble Top Right */
+    .speech-bubble-wrap {
+      position: absolute;
+      top: 44px;
+      right: 32px;
+      width: 410px;
+      z-index: 26;
+      filter: drop-shadow(7px 8px 0px #101828);
+    }
+
+    .speech-bubble {
+      position: relative;
+      background-color: #FFFFFF;
+      border: 6px solid #101828;
+      border-radius: 36px;
+      padding: 26px 28px;
+      text-align: center;
+    }
+
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -36px;
+      left: 64px;
+      width: 0;
+      height: 0;
+      border-left: 22px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 38px solid #101828;
+      transform: rotate(18deg);
+    }
+
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      bottom: -24px;
+      left: 69px;
+      width: 0;
+      height: 0;
+      border-left: 16px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 28px solid #FFFFFF;
+      transform: rotate(18deg);
+      z-index: 2;
+    }
+
+    .speech-text {
+      font-family: 'Comic Neue', 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 35px;
+      line-height: 1.15;
+      color: #101828;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    /* Hero Photo Frame (x: 150, y: 455, w: 780, h: 980) */
+    .hero-photo-frame {
+      position: absolute;
+      left: 150px;
+      top: 455px;
+      width: 780px;
+      height: 980px;
+      background-color: #FFFFFF;
+      padding: 14px;
+      border: 6px solid #101828;
+      box-shadow: 12px 14px 0px #101828;
+      z-index: 15;
+    }
+
+    .hero-photo-inner {
+      width: 100%;
+      height: 100%;
+      border: 4px solid #101828;
+      overflow: hidden;
+      background-color: #FFF6C7;
+    }
+
+    .hero-photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* Left Rubble & Smoke Illustration */
+    .left-comic-fx {
+      position: absolute;
+      left: 0;
+      top: 530px;
+      width: 175px;
+      height: 760px;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    /* Right Vertical HALAL!! Comic Text */
+    .right-vertical-halal {
+      position: absolute;
+      right: 6px;
+      top: 520px;
+      width: 130px;
+      height: 820px;
+      z-index: 20;
+      pointer-events: none;
+      filter: drop-shadow(5px 6px 0px #101828);
+    }
+
+    /* Bottom Night City & Narration Zone (y: 1465–1920) */
+    .bottom-zone {
+      position: absolute;
+      top: 1465px;
+      left: 0;
+      width: 1080px;
+      height: 455px;
+      background: linear-gradient(180deg, #0B4F7A 0%, #101828 65%);
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .narration-box {
+      position: relative;
+      margin: 18px auto 0 auto;
+      width: 960px;
+      background-color: #FFE135;
+      border: 5px solid #101828;
+      padding: 14px 28px;
+      box-shadow: 7px 7px 0px #101828;
+      z-index: 20;
+      text-align: center;
+    }
+
+    .narration-text {
+      font-family: 'Space Grotesk', 'Comic Neue', sans-serif;
+      font-weight: 700;
+      font-style: italic;
+      font-size: 29px;
+      letter-spacing: 1px;
+      color: #101828;
+      text-transform: uppercase;
+    }
+
+    .city-skyline-svg {
+      position: absolute;
+      bottom: 32px;
+      left: 0;
+      width: 1080px;
+      height: 330px;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .burst-left {
+      position: absolute;
+      bottom: 52px;
+      left: 24px;
+      width: 270px;
+      height: 215px;
+      z-index: 25;
+      filter: drop-shadow(6px 7px 0px #000000);
+    }
+
+    .burst-right {
+      position: absolute;
+      bottom: 48px;
+      right: 22px;
+      width: 300px;
+      height: 225px;
+      z-index: 25;
+      filter: drop-shadow(6px 7px 0px #000000);
+    }
+
+    /* 3 Quick Variant Pill Toggles */
+    .variant-toggles {
+      position: absolute;
+      bottom: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: rgba(16, 24, 40, 0.92);
+      border: 3px solid #FFD600;
+      border-radius: 999px;
+      padding: 6px 10px;
+      z-index: 35;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .toggle-pill {
+      appearance: none;
+      border: 2px solid transparent;
+      background: transparent;
+      color: #E2E8F0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 7px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toggle-pill.active {
+      background-color: #FFD600;
+      color: #101828;
+      border-color: #101828;
+    }
+
+    /* Bottom Micro Ribbon (y: 1892) */
+    .bottom-micro-ribbon {
+      position: absolute;
+      top: 1890px;
+      left: 0;
+      width: 1080px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      z-index: 40;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="comic-canvas">
+    <!-- Top Panels -->
+    <div class="header-panels">
+      <div class="panel-top-left"></div>
+      <div class="panel-top-right"></div>
+    </div>
+
+    <!-- Middle Side Panels -->
+    <div class="middle-panels">
+      <div class="panel-side-left"></div>
+      <div class="panel-side-right"></div>
+    </div>
+
+    <!-- Header Title & Dynamic Sub-Headline -->
+    <div class="header-title-wrap">
+      <svg class="mission-svg" viewBox="0 0 560 225" xmlns="http://www.w3.org/2000/svg">
+        <text x="12" y="92" font-family="&#39;Bangers&#39;, cursive" font-size="110" letter-spacing="4" fill="#FFFFFF" stroke="#101828" stroke-width="18" stroke-linejoin="round" paint-order="stroke fill">MISSION</text>
+        <text x="22" y="196" font-family="&#39;Bangers&#39;, cursive" font-size="116" letter-spacing="6" fill="#FFD600" stroke="#101828" stroke-width="18" stroke-linejoin="round" paint-order="stroke fill">2027</text>
+      </svg>
+      <div id="subHeadline" class="sub-headline-badge">SIAP JADI IMAM-MU!</div>
+    </div>
+
+    <!-- Speech Bubble Top Right -->
+    <div class="speech-bubble-wrap">
+      <div class="speech-bubble">
+        <div id="speechText" class="speech-text">BISMILLAH HALAL 2027!</div>
+      </div>
+    </div>
+
+    <!-- Center Hero Photo Slot (x: 150, y: 455, w: 780, h: 980) -->
+    <div class="hero-photo-frame">
+      <div class="hero-photo-inner">
+        <img src="images/image_1.png" alt="Hero Pose Mission 2027">
+      </div>
+    </div>
+
+    <!-- Left Panel Comic Wall-Break & Smoke -->
+    <svg class="left-comic-fx" viewBox="0 0 175 760" fill="none">
+      <!-- Comic Smoke Puffs -->
+      <path d="M-10 150 C30 120, 88 135, 92 175 C128 175, 146 218, 114 250 C138 282, 108 326, 68 322 C52 355, -10 345, -10 315 Z" fill="#FFFFFF" stroke="#101828" stroke-width="6" stroke-linejoin="round"></path>
+      <!-- Rubble Shards -->
+      <polygon points="34,420 112,390 144,448 64,475" fill="#FFE135" stroke="#101828" stroke-width="6" stroke-linejoin="round"></polygon>
+      <polygon points="18,520 96,496 118,554 38,572" fill="#1E88E5" stroke="#101828" stroke-width="6" stroke-linejoin="round"></polygon>
+      <polygon points="48,605 138,582 155,638 72,662" fill="#FFFFFF" stroke="#101828" stroke-width="6" stroke-linejoin="round"></polygon>
+      <!-- Speed Lines -->
+      <line x1="12" y1="60" x2="128" y2="95" stroke="#101828" stroke-width="6" stroke-linecap="round"></line>
+      <line x1="12" y1="92" x2="108" y2="118" stroke="#FFD600" stroke-width="5" stroke-linecap="round"></line>
+    </svg>
+
+    <!-- Right Panel Vertical HALAL!! Comic Text -->
+    <svg class="right-vertical-halal" viewBox="0 0 130 820" xmlns="http://www.w3.org/2000/svg">
+      <text x="68" y="410" text-anchor="middle" dominant-baseline="central" transform="rotate(90 68 410)" font-family="&#39;Bangers&#39;, cursive" font-size="112" letter-spacing="8" fill="#E53935" stroke="#101828" stroke-width="18" stroke-linejoin="round" paint-order="stroke fill">HALAL!!</text>
+    </svg>
+
+    <!-- Bottom Night City & Narration Zone (y: 1465–1920) -->
+    <section class="bottom-zone">
+      <div class="narration-box">
+        <div class="narration-text">SEMENTARA ITU, DI MALAM TAHUN BARU 2027....</div>
+      </div>
+
+      <!-- Midnight City Silhouette with Glowing Yellow Windows -->
+      <svg class="city-skyline-svg" viewBox="0 0 1080 330" fill="none">
+        <path d="M0 330 V140 H95 V85 H195 V170 H260 V55 H380 V150 H445 V105 H560 V165 H635 V70 H760 V145 H835 V90 H965 V155 H1080 V330 Z" fill="#101828" stroke="#000000" stroke-width="4"></path>
+        <!-- Glowing Yellow Windows -->
+        <g fill="#FFD600">
+          <rect x="30" y="168" width="18" height="22"></rect><rect x="60" y="168" width="18" height="22"></rect>
+          <rect x="115" y="110" width="18" height="22"></rect><rect x="148" y="110" width="18" height="22"></rect>
+          <rect x="115" y="148" width="18" height="22"></rect><rect x="148" y="148" width="18" height="22"></rect>
+          <rect x="284" y="82" width="20" height="24"></rect><rect x="322" y="82" width="20" height="24"></rect>
+          <rect x="284" y="124" width="20" height="24"></rect><rect x="322" y="124" width="20" height="24"></rect>
+          <rect x="468" y="132" width="18" height="22"></rect><rect x="502" y="132" width="18" height="22"></rect>
+          <rect x="662" y="96" width="20" height="24"></rect><rect x="702" y="96" width="20" height="24"></rect>
+          <rect x="662" y="138" width="20" height="24"></rect><rect x="702" y="138" width="20" height="24"></rect>
+          <rect x="862" y="118" width="18" height="22"></rect><rect x="898" y="118" width="18" height="22"></rect>
+          <rect x="996" y="178" width="18" height="22"></rect><rect x="1030" y="178" width="18" height="22"></rect>
+        </g>
+      </svg>
+
+      <!-- Left Green-Yellow Comic Burst: SAH! -->
+      <svg class="burst-left" viewBox="0 0 270 215" fill="none">
+        <polygon points="135,10 162,48 214,22 204,72 260,82 216,120 250,166 196,164 198,205 148,176 114,208 98,166 40,186 58,134 10,114 58,86 30,38 86,54 104,12" fill="#2E9E44" stroke="#101828" stroke-width="7" stroke-linejoin="round"></polygon>
+        <polygon points="135,34 156,64 194,46 186,84 228,92 194,118 218,150 178,148 178,178 144,158 118,180 106,150 66,162 78,126 42,112 76,90 58,56 98,68 112,36" fill="#FFD600" stroke="#101828" stroke-width="5" stroke-linejoin="round"></polygon>
+        <text x="135" y="122" text-anchor="middle" dominant-baseline="central" font-family="&#39;Bangers&#39;, cursive" font-size="68" letter-spacing="3" fill="#FFFFFF" stroke="#101828" stroke-width="14" stroke-linejoin="round" paint-order="stroke fill">SAH!</text>
+      </svg>
+
+      <!-- Right Red-Orange Comic Burst: HALAL! -->
+      <svg class="burst-right" viewBox="0 0 300 225" fill="none">
+        <polygon points="150,10 178,50 236,20 224,74 288,88 238,126 276,174 216,170 216,214 164,182 126,216 110,172 44,192 66,138 12,116 66,88 34,36 98,54 116,12" fill="#E53935" stroke="#101828" stroke-width="7" stroke-linejoin="round"></polygon>
+        <polygon points="150,36 170,66 214,46 204,86 250,96 214,124 240,156 196,154 196,184 158,162 130,186 118,154 72,166 86,128 48,114 86,92 66,56 110,68 124,38" fill="#FF8F00" stroke="#101828" stroke-width="5" stroke-linejoin="round"></polygon>
+        <text x="150" y="124" text-anchor="middle" dominant-baseline="central" font-family="&#39;Bangers&#39;, cursive" font-size="64" letter-spacing="3" fill="#FFD600" stroke="#101828" stroke-width="14" stroke-linejoin="round" paint-order="stroke fill">HALAL!</text>
+      </svg>
+
+      <!-- 3 Quick Variant Pill Toggles -->
+      <div class="variant-toggles" role="tablist" aria-label="Varian Teks Cepat">
+        <button type="button" class="toggle-pill active" data-variant="imam">Imam</button>
+        <button type="button" class="toggle-pill" data-variant="istri">Istri</button>
+        <button type="button" class="toggle-pill" data-variant="nikah">Nikah</button>
+      </div>
+    </section>
+
+    <!-- Bottom Micro Ribbon -->
+    <div class="bottom-micro-ribbon">
+      GENERUSTASIK • GENERUS LDII • PROFESIONAL RELIGIUS • AMALSHOLIH RIANG GEMBIRA • GENMATEKID • BY GENMATEK STUDIO X ALAMSLEBEWW
+    </div>
+  </div>
+
+  <script>
+    (function initVariantToggles() {
+      const variants = {
+        imam: {
+          sub: 'SIAP JADI IMAM-MU!',
+          speech: 'BISMILLAH HALAL 2027!'
+        },
+        istri: {
+          sub: 'SIAP JADI ISTRI SHOLEHAH!',
+          speech: 'BISMILLAH HALAL 2027!'
+        },
+        nikah: {
+          sub: '2027 SIAP NIKAH!',
+          speech: 'BISMILLAH SAH 2027!'
+        }
+      };
+
+      const subEl = document.getElementById('subHeadline');
+      const speechEl = document.getElementById('speechText');
+      const pills = document.querySelectorAll('.toggle-pill');
+
+      pills.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-variant');
+          const data = variants[key];
+          if (!data) return;
+          subEl.textContent = data.sub;
+          speechEl.textContent = data.speech;
+          pills.forEach((p) => p.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

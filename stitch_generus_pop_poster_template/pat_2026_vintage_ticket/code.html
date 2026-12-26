@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, initial-scale=1.0">
+  <title>PAT 2026 • Vintage Ticket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Cormorant+Garamond:wght@600;700&amp;family=JetBrains+Mono:wght@600&amp;family=Oswald:wght@500;600&amp;family=Playfair+Display:ital,wght@0,700;1,700&amp;family=Plus+Jakarta+Sans:wght@800&amp;display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background-color: #5E0B0E;
+      color: #6A0E12;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .canvas-twin {
+      width: 1080px;
+      height: 1920px;
+      background-color: #5E0B0E;
+      display: grid;
+      grid-template-columns: 540px 540px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle velvet center perforation guide */
+    .canvas-twin::after {
+      content: "";
+      position: absolute;
+      left: 539.5px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      border-left: 1px dashed rgba(253, 251, 247, 0.14);
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .strip-slot {
+      width: 540px;
+      height: 1920px;
+      padding: 40px 30px;
+      position: relative;
+    }
+
+    .ticket-card {
+      width: 480px;
+      height: 1840px;
+      position: relative;
+    }
+
+    .ticket-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 480px;
+      height: 1840px;
+      z-index: 1;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+    }
+
+    .ticket-content {
+      position: relative;
+      z-index: 5;
+      width: 480px;
+      height: 1840px;
+      padding: 22px 34px 20px 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Header Zone (y: 62..315 relative to canvas => 22..275 inside ticket) */
+    .stars-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+      margin-bottom: 6px;
+      color: #6A0E12;
+      line-height: 1;
+    }
+
+    .star-sm {
+      font-size: 15px;
+    }
+
+    .star-lg {
+      font-size: 22px;
+      transform: translateY(-1px);
+    }
+
+    .ticket-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-style: italic;
+      font-size: 40px;
+      line-height: 1.06;
+      color: #6A0E12;
+      text-align: center;
+      margin-bottom: 14px;
+      letter-spacing: -0.3px;
+    }
+
+    .schedule-table {
+      width: 412px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.65fr;
+      border-top: 1.8px solid #6A0E12;
+      border-bottom: 1.8px solid #6A0E12;
+      margin-bottom: 20px;
+    }
+
+    .schedule-cell {
+      padding: 7px 6px 6px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+    }
+
+    .schedule-cell + .schedule-cell {
+      border-left: 1.5px solid #6A0E12;
+    }
+
+    .cell-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.4px;
+      color: #8B2327;
+      line-height: 1.1;
+    }
+
+    .cell-value {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 23px;
+      color: #6A0E12;
+      line-height: 1.12;
+    }
+
+    /* 4 Photo Slots (412 x 300 each, 22px gap) */
+    .photo-stack {
+      width: 412px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      margin-bottom: 20px;
+    }
+
+    .photo-slot {
+      width: 412px;
+      height: 300px;
+      border-radius: 2px;
+      border: 1px solid #6A0E12;
+      overflow: hidden;
+      background-color: #EFE8DC;
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* Footer Zone */
+    .ticket-footer {
+      width: 412px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 8px;
+      margin-bottom: auto;
+      padding-bottom: 6px;
+    }
+
+    .ribbon-banner {
+      width: 100%;
+      border-top: 1.5px solid #6A0E12;
+      border-bottom: 1.5px solid #6A0E12;
+      padding: 8px 4px;
+      text-align: center;
+      font-family: 'Oswald', 'Bebas Neue', sans-serif;
+      font-weight: 500;
+      font-size: 16px;
+      letter-spacing: 1.1px;
+      color: #6A0E12;
+      text-transform: uppercase;
+      white-space: nowrap;
+      margin-bottom: 26px;
+    }
+
+    .wordmark {
+      font-size: 62px;
+      line-height: 1;
+      color: #6A0E12;
+      text-align: center;
+      margin-bottom: 24px;
+      letter-spacing: -1px;
+    }
+
+    .wordmark-italic {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    .wordmark-bold {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-style: normal;
+      letter-spacing: -1.8px;
+    }
+
+    .micro-credit {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 9.8px;
+      letter-spacing: 0.55px;
+      color: #8B2327;
+      text-transform: uppercase;
+      text-align: center;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas-twin">
+    <!-- Left Strip (x: 0..540) -->
+    <section class="strip-slot" aria-label="Ticket Strip Left">
+      <div class="ticket-card">
+        <svg class="ticket-bg-svg" viewBox="0 0 480 1840" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="ticket-paper-path" fill="#FDFBF7"></path>
+          <path class="ticket-inner-border-path" stroke="#6A0E12" stroke-width="2.5" fill="none"></path>
+        </svg>
+        <div class="ticket-content">
+          <div class="stars-ornament">
+            <span class="star-sm">★</span>
+            <span class="star-lg">★</span>
+            <span class="star-sm">★</span>
+          </div>
+          <h1 class="ticket-title">Pengajian Akhir<br>Tahun 2026</h1>
+          <div class="schedule-table">
+            <div class="schedule-cell">
+              <span class="cell-label">Row</span>
+              <span class="cell-value">29</span>
+            </div>
+            <div class="schedule-cell">
+              <span class="cell-label">Show</span>
+              <span class="cell-value">&#39;27</span>
+            </div>
+            <div class="schedule-cell">
+              <span class="cell-label">Thu, 31 Dec 2026</span>
+              <span class="cell-value">20.00</span>
+            </div>
+          </div>
+
+          <div class="photo-stack">
+            <div class="photo-slot"><img src="images/image_1.png" alt="Pose 1"></div>
+            <div class="photo-slot"><img src="images/image_2.png" alt="Pose 2"></div>
+            <div class="photo-slot"><img src="images/image_3.png" alt="Pose 3"></div>
+            <div class="photo-slot"><img src="images/image_4.png" alt="Pose 4"></div>
+          </div>
+
+          <footer class="ticket-footer">
+            <div class="ribbon-banner">AMALSHOLIH RIANG GEMBIRA ★ PROFESIONAL RELIGIUS</div>
+            <div class="wordmark">
+              <span class="wordmark-italic">generus</span><span class="wordmark-bold">tasik.</span>
+            </div>
+            <div class="micro-credit">GENERUS LDII • GENMATEKID • BY GENMATEK STUDIO X ALAMSLEBEWW</div>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Strip (x: 540..1080) -->
+    <section class="strip-slot" aria-label="Ticket Strip Right">
+      <div class="ticket-card">
+        <svg class="ticket-bg-svg" viewBox="0 0 480 1840" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="ticket-paper-path" fill="#FDFBF7"></path>
+          <path class="ticket-inner-border-path" stroke="#6A0E12" stroke-width="2.5" fill="none"></path>
+        </svg>
+        <div class="ticket-content">
+          <div class="stars-ornament">
+            <span class="star-sm">★</span>
+            <span class="star-lg">★</span>
+            <span class="star-sm">★</span>
+          </div>
+          <h1 class="ticket-title">Pengajian Akhir<br>Tahun 2026</h1>
+          <div class="schedule-table">
+            <div class="schedule-cell">
+              <span class="cell-label">Row</span>
+              <span class="cell-value">29</span>
+            </div>
+            <div class="schedule-cell">
+              <span class="cell-label">Show</span>
+              <span class="cell-value">&#39;27</span>
+            </div>
+            <div class="schedule-cell">
+              <span class="cell-label">Thu, 31 Dec 2026</span>
+              <span class="cell-value">20.00</span>
+            </div>
+          </div>
+
+          <div class="photo-stack">
+            <div class="photo-slot"><img src="images/image_1.png" alt="Pose 1"></div>
+            <div class="photo-slot"><img src="images/image_2.png" alt="Pose 2"></div>
+            <div class="photo-slot"><img src="images/image_3.png" alt="Pose 3"></div>
+            <div class="photo-slot"><img src="images/image_4.png" alt="Pose 4"></div>
+          </div>
+
+          <footer class="ticket-footer">
+            <div class="ribbon-banner">AMALSHOLIH RIANG GEMBIRA ★ PROFESIONAL RELIGIUS</div>
+            <div class="wordmark">
+              <span class="wordmark-italic">generus</span><span class="wordmark-bold">tasik.</span>
+            </div>
+            <div class="micro-credit">GENERUS LDII • GENMATEKID • BY GENMATEK STUDIO X ALAMSLEBEWW</div>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function buildTicketContours() {
+      const W = 480;
+      const H = 1840;
+      const cornerR = 28;
+      const scallopR = 14;
+      const count = 32;
+      const startY = 66;
+      const endY = H - 66;
+      const step = (endY - startY) / (count - 1);
+
+      // Outer scalloped ticket silhouette
+      let outer = `M ${cornerR} 0 L ${W - cornerR} 0 A ${cornerR} ${cornerR} 0 0 0 ${W} ${cornerR}`;
+      for (let i = 0; i < count; i++) {
+        const cy = startY + i * step;
+        const y1 = cy - scallopR;
+        const y2 = cy + scallopR;
+        outer += ` L ${W} ${y1.toFixed(2)} A ${scallopR} ${scallopR} 0 0 0 ${W} ${y2.toFixed(2)}`;
+      }
+      outer += ` L ${W} ${H - cornerR} A ${cornerR} ${cornerR} 0 0 0 ${W - cornerR} ${H}`;
+      outer += ` L ${cornerR} ${H} A ${cornerR} ${cornerR} 0 0 0 0 ${H - cornerR}`;
+      for (let i = count - 1; i >= 0; i--) {
+        const cy = startY + i * step;
+        const y2 = cy + scallopR;
+        const y1 = cy - scallopR;
+        outer += ` L 0 ${y2.toFixed(2)} A ${scallopR} ${scallopR} 0 0 0 0 ${y1.toFixed(2)}`;
+      }
+      outer += ` L 0 ${cornerR} A ${cornerR} ${cornerR} 0 0 0 ${cornerR} 0 Z`;
+
+      // Inner 14px-inset maroon contour border (with matching concave corner notches)
+      const inset = 14;
+      const ir = cornerR;
+      const inner = [
+        `M ${inset + ir} ${inset}`,
+        `L ${W - inset - ir} ${inset}`,
+        `A ${ir} ${ir} 0 0 0 ${W - inset} ${inset + ir}`,
+        `L ${W - inset} ${H - inset - ir}`,
+        `A ${ir} ${ir} 0 0 0 ${W - inset - ir} ${H - inset}`,
+        `L ${inset + ir} ${H - inset}`,
+        `A ${ir} ${ir} 0 0 0 ${inset} ${H - inset - ir}`,
+        `L ${inset} ${inset + ir}`,
+        `A ${ir} ${ir} 0 0 0 ${inset + ir} ${inset} Z`
+      ].join(' ');
+
+      document.querySelectorAll('.ticket-paper-path').forEach((el) => el.setAttribute('d', outer));
+      document.querySelectorAll('.ticket-inner-border-path').forEach((el) => el.setAttribute('d', inner));
+    })();
+  </script>
+
+
+</body></html>

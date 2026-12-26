@@ -1,0 +1,770 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, initial-scale=1.0">
+  <title>RACE TO HALAL &#39;27 • Racing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=JetBrains+Mono:wght@600&amp;family=Outfit:ital,wght@0,700;0,800;0,900;1,900&amp;family=Pacifico&amp;family=Permanent+Marker&amp;display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background-color: #1E254D;
+      font-family: 'Outfit', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .racing-canvas {
+      width: 1080px;
+      height: 1920px;
+      display: grid;
+      grid-template-columns: 540px 540px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ==================== STRIP KIRI: DEEP RACING NAVY ==================== */
+    .strip-left {
+      position: relative;
+      width: 540px;
+      height: 1920px;
+      background-color: #1E254D;
+      overflow: hidden;
+    }
+
+    .left-diagonal-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          -28deg,
+          #151B3B 0px,
+          #151B3B 42px,
+          transparent 42px,
+          transparent 96px
+        );
+      opacity: 0.75;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .left-top-script {
+      position: absolute;
+      top: 32px;
+      left: 0;
+      width: 540px;
+      text-align: center;
+      font-family: 'Pacifico', cursive;
+      font-size: 28px;
+      color: #FFFFFF;
+      text-shadow: 0 3px 0 #151B3B;
+      z-index: 15;
+    }
+
+    /* Foto 1 Left: Oval/Circle (y: 95..635) */
+    .left-photo-1 {
+      position: absolute;
+      top: 95px;
+      left: 55px;
+      width: 430px;
+      height: 495px;
+      border-radius: 50%;
+      border: 8px solid #FFFFFF;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      background-color: #151B3B;
+      z-index: 6;
+    }
+
+    .left-photo-1 img,
+    .left-photo-2 img,
+    .left-photo-3 img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .sticker-bolt-2027 {
+      position: absolute;
+      top: 112px;
+      left: 18px;
+      width: 124px;
+      height: 146px;
+      z-index: 18;
+      filter: drop-shadow(3px 5px 0px #151B3B);
+    }
+
+    .chibi-badge-round {
+      position: absolute;
+      top: 455px;
+      right: 26px;
+      width: 165px;
+      height: 165px;
+      z-index: 20;
+      filter: drop-shadow(4px 6px 0px rgba(0, 0, 0, 0.38));
+    }
+
+    /* Foto 2 Left: Rounded +2deg (y: 675..1145) */
+    .left-photo-2 {
+      position: absolute;
+      top: 675px;
+      left: 62px;
+      width: 416px;
+      height: 430px;
+      border-radius: 24px;
+      border: 7px solid #FFFFFF;
+      transform: rotate(2deg);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32);
+      overflow: hidden;
+      z-index: 6;
+    }
+
+    .polaroid-sticker {
+      position: absolute;
+      top: 945px;
+      left: 14px;
+      width: 168px;
+      background-color: #FFFFFF;
+      border: 3.5px solid #151B3B;
+      border-radius: 6px;
+      padding: 8px 8px 10px 8px;
+      transform: rotate(-11deg);
+      box-shadow: 4px 6px 0px rgba(0, 0, 0, 0.35);
+      z-index: 22;
+      text-align: center;
+    }
+
+    .polaroid-top-bar {
+      background-color: #D92626;
+      color: #FFFFFF;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: 11px;
+      letter-spacing: 0.8px;
+      padding: 4px 6px;
+      border-radius: 3px;
+      margin-bottom: 5px;
+    }
+
+    .polaroid-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 9.5px;
+      color: #1E254D;
+      letter-spacing: 0.6px;
+    }
+
+    .sticker-bolt-right {
+      position: absolute;
+      top: 1015px;
+      right: 16px;
+      width: 82px;
+      height: 110px;
+      z-index: 22;
+      transform: rotate(10deg);
+    }
+
+    /* Foto 3 Left: Horizontal Oval -4deg (y: 1185..1585) */
+    .left-photo-3 {
+      position: absolute;
+      top: 1190px;
+      left: 48px;
+      width: 444px;
+      height: 360px;
+      border-radius: 50%;
+      border: 7px solid #FFFFFF;
+      transform: rotate(-4deg);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32);
+      overflow: hidden;
+      z-index: 6;
+    }
+
+    .mini-finish-flag {
+      position: absolute;
+      top: 1148px;
+      left: 215px;
+      width: 110px;
+      height: 62px;
+      z-index: 18;
+      transform: rotate(-4deg);
+    }
+
+    /* Bottom Neon Marquee Board (y: 1570..1910) */
+    .marquee-board {
+      position: absolute;
+      left: 20px;
+      bottom: 66px;
+      width: 356px;
+      min-height: 148px;
+      background-color: #D92626;
+      border: 6px solid #FFFFFF;
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 10px 0 #151B3B, 0 14px 26px rgba(0, 0, 0, 0.45);
+      z-index: 18;
+      transform: rotate(-2deg);
+    }
+
+    .marquee-bulbs {
+      position: absolute;
+      inset: 5px;
+      border: 3px dotted #F5C451;
+      border-radius: 13px;
+      pointer-events: none;
+    }
+
+    .marquee-text {
+      font-family: 'Permanent Marker', 'Outfit', sans-serif;
+      font-size: 32px;
+      line-height: 1.15;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      text-shadow: 3px 3px 0px #151B3B, -2px -2px 0px #151B3B, 2px -2px 0px #151B3B, -2px 2px 0px #151B3B;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Character 2 Half-Body Thinking Girl (x: 330..535, y: 1365..1910) */
+    .chibi-thinking-girl {
+      position: absolute;
+      left: 318px;
+      top: 1365px;
+      width: 220px;
+      height: 550px;
+      z-index: 26;
+      pointer-events: none;
+      filter: drop-shadow(-4px 6px 0px rgba(0, 0, 0, 0.35));
+    }
+
+    .left-micro-credit {
+      position: absolute;
+      bottom: 18px;
+      left: 16px;
+      width: 325px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 7.6px;
+      letter-spacing: 0.15px;
+      color: rgba(255, 255, 255, 0.88);
+      text-transform: uppercase;
+      z-index: 25;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    /* ==================== STRIP KANAN: SHINING TRACK ==================== */
+    .strip-right {
+      position: relative;
+      width: 540px;
+      height: 1920px;
+      background-color: #F0F2F5;
+      overflow: hidden;
+      border-left: 3px solid #151B3B;
+    }
+
+    /* Navy paint splashes */
+    .navy-splash-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Racing Header (y: 0..420) */
+    .checkered-top-arc {
+      position: absolute;
+      top: -6px;
+      left: 0;
+      width: 540px;
+      height: 120px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .right-header-block {
+      position: absolute;
+      top: 108px;
+      left: 28px;
+      width: 484px;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .riang-ribbon {
+      background-color: #1E254D;
+      color: #FFFFFF;
+      padding: 6px 20px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      transform: skewX(-12deg);
+      box-shadow: 4px 4px 0px #D92626;
+      margin-bottom: 12px;
+    }
+
+    .racing-title-svg {
+      width: 484px;
+      height: 210px;
+      filter: drop-shadow(6px 7px 0px #1E254D);
+    }
+
+    /* 3 Vertical Photo Slots (w: 445, h: 375, radius: 22px) */
+    .right-photo-slot {
+      position: absolute;
+      left: 47px;
+      width: 445px;
+      height: 375px;
+      border-radius: 22px;
+      border: 5px solid #1E254D;
+      background-color: #FFFFFF;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(30, 37, 77, 0.18);
+      z-index: 8;
+    }
+
+    .right-photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* Character 1: Motorbike Guy with SURAT LAMARAN (x: 345..538, y: 550..940 relative to right strip) */
+    .chibi-motorbike {
+      position: absolute;
+      left: 315px;
+      top: 535px;
+      width: 222px;
+      height: 395px;
+      z-index: 25;
+      pointer-events: none;
+      filter: drop-shadow(-4px 6px 0px rgba(30, 37, 77, 0.28));
+    }
+
+    /* Vertical Red Label GENERUSTASIK on Foto 2 */
+    .vertical-red-tag {
+      position: absolute;
+      top: 930px;
+      left: 22px;
+      background-color: #D92626;
+      color: #FFFFFF;
+      border: 3.5px solid #1E254D;
+      border-radius: 8px;
+      padding: 12px 8px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      box-shadow: 4px 4px 0px #1E254D;
+      z-index: 20;
+    }
+
+    .navy-sketch-star {
+      position: absolute;
+      top: 1155px;
+      right: 26px;
+      width: 68px;
+      height: 68px;
+      z-index: 20;
+    }
+
+    /* Tilted Date Block 3112 2026 on Foto 3 */
+    .date-block-tilted {
+      position: absolute;
+      top: 1248px;
+      right: 24px;
+      background-color: #D92626;
+      color: #FFFFFF;
+      border: 4px solid #1E254D;
+      border-radius: 12px;
+      padding: 8px 14px;
+      transform: rotate(7deg);
+      box-shadow: 5px 5px 0px #1E254D;
+      z-index: 20;
+      text-align: center;
+      line-height: 0.95;
+    }
+
+    .date-top {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      letter-spacing: 2px;
+    }
+
+    .date-bottom {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: 16px;
+      color: #F5C451;
+      letter-spacing: 2px;
+    }
+
+    .mini-helmet-star {
+      position: absolute;
+      top: 1580px;
+      left: 26px;
+      width: 72px;
+      height: 72px;
+      z-index: 20;
+    }
+
+    /* Footer Right (y: 1680..1910) */
+    .right-footer-zone {
+      position: absolute;
+      top: 1668px;
+      left: 0;
+      width: 540px;
+      height: 252px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 15;
+    }
+
+    .right-footer-script {
+      font-family: 'Pacifico', cursive;
+      font-size: 30px;
+      color: #1E254D;
+      margin-bottom: 10px;
+    }
+
+    /* 3 Pill Toggles for Quick Text Variant */
+    .variant-toggles {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #1E254D;
+      border: 3px solid #D92626;
+      border-radius: 999px;
+      padding: 4px 8px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 10px rgba(30, 37, 77, 0.25);
+    }
+
+    .toggle-pill {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #F0F2F5;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .toggle-pill.active {
+      background-color: #F5C451;
+      color: #1E254D;
+    }
+
+    .right-micro-credit {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 9.5px;
+      letter-spacing: 0.6px;
+      color: #1E254D;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .checkered-bottom-strip {
+      width: 540px;
+      height: 54px;
+      margin-top: auto;
+      background-image:
+        linear-gradient(45deg, #1E254D 25%, transparent 25%),
+        linear-gradient(-45deg, #1E254D 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1E254D 75%),
+        linear-gradient(-45deg, transparent 75%, #1E254D 75%);
+      background-size: 36px 36px;
+      background-position: 0 0, 0 18px, 18px -18px, -18px 0;
+      background-color: #FFFFFF;
+      border-top: 4px solid #1E254D;
+    }
+  </style>
+</head>
+<body>
+  <div class="racing-canvas">
+    <!-- ==================== STRIP KIRI: DEEP RACING NAVY ==================== -->
+    <section class="strip-left" aria-label="Racing Strip Left">
+      <div class="left-diagonal-bg"></div>
+      <div class="left-top-script">✦ Generustasik ✦</div>
+
+      <!-- Foto 1 Oval/Circle -->
+      <div class="left-photo-1">
+        <img src="images/image_1.png" alt="Pose 1 Racing">
+      </div>
+
+      <!-- Lightning Bolt 2027! -->
+      <svg class="sticker-bolt-2027" viewBox="0 0 124 146" fill="none">
+        <polygon points="74,6 18,80 58,80 42,140 108,62 66,62" fill="#D92626" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"></polygon>
+        <text x="64" y="76" text-anchor="middle" dominant-baseline="central" transform="rotate(-14 64 76)" font-family="&#39;Outfit&#39;, sans-serif" font-weight="900" font-size="22" fill="#F5C451" stroke="#151B3B" stroke-width="5" paint-order="stroke fill">2027!</text>
+      </svg>
+
+      <!-- Karakter 2A: Lencana Bulat Perempuan Mikir (165px) -->
+      <svg class="chibi-badge-round" viewBox="0 0 165 165" fill="none">
+        <circle cx="82.5" cy="82.5" r="76" fill="#F0F2F5" stroke="#FFFFFF" stroke-width="6"></circle>
+        <circle cx="82.5" cy="82.5" r="71" fill="#F5C451" stroke="#1E254D" stroke-width="5"></circle>
+        <!-- Hijab & Face -->
+        <path d="M40 140 C40 62, 125 62, 125 140 Z" fill="#1E254D" stroke="#1E254D" stroke-width="4"></path>
+        <path d="M48 136 C48 70, 117 70, 117 136 Z" fill="#FFFFFF" stroke="#1E254D" stroke-width="4"></path>
+        <ellipse cx="82.5" cy="84" rx="32" ry="30" fill="#FAD2B4" stroke="#1E254D" stroke-width="4"></ellipse>
+        <!-- Thinking Eyes Looking Up -->
+        <circle cx="71" cy="80" r="4.5" fill="#1E254D"></circle>
+        <circle cx="94" cy="80" r="4.5" fill="#1E254D"></circle>
+        <path d="M74 96 Q82.5 102 91 96" stroke="#1E254D" stroke-width="3.5" stroke-linecap="round"></path>
+        <!-- Hand on Chin -->
+        <circle cx="68" cy="110" r="9" fill="#FAD2B4" stroke="#1E254D" stroke-width="3.5"></circle>
+        <text x="122" y="48" font-family="&#39;Outfit&#39;, sans-serif" font-weight="900" font-size="22" fill="#D92626" stroke="#FFFFFF" stroke-width="4" paint-order="stroke fill">?</text>
+      </svg>
+
+      <!-- Foto 2 Rounded +2deg -->
+      <div class="left-photo-2">
+        <img src="images/image_2.png" alt="Pose 2 Racing">
+      </div>
+
+      <!-- Polaroid Sticker -->
+      <div class="polaroid-sticker">
+        <div class="polaroid-top-bar">PROFESIONAL RELIGIUS</div>
+        <div class="polaroid-sub">• 29 KARAKTER •</div>
+      </div>
+
+      <!-- Red Bolt Right -->
+      <svg class="sticker-bolt-right" viewBox="0 0 82 110" fill="none">
+        <polygon points="50,6 14,58 40,58 26,104 70,46 44,46" fill="#D92626" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"></polygon>
+      </svg>
+
+      <!-- Mini Finish Flag above Foto 3 -->
+      <svg class="mini-finish-flag" viewBox="0 0 110 62" fill="none">
+        <path d="M10 48 L22 10 L96 18 L84 54 Z" fill="#FFFFFF" stroke="#151B3B" stroke-width="4" stroke-linejoin="round"></path>
+        <rect x="26" y="16" width="16" height="14" fill="#1E254D" transform="rotate(8 26 16)"></rect>
+        <rect x="58" y="20" width="16" height="14" fill="#1E254D" transform="rotate(8 58 20)"></rect>
+        <rect x="40" y="31" width="16" height="14" fill="#1E254D" transform="rotate(8 40 31)"></rect>
+        <rect x="72" y="35" width="16" height="14" fill="#1E254D" transform="rotate(8 72 35)"></rect>
+      </svg>
+
+      <!-- Foto 3 Horizontal Oval -4deg -->
+      <div class="left-photo-3">
+        <img src="images/image_3.png" alt="Pose 3 Racing">
+      </div>
+
+      <!-- Neon Marquee Board -->
+      <div class="marquee-board">
+        <div class="marquee-bulbs"></div>
+        <div id="marqueeText" class="marquee-text">2027 SIAP NIKAH!</div>
+      </div>
+
+      <!-- Karakter 2B: Perempuan Berhijab Pose Mikir Setengah Badan (x: 330..535, y: 1365..1910) -->
+      <svg class="chibi-thinking-girl" viewBox="0 0 220 550" fill="none">
+        <!-- Thought Bubble -->
+        <circle cx="62" cy="112" r="7" fill="#FFFFFF" stroke="#151B3B" stroke-width="3.5"></circle>
+        <circle cx="48" cy="88" r="10" fill="#FFFFFF" stroke="#151B3B" stroke-width="3.5"></circle>
+        <rect x="18" y="14" width="136" height="62" rx="31" fill="#FFFFFF" stroke="#151B3B" stroke-width="4"></rect>
+        <!-- Ring + 2027 inside thought bubble -->
+        <circle cx="52" cy="48" r="11" fill="none" stroke="#F5C451" stroke-width="4.5"></circle>
+        <polygon points="52,30 58,37 52,41 46,37" fill="#D92626" stroke="#151B3B" stroke-width="2"></polygon>
+        <text x="104" y="47" text-anchor="middle" dominant-baseline="central" font-family="&#39;Outfit&#39;, sans-serif" font-weight="900" font-size="20" fill="#D92626">2027?</text>
+
+        <!-- Sporty Jacket Torso -->
+        <path d="M44 275 C44 248, 186 248, 186 275 L204 548 H28 Z" fill="#D92626" stroke="#151B3B" stroke-width="5" stroke-linejoin="round"></path>
+        <!-- White Racing Stripes -->
+        <rect x="108" y="265" width="16" height="280" fill="#FFFFFF" stroke="#151B3B" stroke-width="4"></rect>
+        <!-- Hijab Outer -->
+        <path d="M46 218 C46 122, 184 122, 184 218 L194 318 C148 334, 82 334, 36 318 Z" fill="#1E254D" stroke="#151B3B" stroke-width="5" stroke-linejoin="round"></path>
+        <!-- Hijab Inner Cream -->
+        <path d="M60 220 C60 142, 170 142, 170 220 L174 298 C138 308, 92 308, 56 298 Z" fill="#FFFFFF" stroke="#151B3B" stroke-width="4.5" stroke-linejoin="round"></path>
+        <!-- Face -->
+        <ellipse cx="115" cy="212" rx="46" ry="44" fill="#FAD2B4" stroke="#151B3B" stroke-width="4.5"></ellipse>
+        <!-- Eyes Looking Up-Left (Thinking) -->
+        <ellipse cx="94" cy="204" rx="7" ry="8" fill="#FFFFFF" stroke="#151B3B" stroke-width="3"></ellipse>
+        <circle cx="92" cy="201" r="4" fill="#151B3B"></circle>
+        <ellipse cx="132" cy="204" rx="7" ry="8" fill="#FFFFFF" stroke="#151B3B" stroke-width="3"></ellipse>
+        <circle cx="130" cy="201" r="4" fill="#151B3B"></circle>
+        <!-- Cute Mouth -->
+        <path d="M106 232 Q115 236 124 231" stroke="#151B3B" stroke-width="4" stroke-linecap="round"></path>
+        <!-- Thinking Hand Resting on Chin -->
+        <path d="M56 340 L84 256" stroke="#151B3B" stroke-width="18" stroke-linecap="round"></path>
+        <path d="M56 340 L84 256" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"></path>
+        <circle cx="88" cy="248" r="13" fill="#FAD2B4" stroke="#151B3B" stroke-width="4.5"></circle>
+      </svg>
+
+      <div class="left-micro-credit">
+        GENERUS LDII • GENMATEKID • BY GENMATEK STUDIO X ALAMSLEBEWW
+      </div>
+    </section>
+
+    <!-- ==================== STRIP KANAN: SHINING TRACK ==================== -->
+    <section class="strip-right" aria-label="Racing Strip Right">
+      <!-- Navy Paint Splashes -->
+      <svg class="navy-splash-bg" viewBox="0 0 540 1920" fill="none">
+        <path d="M-20 350 C60 320, 120 390, 90 450 C60 510, -20 480, -20 480 Z" fill="#1E254D" opacity="0.1"></path>
+        <path d="M560 1120 C470 1090, 430 1180, 480 1240 C520 1280, 560 1250, 560 1250 Z" fill="#1E254D" opacity="0.1"></path>
+        <circle cx="48" cy="1620" r="32" fill="#D92626" opacity="0.12"></circle>
+      </svg>
+
+      <!-- Curved Checkered Top Banner -->
+      <svg class="checkered-top-arc" viewBox="0 0 540 120" fill="none">
+        <path d="M0 0 H540 V68 Q270 114 0 68 Z" fill="#1E254D"></path>
+        <g fill="#FFFFFF">
+          <rect x="0" y="0" width="45" height="36"></rect><rect x="90" y="0" width="45" height="36"></rect>
+          <rect x="180" y="0" width="45" height="36"></rect><rect x="270" y="0" width="45" height="36"></rect>
+          <rect x="360" y="0" width="45" height="36"></rect><rect x="450" y="0" width="45" height="36"></rect>
+          <rect x="45" y="36" width="45" height="36"></rect><rect x="135" y="36" width="45" height="36"></rect>
+          <rect x="225" y="36" width="45" height="36"></rect><rect x="315" y="36" width="45" height="36"></rect>
+          <rect x="405" y="36" width="45" height="36"></rect><rect x="495" y="36" width="45" height="36"></rect>
+        </g>
+      </svg>
+
+      <!-- Header Balap -->
+      <header class="right-header-block">
+        <div class="riang-ribbon">AMALSHOLIH RIANG GEMBIRA:</div>
+        <svg class="racing-title-svg" viewBox="0 0 484 210" xmlns="http://www.w3.org/2000/svg">
+          <text x="242" y="64" text-anchor="middle" dominant-baseline="central" transform="skewX(-10) translate(12,0)" font-family="&#39;Outfit&#39;, sans-serif" font-weight="900" font-style="italic" font-size="68" letter-spacing="2" fill="#D92626" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" paint-order="stroke fill">RACE TO</text>
+          <text x="242" y="148" text-anchor="middle" dominant-baseline="central" transform="skewX(-10) translate(22,0)" font-family="&#39;Outfit&#39;, sans-serif" font-weight="900" font-style="italic" font-size="82" letter-spacing="2" fill="#1E254D" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" paint-order="stroke fill">HALAL &#39;27</text>
+        </svg>
+      </header>
+
+      <!-- 3 Vertical Photo Slots (w: 445, h: 375) -->
+      <div class="right-photo-slot" style="top: 445px;">
+        <img src="images/image_1.png" alt="Track Pose 1">
+      </div>
+
+      <div class="right-photo-slot" style="top: 855px;">
+        <img src="images/image_2.png" alt="Track Pose 2">
+      </div>
+
+      <div class="right-photo-slot" style="top: 1265px;">
+        <img src="images/image_3.png" alt="Track Pose 3">
+      </div>
+
+      <!-- Karakter 1: Remaja Laki-Laki Naik Motor Bawa "SURAT LAMARAN" -->
+      <svg class="chibi-motorbike" viewBox="0 0 222 395" fill="none">
+        <!-- Speed Lines -->
+        <line x1="150" y1="290" x2="215" y2="290" stroke="#D92626" stroke-width="5" stroke-linecap="round"></line>
+        <line x1="162" y1="312" x2="218" y2="312" stroke="#1E254D" stroke-width="4" stroke-linecap="round"></line>
+
+        <!-- Envelope "SURAT LAMARAN" held high -->
+        <g transform="rotate(-14 74 72)">
+          <rect x="14" y="34" width="122" height="76" rx="8" fill="#FFF7EE" stroke="#1E254D" stroke-width="5"></rect>
+          <path d="M16 38 L75 76 L134 38" stroke="#D92626" stroke-width="4.5" stroke-linejoin="round"></path>
+          <circle cx="75" cy="74" r="9" fill="#D92626" stroke="#1E254D" stroke-width="3"></circle>
+          <text x="75" y="96" text-anchor="middle" font-family="&#39;Outfit&#39;, sans-serif" font-weight="900" font-size="11.5" fill="#1E254D" letter-spacing="0.5">SURAT LAMARAN</text>
+        </g>
+
+        <!-- Arm Raising Envelope -->
+        <path d="M126 178 L86 112" stroke="#1E254D" stroke-width="20" stroke-linecap="round"></path>
+        <path d="M126 178 L86 112" stroke="#D92626" stroke-width="11" stroke-linecap="round"></path>
+        <circle cx="84" cy="108" r="11" fill="#FAD2B4" stroke="#1E254D" stroke-width="4"></circle>
+
+        <!-- Racing Jacket Torso -->
+        <path d="M98 168 C98 152, 174 152, 174 168 L184 252 L88 252 Z" fill="#D92626" stroke="#1E254D" stroke-width="5" stroke-linejoin="round"></path>
+        <path d="M114 162 L136 250 L158 162" fill="#1E254D" stroke="#FFFFFF" stroke-width="3"></path>
+
+        <!-- Head & Open Racing Helmet / Peci -->
+        <ellipse cx="136" cy="122" rx="34" ry="32" fill="#FAD2B4" stroke="#1E254D" stroke-width="5"></ellipse>
+        <!-- Helmet / Peci Top -->
+        <path d="M100 116 C102 74, 172 74, 174 116 Z" fill="#1E254D" stroke="#1E254D" stroke-width="5" stroke-linejoin="round"></path>
+        <path d="M104 106 H170" stroke="#F5C451" stroke-width="5"></path>
+        <!-- Eyes & Confident Grin -->
+        <circle cx="122" cy="122" r="4.5" fill="#1E254D"></circle>
+        <circle cx="146" cy="122" r="4.5" fill="#1E254D"></circle>
+        <path d="M122 136 Q134 146 146 135" stroke="#1E254D" stroke-width="4" stroke-linecap="round"></path>
+
+        <!-- Red Sport Motorbike -->
+        <!-- Front Wheel -->
+        <circle cx="66" cy="330" r="36" fill="#1E254D" stroke="#151B3B" stroke-width="5"></circle>
+        <circle cx="66" cy="330" r="18" fill="#F0F2F5" stroke="#1E254D" stroke-width="4"></circle>
+        <!-- Rear Wheel -->
+        <circle cx="176" cy="330" r="34" fill="#1E254D" stroke="#151B3B" stroke-width="5"></circle>
+        <circle cx="176" cy="330" r="16" fill="#F0F2F5" stroke="#1E254D" stroke-width="4"></circle>
+        <!-- Bike Body -->
+        <path d="M52 288 C78 242, 134 240, 194 274 L178 322 H78 Z" fill="#D92626" stroke="#1E254D" stroke-width="5" stroke-linejoin="round"></path>
+        <path d="M72 268 L112 246 L124 274 Z" fill="#FFFFFF" stroke="#1E254D" stroke-width="4"></path>
+        <!-- Headlight -->
+        <ellipse cx="56" cy="272" rx="10" ry="12" fill="#F5C451" stroke="#1E254D" stroke-width="4"></ellipse>
+      </svg>
+
+      <!-- Vertical Red Label GENERUSTASIK -->
+      <div class="vertical-red-tag">GENERUSTASIK</div>
+
+      <!-- Navy Sketch Star -->
+      <svg class="navy-sketch-star" viewBox="0 0 68 68" fill="none">
+        <path d="M34 6 L41 24 L60 25 L45 37 L50 56 L34 45 L18 56 L23 37 L8 25 L27 24 Z" fill="#F5C451" stroke="#1E254D" stroke-width="4.5" stroke-linejoin="round"></path>
+      </svg>
+
+      <!-- Tilted Date Block 3112 2026 -->
+      <div class="date-block-tilted">
+        <div class="date-top">3112</div>
+        <div class="date-bottom">2026</div>
+      </div>
+
+      <!-- Mini Star/Helmet Icon Bottom-Left Foto 3 -->
+      <svg class="mini-helmet-star" viewBox="0 0 72 72" fill="none">
+        <circle cx="36" cy="36" r="30" fill="#FFFFFF" stroke="#1E254D" stroke-width="4.5"></circle>
+        <path d="M36 14 L42 28 L57 29 L45 39 L49 54 L36 45 L23 54 L27 39 L15 29 L30 28 Z" fill="#D92626" stroke="#1E254D" stroke-width="3.5" stroke-linejoin="round"></path>
+      </svg>
+
+      <!-- Footer Kanan -->
+      <footer class="right-footer-zone">
+        <div class="right-footer-script">✦ Generus LDII ✦</div>
+        <div class="variant-toggles" role="tablist" aria-label="Varian Teks Cepat">
+          <button type="button" class="toggle-pill" data-variant="imam">Imam</button>
+          <button type="button" class="toggle-pill" data-variant="istri">Istri</button>
+          <button type="button" class="toggle-pill active" data-variant="nikah">Nikah</button>
+        </div>
+        <div class="right-micro-credit">GENMATEKID • BY GENMATEK STUDIO X ALAMSLEBEWW</div>
+        <div class="checkered-bottom-strip"></div>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    (function initRacingToggles() {
+      const variants = {
+        imam: 'SIAP JADI IMAM-MU!',
+        istri: 'SIAP JADI ISTRI SHOLEHAH!',
+        nikah: '2027 SIAP NIKAH!'
+      };
+      const marqueeEl = document.getElementById('marqueeText');
+      const pills = document.querySelectorAll('.toggle-pill');
+
+      pills.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-variant');
+          if (!variants[key]) return;
+          marqueeEl.textContent = variants[key];
+          pills.forEach((p) => p.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
